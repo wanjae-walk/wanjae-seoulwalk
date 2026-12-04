@@ -729,6 +729,8 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
                     variables: {}
                 };
                 var style = style_Course__5_0(feature);
+                if(exp_Course__5rule0_eval_expression(context)) return L.circleMarker(latlng, style);
+                if(exp_Course__5rule1_eval_expression(context)) return L.marker(latlng, {pane:'pane_Course__5',icon:L.divIcon({className:'recommend-star-icon',html:'<svg width="23" height="23" viewBox="0 0 24 24"><polygon points="12,1 15,8 23,9 17,15 19,23 12,19 5,23 7,15 1,9 9,8" fill="#ffff50" stroke="#226644" stroke-width="1.5"/></svg>',iconSize:[23,23],iconAnchor:[11.5,11.5]})});
                 if(String(feature.properties['POI_TYPE'] || '').trim().toUpperCase() === 'GATE' || exp_Course__5rule3_eval_expression(context)) {
                     return L.marker(latlng, {pane:'pane_Course__5',icon:L.divIcon({className:'recommend-star-icon',html:'<svg width="19" height="19" viewBox="0 0 20 20"><polygon points="10,2 18,8 15,18 5,18 2,8" fill="white" stroke="#1744dc" stroke-width="3" stroke-linejoin="round"/></svg>',iconSize:[19,19],iconAnchor:[9.5,9.5]})});
                 }
@@ -755,10 +757,13 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
         layer_Course__5.eachLayer(function(layer) {
             var p = layer.feature.properties;
             var type = String(p.POI_TYPE || '').trim().toUpperCase();
-            if(type !== 'MAIN' && type !== 'GATE') return;
+            var context = {feature:layer.feature,variables:{}};
+            var isStamp = exp_Course__5rule2_eval_expression(context);
+            var isRecommend = exp_Course__5rule1_eval_expression(context);
+            if(type !== 'MAIN' && type !== 'GATE' && !isStamp && !isRecommend) return;
             var label = safeText(p.WEB_LABEL) || safeText(p.NAME);
             if(!label) return;
-            var color = type === 'MAIN' ? '#0046a0' : '#694629';
+            var color = isStamp ? '#dc6400' : isRecommend ? '#8036a3' : type === 'MAIN' ? '#0046a0' : '#694629';
             var div = document.createElement('div');
             div.style.cssText = 'color:'+color+';font-size:9pt;font-weight:bold;font-family:맑은 고딕,sans-serif;text-shadow:1px 1px white,-1px -1px white,1px -1px white,-1px 1px white';
             div.textContent = label;
