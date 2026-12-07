@@ -155,6 +155,28 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 @media (prefers-reduced-motion: reduce){
     .gps-person-pulse{animation:none}
 }
+
+/* ===== GPS first-screen guidance ===== */
+.gps-first-hint{
+    position:fixed;right:18px;bottom:94px;z-index:10021;
+    box-sizing:border-box;max-width:calc(100vw - 36px);
+    padding:10px 16px;background:#fff;border:2px solid #347da8;
+    border-radius:12px;color:#244c65;text-align:center;
+    font-family:"Noto Sans KR","맑은 고딕",sans-serif;
+    font-size:14px;font-weight:700;line-height:1.5;
+    box-shadow:0 2px 8px rgba(0,0,0,.16);pointer-events:none;
+}
+.gps-first-hint[hidden]{display:none!important}
+.gps-first-hint::after{
+    content:"";position:absolute;right:18px;bottom:-9px;
+    width:14px;height:14px;background:#fff;
+    border-right:2px solid #347da8;border-bottom:2px solid #347da8;
+    transform:rotate(45deg);
+}
+@media(max-width:480px){
+    .gps-first-hint{right:14px;bottom:90px;max-width:calc(100vw - 28px)}
+    .gps-first-hint::after{right:17px}
+}
 </style>
         <title>완재의 서울걷기 | 한양도성 순성길</title>
     </head>
@@ -175,6 +197,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
         <path d="M16 2.5v4.2M16 25.3v4.2M2.5 16h4.2M25.3 16h4.2" stroke="#58b9ff" stroke-width="2.3" stroke-linecap="round"/>
     </svg>
 </button>
+<div id="gpsFirstHint" class="gps-first-hint" role="status" hidden>여기를 눌러<br>현재 위치를 확인하세요.</div>
 <div id="gpsStatus" class="gps-status" role="status" aria-live="polite"></div>
 
         <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
@@ -995,5 +1018,33 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 </script>
 
     
-    </body>
+    <script>
+/* GPS guidance only: independent of existing GPS and map logic. */
+(function(){
+    var hint=document.getElementById('gpsFirstHint');
+    var btn=document.getElementById('gpsTestBtn');
+    var overlay=document.getElementById('introOverlay');
+    var shown=false, timer=null, observer=null;
+    function hideHint(){
+        shown=true;
+        hint.hidden=true;
+        clearTimeout(timer);
+        if(observer) observer.disconnect();
+    }
+    function showWhenReady(){
+        if(shown || (overlay && !overlay.classList.contains('is-hidden'))) return;
+        shown=true;
+        if(observer) observer.disconnect();
+        hint.hidden=false;
+        timer=setTimeout(hideHint,7000);
+    }
+    btn.addEventListener('click',hideHint,true);
+    if(overlay && !overlay.classList.contains('is-hidden')){
+        observer=new MutationObserver(showWhenReady);
+        observer.observe(overlay,{attributes:true,attributeFilter:['class']});
+    }
+    showWhenReady();
+})();
+</script>
+</body>
 </html>
