@@ -141,28 +141,24 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 @media (prefers-reduced-motion: reduce){
     .gps-person-pulse{animation:none}
 }
-/* ===== GPS first-screen guidance v8 ===== */
+/* ===== GPS first-screen guidance v9: single SVG outline ===== */
 .gps-first-hint{
-    position:fixed;right:18px;bottom:90px;z-index:10021;
+    position:fixed;right:18px;bottom:94px;z-index:10021;
     box-sizing:border-box;max-width:calc(100vw - 36px);
-    padding:7px 12px;background:#153451;border:3px solid #CEFF45;
-    border-radius:9px;color:#FFFFFF;text-align:center;
+    padding:10px 15px;background:transparent;
+    color:#FFFFFF;text-align:center;
     font-family:"Noto Sans KR","맑은 고딕",sans-serif;
     font-size:14px;font-weight:700;line-height:1.4;
-    box-shadow:0 2px 8px rgba(0,0,0,.16);pointer-events:none;
+    pointer-events:none;isolation:isolate;
 }
-.gps-first-hint .gps-hint-emphasis{color:#CEFF45}
+.gps-first-hint .gps-hint-emphasis{color:#FFEB85}
 .gps-first-hint[hidden]{display:none!important}
-/* Rotated square: continuous border on the two exposed tail edges. */
-.gps-first-hint::after{
-    content:"";position:absolute;right:18px;bottom:-8px;
-    width:14px;height:14px;box-sizing:border-box;
-    background:#153451;border-right:3px solid #CEFF45;
-    border-bottom:3px solid #CEFF45;transform:rotate(45deg);
+.gps-first-hint .gps-hint-outline{
+    position:absolute;inset:0;width:100%;height:calc(100% + 12px);
+    overflow:visible;z-index:-1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.16));
 }
 @media(max-width:480px){
-    .gps-first-hint{right:14px;bottom:86px;max-width:calc(100vw - 28px)}
-    .gps-first-hint::after{right:17px}
+    .gps-first-hint{right:14px;bottom:90px;max-width:calc(100vw - 28px)}
 }
 .intro-resources{display:flex;gap:8px;margin:16px 0 0}
 .intro-resources a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 5px;box-sizing:border-box;border:1px solid #174a7e;border-radius:8px;background:#f4f8fd;color:#174a7e;font-size:13px;font-weight:800;text-decoration:none}
@@ -225,7 +221,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
         <path d="M16 2.5v4.2M16 25.3v4.2M2.5 16h4.2M25.3 16h4.2" stroke="#58b9ff" stroke-width="2.3" stroke-linecap="round"/>
     </svg>
 </button>
-<div id="gpsFirstHint" class="gps-first-hint" role="status" hidden>아래 버튼을 눌러<br><span class="gps-hint-emphasis">현재 위치를 확인한 후</span><br>이용하세요.</div>
+<div id="gpsFirstHint" class="gps-first-hint" role="status" hidden><svg class="gps-hint-outline" aria-hidden="true"><path fill="#153451" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></svg>아래 버튼을 눌러<br><span class="gps-hint-emphasis">현재 위치를 확인한 후</span><br>이용하세요.</div>
 <div id="gpsStatus" class="gps-status" role="status" aria-live="polite"></div>
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
@@ -840,11 +836,26 @@ var bounds_group = new L.featureGroup([]);
         clearTimeout(timer);
         if(observer) observer.disconnect();
     }
+    function alignHint(){
+        if(hint.hidden) return;
+        var h=hint.getBoundingClientRect(), g=btn.getBoundingClientRect();
+        var w=h.width, y=h.height-1.5, x=g.left+g.width/2-h.left;
+        var tip=y+10, r=9, l=1.5, q=w-1.5;
+        hint.querySelector('path').setAttribute('d',
+            'M '+(l+r)+' '+l+' H '+(q-r)+' Q '+q+' '+l+' '+q+' '+(l+r)+
+            ' V '+(y-r)+' Q '+q+' '+y+' '+(q-r)+' '+y+
+            ' H '+(x+10)+' L '+x+' '+tip+' L '+(x-10)+' '+y+
+            ' H '+(l+r)+' Q '+l+' '+y+' '+l+' '+(y-r)+
+            ' V '+(l+r)+' Q '+l+' '+l+' '+(l+r)+' '+l+' Z');
+        hint.style.bottom=(window.innerHeight-g.top+12)+'px';
+    }
+    window.addEventListener('resize',alignHint);
     function showWhenReady(){
         if(shown || (overlay && !overlay.classList.contains('is-hidden'))) return;
         shown=true;
         if(observer) observer.disconnect();
         hint.hidden=false;
+        alignHint();
         timer=setTimeout(hideHint,10000);
     }
     btn.addEventListener('click',hideHint,true);
