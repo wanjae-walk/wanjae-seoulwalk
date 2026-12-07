@@ -141,6 +141,32 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 @media (prefers-reduced-motion: reduce){
     .gps-person-pulse{animation:none}
 }
+/* ===== GPS first-screen guidance v6 ===== */
+.gps-first-hint{
+    position:fixed;right:18px;bottom:93px;z-index:10021;
+    box-sizing:border-box;max-width:calc(100vw - 36px);
+    padding:7px 12px;background:#171717;border:3px solid #FFDF00;
+    border-radius:9px;color:#FFFFFF;text-align:center;
+    font-family:"Noto Sans KR","맑은 고딕",sans-serif;
+    font-size:14px;font-weight:700;line-height:1.4;
+    box-shadow:0 2px 8px rgba(0,0,0,.16);pointer-events:none;
+}
+.gps-first-hint .gps-hint-emphasis{color:#FFDF00}
+.gps-first-hint[hidden]{display:none!important}
+/* Rotated square: continuous border on the two exposed tail edges. */
+.gps-first-hint::after{
+    content:"";position:absolute;right:15px;bottom:-8px;
+    width:14px;height:14px;box-sizing:border-box;
+    background:#171717;border-right:3px solid #FFDF00;
+    border-bottom:3px solid #FFDF00;transform:rotate(45deg);
+}
+@media(max-width:480px){
+    .gps-first-hint{right:14px;bottom:89px;max-width:calc(100vw - 28px)}
+    .gps-first-hint::after{right:14px}
+}
+.intro-resources{display:flex;gap:8px;margin:16px 0 0}
+.intro-resources a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 5px;box-sizing:border-box;border:1px solid #174a7e;border-radius:8px;background:#f4f8fd;color:#174a7e;font-size:13px;font-weight:800;text-decoration:none}
+.intro-resources a:hover{background:#e3effb}
 </style>
 <title>완재의 서울걷기 | 종로구 제2코스</title>
 <meta property="og:type" content="website">
@@ -172,6 +198,10 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
                 </p>
                 <p class="intro-emphasis">길은 어디로든 통합니다.</p>
                 <p class="intro-complete-date">코스 완성 · 2026. 8. 8.</p>
+                <div class="intro-resources">
+                    <a href="../leaflet/jongno_course02_leaflet.pdf" target="_blank" rel="noopener noreferrer">📄 안내 리플릿</a>
+                    <a href="../maps/jongno_course02_map_A4.pdf" target="_blank" rel="noopener noreferrer">🗺️ 탐방지도</a>
+                </div>
                 <div class="intro-footer">
                     <label class="intro-check"><input id="introDontShow" type="checkbox">오늘은 다시 보지 않기</label>
                     <button id="introConfirm" class="intro-confirm" type="button">확인</button>
@@ -195,6 +225,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
         <path d="M16 2.5v4.2M16 25.3v4.2M2.5 16h4.2M25.3 16h4.2" stroke="#58b9ff" stroke-width="2.3" stroke-linecap="round"/>
     </svg>
 </button>
+<div id="gpsFirstHint" class="gps-first-hint" role="status" hidden>아래 버튼을 눌러<br><span class="gps-hint-emphasis">현재 위치를 확인한 후</span><br>이용하세요.</div>
 <div id="gpsStatus" class="gps-status" role="status" aria-live="polite"></div>
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
@@ -796,5 +827,33 @@ var bounds_group = new L.featureGroup([]);
 })();
 </script>
 
-    </body>
+    <script>
+/* GPS guidance only: independent of existing GPS and map logic. */
+(function(){
+    var hint=document.getElementById('gpsFirstHint');
+    var btn=document.getElementById('gpsTestBtn');
+    var overlay=document.getElementById('introOverlay');
+    var shown=false, timer=null, observer=null;
+    function hideHint(){
+        shown=true;
+        hint.hidden=true;
+        clearTimeout(timer);
+        if(observer) observer.disconnect();
+    }
+    function showWhenReady(){
+        if(shown || (overlay && !overlay.classList.contains('is-hidden'))) return;
+        shown=true;
+        if(observer) observer.disconnect();
+        hint.hidden=false;
+        timer=setTimeout(hideHint,10000);
+    }
+    btn.addEventListener('click',hideHint,true);
+    if(overlay && !overlay.classList.contains('is-hidden')){
+        observer=new MutationObserver(showWhenReady);
+        observer.observe(overlay,{attributes:true,attributeFilter:['class']});
+    }
+    showWhenReady();
+})();
+</script>
+</body>
 </html>
