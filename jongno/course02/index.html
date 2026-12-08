@@ -163,6 +163,12 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 .intro-resources{display:flex;gap:8px;margin:16px 0 0}
 .intro-resources a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 5px;box-sizing:border-box;border:1px solid #174a7e;border-radius:8px;background:#f4f8fd;color:#174a7e;font-size:13px;font-weight:800;text-decoration:none}
 .intro-resources a:hover{background:#e3effb}
+
+/* GPS recovery guidance */
+.gps-help[hidden]{display:none!important}
+.gps-help{position:fixed;inset:0;z-index:10060;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:"Noto Sans KR","맑은 고딕",sans-serif}
+.gps-help-card{width:360px;max-width:100%;max-height:85vh;overflow:auto;box-sizing:border-box;background:#153451;border:3px solid #426786;border-radius:14px;padding:20px 16px;color:#fff;text-align:center;box-shadow:0 4px 18px #0004;word-break:keep-all}
+.gps-help-card h2{font-size:18px;color:#FFEB85;margin:0 0 12px}.gps-help-card p{font-size:14px;line-height:1.65;margin:10px 0}.gps-help-card strong{color:#FFEB85}.gps-help-card hr{border:0;border-top:1px solid #426786;margin:14px 0}.gps-help-card button{width:100%;min-height:42px;border-radius:8px;font:700 14px "Noto Sans KR","맑은 고딕",sans-serif;cursor:pointer;margin-top:8px}.gps-help-copy{background:#fff;color:#153451;border:0}.gps-help-close{background:transparent;color:#fff;border:1px solid #426786}.gps-help-card input{width:100%;box-sizing:border-box;padding:8px;font-size:12px;margin-top:8px}.gps-help-card #gpsCopyResult{font-size:12px;color:#FFEB85;min-height:16px;margin:5px 0}
 </style>
 <title>완재의 서울걷기 | 종로구 제2코스</title>
 <meta property="og:type" content="website">
@@ -222,6 +228,19 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
     </svg>
 </button>
 <div id="gpsFirstHint" class="gps-first-hint" role="status" hidden><svg class="gps-hint-outline" aria-hidden="true"><path fill="#153451" stroke="#426786" stroke-width="3" stroke-linejoin="round"/></svg>아래 버튼을 눌러<br><span class="gps-hint-emphasis">현재 위치를 확인한 후</span><br>이용하세요.</div>
+
+<div id="gpsHelp" class="gps-help" hidden role="dialog" aria-modal="true" aria-labelledby="gpsHelpTitle">
+ <div class="gps-help-card">
+  <h2 id="gpsHelpTitle">현재 위치를 확인할 수 없습니다.</h2>
+  <p id="gpsHelpReason">위치 권한을 허용해 주세요.</p><hr>
+  <p>계속 연결되지 않을 경우<br><strong>크롬 또는 삼성 인터넷에서 열어 주세요.</strong></p>
+  <p>브라우저 메뉴에서 외부 브라우저로 열거나, 아래 버튼으로 주소를 복사한 후 브라우저 주소창에 붙여넣어 주세요.</p>
+  <button id="gpsHelpCopy" class="gps-help-copy" type="button">웹지도 주소 복사</button>
+  <input id="gpsHelpUrl" aria-label="웹지도 주소" readonly hidden>
+  <p id="gpsCopyResult" role="status" aria-live="polite"></p>
+  <button id="gpsHelpClose" class="gps-help-close" type="button">닫기</button>
+ </div>
+</div>
 <div id="gpsStatus" class="gps-status" role="status" aria-live="polite"></div>
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
@@ -640,6 +659,32 @@ var bounds_group = new L.featureGroup([]);
     var firstFix = true;
     var lastPosition = null;
 
+
+    var help = document.getElementById('gpsHelp');
+    var helpUrl = document.getElementById('gpsHelpUrl');
+    var copyResult = document.getElementById('gpsCopyResult');
+    var pendingTimer = null, attempt = 0;
+    function closeHelp(){help.hidden=true;btn.focus();}
+    function openHelp(msg){
+        document.getElementById('gpsHelpReason').textContent=msg;
+        copyResult.textContent='';helpUrl.hidden=true;help.hidden=false;
+        document.getElementById('gpsHelpCopy').focus();
+    }
+    document.getElementById('gpsHelpClose').addEventListener('click',closeHelp);
+    help.addEventListener('keydown',function(e){if(e.key==='Escape')closeHelp();});
+    document.getElementById('gpsHelpCopy').addEventListener('click',async function(){
+        var url=window.location.origin+window.location.pathname;
+        try{await navigator.clipboard.writeText(url);copyResult.textContent='주소가 복사되었습니다.';return;}catch(e){}
+        helpUrl.value=url;helpUrl.hidden=false;helpUrl.focus();helpUrl.select();helpUrl.setSelectionRange(0,url.length);
+        try{if(document.execCommand('copy')){copyResult.textContent='주소가 복사되었습니다.';return;}}catch(e){}
+        copyResult.textContent='주소를 길게 눌러 직접 복사해 주세요.';
+    });
+    function stopFailedWatch(){
+        clearTimeout(pendingTimer);pendingTimer=null;attempt++;
+        if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;}
+        btn.classList.remove('is-active');
+    }
+
     function showStatus(msg, ms){
         status.textContent = msg;
         status.classList.add('show');
@@ -755,6 +800,7 @@ var bounds_group = new L.featureGroup([]);
     }
 
     function updatePosition(pos){
+        clearTimeout(pendingTimer);pendingTimer=null;help.hidden=true;btn.classList.add('is-active');
         var lat = pos.coords.latitude;
         var lng = pos.coords.longitude;
         var acc = Math.max(3, pos.coords.accuracy || 0);
@@ -795,23 +841,25 @@ var bounds_group = new L.featureGroup([]);
         if(err && err.code === 1) msg = '위치 권한을 허용해 주세요.';
         else if(err && err.code === 2) msg = 'GPS 위치를 확인할 수 없습니다.';
         else if(err && err.code === 3) msg = 'GPS 응답 시간이 초과되었습니다.';
-        showStatus(msg, 3200);
-        btn.classList.remove('is-active');
+        if(firstFix || (err && err.code===1)){
+            stopFailedWatch();status.classList.remove('show');openHelp(msg);
+        }else{showStatus(msg,3200);}
     }
-
     async function startGps(){
-        if(!navigator.geolocation){
-            showStatus('이 브라우저는 위치 기능을 지원하지 않습니다.');
-            return;
-        }
+        if(!navigator.geolocation){openHelp('이 브라우저는 위치 기능을 지원하지 않습니다.');return;}
         if(watchId === null){
             firstFix = true;
-            watchId = navigator.geolocation.watchPosition(
-                updatePosition, geoError,
-                {enableHighAccuracy:true, maximumAge:1000, timeout:12000}
-            );
+            var token=++attempt;
             btn.classList.add('is-active');
             showStatus('GPS 현재 위치를 확인하는 중…');
+            pendingTimer=setTimeout(function(){if(token===attempt && firstFix)geoError({code:3});},18000);
+            try{
+                watchId = navigator.geolocation.watchPosition(
+                    function(pos){if(token===attempt)updatePosition(pos);},
+                    function(err){if(token===attempt)geoError(err);},
+                    {enableHighAccuracy:true, maximumAge:1000, timeout:12000}
+                );
+            }catch(e){geoError(null);}
         }else if(lastPosition){
             map.setView(lastPosition, Math.max(map.getZoom(),18));
             showStatus('현재 위치로 이동');
