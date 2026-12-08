@@ -165,6 +165,10 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 .intro-resources a:hover{background:#e3effb}
 
 /* GPS recovery guidance */
+.gps-help-steps{list-style:none;padding:0;margin:16px 0;display:flex;flex-direction:column;gap:14px;text-align:left;font-size:14px;line-height:1.5}
+.gps-help-steps li{display:flex;align-items:center;gap:10px}
+.gps-help-steps li>span{flex:0 0 26px;height:26px;border-radius:50%;background:#426786;display:flex;align-items:center;justify-content:center;font-weight:700}
+.gps-help-steps small{font-size:12px;color:#fff}
 .gps-help[hidden]{display:none!important}
 .gps-help{position:fixed;inset:0;z-index:10060;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:"Noto Sans KR","맑은 고딕",sans-serif}
 .gps-help-card{width:360px;max-width:100%;max-height:85vh;overflow:auto;box-sizing:border-box;background:#153451;border:3px solid #426786;border-radius:14px;padding:20px 16px;color:#fff;text-align:center;box-shadow:0 4px 18px #0004;word-break:keep-all}
@@ -231,10 +235,13 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 
 <div id="gpsHelp" class="gps-help" hidden role="dialog" aria-modal="true" aria-labelledby="gpsHelpTitle">
  <div class="gps-help-card">
-  <h2 id="gpsHelpTitle">현재 위치를 확인할 수 없습니다.</h2>
-  <p id="gpsHelpReason">위치 권한을 허용해 주세요.</p><hr>
-  <p>계속 연결되지 않을 경우<br><strong>크롬 또는 삼성 인터넷에서 열어 주세요.</strong></p>
-  <p>브라우저 메뉴에서 외부 브라우저로 열거나, 아래 버튼으로 주소를 복사한 후 브라우저 주소창에 붙여넣어 주세요.</p>
+  <h2 id="gpsHelpTitle">GPS 연결 안내</h2>
+  <p><strong id="gpsHelpReason">‘위치 권한을 허용해 주세요.’</strong><br>라는 메시지가 뜨면서 연결되지 않을 경우<br>아래 순서대로 다시 접속해 주세요.</p><hr>
+  <ol class="gps-help-steps">
+   <li><span>1</span><div>아래 웹지도 주소 복사 버튼 누르기</div></li>
+   <li><span>2</span><div><strong>크롬 또는 삼성 인터넷 실행하기</strong><br><small>아이폰은 Safari 이용</small></div></li>
+   <li><span>3</span><div>주소창에 붙여넣고 접속하기</div></li>
+  </ol>
   <button id="gpsHelpCopy" class="gps-help-copy" type="button">웹지도 주소 복사</button>
   <input id="gpsHelpUrl" aria-label="웹지도 주소" readonly hidden>
   <p id="gpsCopyResult" role="status" aria-live="polite"></p>
@@ -663,10 +670,17 @@ var bounds_group = new L.featureGroup([]);
     var help = document.getElementById('gpsHelp');
     var helpUrl = document.getElementById('gpsHelpUrl');
     var copyResult = document.getElementById('gpsCopyResult');
-    var pendingTimer = null, attempt = 0;
+    var pendingTimer = null, helpTimer = null, attempt = 0;
+    function cancelHelpTimer(){clearTimeout(helpTimer);helpTimer=null;}
+    function scheduleHelp(msg){
+        cancelHelpTimer();
+        showStatus(msg,3000);
+        var token=attempt;
+        helpTimer=setTimeout(function(){if(token===attempt){status.classList.remove('show');openHelp(msg);}},3000);
+    }
     function closeHelp(){help.hidden=true;btn.focus();}
     function openHelp(msg){
-        document.getElementById('gpsHelpReason').textContent=msg;
+        document.getElementById('gpsHelpReason').textContent='‘'+msg+'’';
         copyResult.textContent='';helpUrl.hidden=true;help.hidden=false;
         document.getElementById('gpsHelpCopy').focus();
     }
@@ -800,7 +814,7 @@ var bounds_group = new L.featureGroup([]);
     }
 
     function updatePosition(pos){
-        clearTimeout(pendingTimer);pendingTimer=null;help.hidden=true;btn.classList.add('is-active');
+        clearTimeout(pendingTimer);pendingTimer=null;cancelHelpTimer();help.hidden=true;btn.classList.add('is-active');
         var lat = pos.coords.latitude;
         var lng = pos.coords.longitude;
         var acc = Math.max(3, pos.coords.accuracy || 0);
@@ -842,11 +856,12 @@ var bounds_group = new L.featureGroup([]);
         else if(err && err.code === 2) msg = 'GPS 위치를 확인할 수 없습니다.';
         else if(err && err.code === 3) msg = 'GPS 응답 시간이 초과되었습니다.';
         if(firstFix || (err && err.code===1)){
-            stopFailedWatch();status.classList.remove('show');openHelp(msg);
+            stopFailedWatch();scheduleHelp(msg);
         }else{showStatus(msg,3200);}
     }
     async function startGps(){
-        if(!navigator.geolocation){openHelp('이 브라우저는 위치 기능을 지원하지 않습니다.');return;}
+        cancelHelpTimer();
+        if(!navigator.geolocation){scheduleHelp('이 브라우저는 위치 기능을 지원하지 않습니다.');return;}
         if(watchId === null){
             firstFix = true;
             var token=++attempt;
