@@ -218,7 +218,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
                     <a href="../maps/jongno_course02_map_A4.pdf" target="_blank" rel="noopener noreferrer">🗺️ 탐방지도</a>
                 </div>
                 <div id="introBrowser" class="intro-browser" hidden>
-                    <p>원활한 GPS 이용을 위해 크롬 접속을 권장합니다.</p>
+                    <p>원활한 GPS 이용을 위해<br><strong style="display:inline-block;margin-top:4px;color:#226644;font-size:17px;font-weight:800">크롬 접속을 권장합니다.</strong></p>
                     <button id="introChrome" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#DB4437"/><path d="M4 12 L17 34 L29 34 L16 46 A23 23 0 0 1 4 12" fill="#0F9D58"/><path d="M16 46 L30 22 L43 12 A23 23 0 0 1 16 46" fill="#F4B400"/><circle cx="24" cy="24" r="11" fill="#4285F4" stroke="#fff" stroke-width="2"/></svg>크롬에서 바로 열기</button>
                     <p id="introChromeResult" role="status" aria-live="polite" hidden></p>
                 </div>
@@ -655,6 +655,14 @@ var bounds_group = new L.featureGroup([]);
             var dontShow=document.getElementById('introDontShow');
             var storageKey='wanjaeIntroHiddenDate';
             var todayKey=new Date().toISOString().slice(0,10);
+            try{
+                var arrival=new URL(window.location.href);
+                if(arrival.searchParams.get('skipIntro')==='1'){
+                    overlay.classList.add('is-hidden');
+                    arrival.searchParams.delete('skipIntro');
+                    history.replaceState(history.state,'',arrival.href);
+                }
+            }catch(e){}
             try{if(localStorage.getItem(storageKey)===todayKey)overlay.classList.add('is-hidden');}catch(e){}
             function closeIntro(){
                 if(dontShow.checked){try{localStorage.setItem(storageKey,todayKey);}catch(e){}}
@@ -696,8 +704,9 @@ var bounds_group = new L.featureGroup([]);
     }
     document.getElementById('gpsHelpClose').addEventListener('click',closeHelp);
     help.addEventListener('keydown',function(e){if(e.key==='Escape')closeHelp();});
-    function openChrome(result){
+    function openChrome(result, skipIntro){
         var url=document.querySelector('meta[property="og:url"]').content;
+        if(skipIntro){var target=new URL(url);target.searchParams.set('skipIntro','1');url=target.href;}
         var ua=navigator.userAgent || '';
         result.textContent='열리지 않으면 아래 주소 복사 버튼을 이용해 주세요.';
         try{
@@ -710,7 +719,7 @@ var bounds_group = new L.featureGroup([]);
             }
         }catch(e){result.textContent='웹지도 주소를 복사하여 크롬에서 열어 주세요.';}
     }
-    document.getElementById('gpsHelpChrome').addEventListener('click',function(){openChrome(copyResult);});
+    document.getElementById('gpsHelpChrome').addEventListener('click',function(){openChrome(copyResult,true);});
     var introBrowser=document.getElementById('introBrowser');
     var introChromeResult=document.getElementById('introChromeResult');
     // Only offer the shortcut in recognized in-app browsers on mobile.
@@ -720,7 +729,7 @@ var bounds_group = new L.featureGroup([]);
         introBrowser.hidden=false;
     }
     document.getElementById('introChrome').addEventListener('click',function(){
-        openChrome(introChromeResult);
+        openChrome(introChromeResult,true);
         introChromeResult.textContent='열리지 않으면 확인을 눌러 지도를 이용해 주세요.';
         introChromeResult.hidden=false;
     });
