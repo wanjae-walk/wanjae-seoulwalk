@@ -687,7 +687,8 @@ var bounds_group = new L.featureGroup([]);
     document.getElementById('gpsHelpClose').addEventListener('click',closeHelp);
     help.addEventListener('keydown',function(e){if(e.key==='Escape')closeHelp();});
     document.getElementById('gpsHelpCopy').addEventListener('click',async function(){
-        var url=window.location.origin+window.location.pathname;
+var url=document.querySelector('meta[property="og:url"]').content;
+
         try{await navigator.clipboard.writeText(url);copyResult.textContent='주소가 복사되었습니다.';return;}catch(e){}
         helpUrl.value=url;helpUrl.hidden=false;helpUrl.focus();helpUrl.select();helpUrl.setSelectionRange(0,url.length);
         try{if(document.execCommand('copy')){copyResult.textContent='주소가 복사되었습니다.';return;}}catch(e){}
