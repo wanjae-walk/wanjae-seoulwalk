@@ -173,6 +173,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 .gps-help{position:fixed;inset:0;z-index:10060;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:"Noto Sans KR","맑은 고딕",sans-serif}
 .gps-help-card{width:360px;max-width:100%;max-height:85vh;overflow:auto;box-sizing:border-box;background:#153451;border:3px solid #426786;border-radius:14px;padding:20px 16px;color:#fff;text-align:center;box-shadow:0 4px 18px #0004;word-break:keep-all}
 .gps-help-card h2{font-size:18px;color:#FFEB85;margin:0 0 12px}.gps-help-card p{font-size:14px;line-height:1.65;margin:10px 0}.gps-help-card strong{color:#FFEB85}.gps-help-card hr{border:0;border-top:1px solid #426786;margin:14px 0}.gps-help-card button{width:100%;min-height:42px;border-radius:8px;font:700 14px "Noto Sans KR","맑은 고딕",sans-serif;cursor:pointer;margin-top:8px}.gps-help-copy{background:#fff;color:#153451;border:0}.gps-help-close{background:transparent;color:#fff;border:1px solid #426786}.gps-help-card input{width:100%;box-sizing:border-box;padding:8px;font-size:12px;margin-top:8px}.gps-help-card #gpsCopyResult{font-size:12px;color:#FFEB85;min-height:16px;margin:5px 0}
+.gps-help-chrome{background:#fff;color:#153451;border:0;display:flex;align-items:center;justify-content:center;gap:9px}.gps-help-chrome svg{width:25px;height:25px;flex:none}.gps-help-card .gps-help-copy{background:transparent;color:#fff;border:1px solid #fff}
 </style>
 <title>완재의 서울걷기 | 종로구 제2코스</title>
 <meta property="og:type" content="website">
@@ -236,12 +237,9 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 <div id="gpsHelp" class="gps-help" hidden role="dialog" aria-modal="true" aria-labelledby="gpsHelpTitle">
  <div class="gps-help-card">
   <h2 id="gpsHelpTitle">GPS 연결 안내</h2>
-  <p><strong id="gpsHelpReason">‘위치 권한을 허용해 주세요.’</strong><br>라는 메시지가 뜨면서 연결되지 않을 경우<br>아래 순서대로 다시 접속해 주세요.</p><hr>
-  <ol class="gps-help-steps">
-   <li><span>1</span><div>아래 웹지도 주소 복사 버튼 누르기</div></li>
-   <li><span>2</span><div><strong>크롬 또는 삼성 인터넷 실행하기</strong><br><small>아이폰은 Safari 이용</small></div></li>
-   <li><span>3</span><div>주소창에 붙여넣고 접속하기</div></li>
-  </ol>
+  <p>GPS가 연결되지 않을 경우<br>크롬에서 다시 접속해 주세요.</p><hr>
+  <button id="gpsHelpChrome" class="gps-help-chrome" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#DB4437"/><path d="M4 12 L17 34 L29 34 L16 46 A23 23 0 0 1 4 12" fill="#0F9D58"/><path d="M16 46 L30 22 L43 12 A23 23 0 0 1 16 46" fill="#F4B400"/><circle cx="24" cy="24" r="11" fill="#4285F4" stroke="#fff" stroke-width="2"/></svg>크롬에서 바로 열기</button>
+  <hr><p>바로 열기가 되지 않을 경우<br>웹지도 주소를 복사한 후<br>크롬 주소창에 붙여넣어 주세요.</p>
   <button id="gpsHelpCopy" class="gps-help-copy" type="button">웹지도 주소 복사</button>
   <input id="gpsHelpUrl" aria-label="웹지도 주소" readonly hidden>
   <p id="gpsCopyResult" role="status" aria-live="polite"></p>
@@ -680,12 +678,25 @@ var bounds_group = new L.featureGroup([]);
     }
     function closeHelp(){help.hidden=true;btn.focus();}
     function openHelp(msg){
-        document.getElementById('gpsHelpReason').textContent='‘'+msg+'’';
         copyResult.textContent='';helpUrl.hidden=true;help.hidden=false;
-        document.getElementById('gpsHelpCopy').focus();
+        document.getElementById('gpsHelpChrome').focus();
     }
     document.getElementById('gpsHelpClose').addEventListener('click',closeHelp);
     help.addEventListener('keydown',function(e){if(e.key==='Escape')closeHelp();});
+    document.getElementById('gpsHelpChrome').addEventListener('click',function(){
+        var url=document.querySelector('meta[property="og:url"]').content;
+        var ua=navigator.userAgent || '';
+        copyResult.textContent='열리지 않으면 아래 주소 복사 버튼을 이용해 주세요.';
+        try{
+            if(/Android/i.test(ua)){
+                window.location.href='intent://'+url.replace(/^https:\/\//i,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+            }else if(/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints>1)){
+                window.location.href=url.replace(/^https:/i,'googlechromes:');
+            }else{
+                copyResult.textContent='크롬을 직접 실행한 후 복사한 주소를 붙여넣어 주세요.';
+            }
+        }catch(e){copyResult.textContent='웹지도 주소를 복사하여 크롬에서 열어 주세요.';}
+    });
     document.getElementById('gpsHelpCopy').addEventListener('click',async function(){
 var url=document.querySelector('meta[property="og:url"]').content;
 
