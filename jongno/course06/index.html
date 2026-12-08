@@ -152,6 +152,47 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 @media (prefers-reduced-motion: reduce){
     .gps-person-pulse{animation:none}
 }
+/* ===== GPS first-screen guidance v9: single SVG outline ===== */
+.gps-first-hint{
+    position:fixed;right:18px;bottom:94px;z-index:10021;
+    box-sizing:border-box;max-width:calc(100vw - 36px);
+    padding:10px 15px;background:transparent;
+    color:#FFFFFF;text-align:center;
+    font-family:"Noto Sans KR","맑은 고딕",sans-serif;
+    font-size:14px;font-weight:700;line-height:1.4;
+    pointer-events:none;isolation:isolate;
+}
+.gps-first-hint .gps-hint-emphasis{color:#FFEB85}
+.gps-first-hint[hidden]{display:none!important}
+.gps-first-hint .gps-hint-outline{
+    position:absolute;inset:0;width:100%;height:calc(100% + 12px);
+    overflow:visible;z-index:-1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.16));
+}
+@media(max-width:480px){
+    .gps-first-hint{right:14px;bottom:90px;max-width:calc(100vw - 28px)}
+}
+/* GPS recovery guidance */
+.gps-help-steps{list-style:none;padding:0;margin:16px 0;display:flex;flex-direction:column;gap:14px;text-align:left;font-size:14px;line-height:1.5}
+.gps-help-steps li{display:flex;align-items:center;gap:10px}
+.gps-help-steps li>span{flex:0 0 26px;height:26px;border-radius:50%;background:#426786;display:flex;align-items:center;justify-content:center;font-weight:700}
+.gps-help-steps small{font-size:12px;color:#fff}
+.gps-help[hidden]{display:none!important}
+.gps-help{position:fixed;inset:0;z-index:10060;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:"Noto Sans KR","맑은 고딕",sans-serif}
+.gps-help-card{width:360px;max-width:100%;max-height:85vh;overflow:auto;box-sizing:border-box;background:#153451;border:3px solid #426786;border-radius:14px;padding:20px 16px;color:#fff;text-align:center;box-shadow:0 4px 18px #0004;word-break:keep-all}
+.gps-help-card h2{font-size:18px;color:#FFEB85;margin:0 0 12px}.gps-help-card p{font-size:14px;line-height:1.65;margin:10px 0}.gps-help-card strong{color:#FFEB85}.gps-help-card hr{border:0;border-top:1px solid #426786;margin:14px 0}.gps-help-card button{width:100%;min-height:42px;border-radius:8px;font:700 14px "Noto Sans KR","맑은 고딕",sans-serif;cursor:pointer;margin-top:8px}.gps-help-copy{background:#fff;color:#153451;border:0}.gps-help-close{background:transparent;color:#fff;border:1px solid #426786}.gps-help-card input{width:100%;box-sizing:border-box;padding:8px;font-size:12px;margin-top:8px}.gps-help-card #gpsCopyResult{font-size:12px;color:#FFEB85;min-height:16px;margin:5px 0}
+.gps-help-chrome{background:#fff;color:#153451;border:0;display:flex;align-items:center;justify-content:center;gap:9px}.gps-help-chrome svg{width:25px;height:25px;flex:none}.gps-help-card .gps-help-copy{background:transparent;color:#fff;border:1px solid #fff}
+/* Initial browser guidance */
+.intro-card{max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow-y:auto}
+.intro-browser{margin-top:16px;padding-top:14px;border-top:1px solid #d8d8d8}
+.intro-browser[hidden]{display:none!important}
+.intro-browser p{margin:0 0 10px;color:#555;font-size:13px;line-height:1.5;word-break:keep-all}
+.intro-browser button{width:fit-content;max-width:100%;min-height:42px;margin:0 auto;padding:8px 18px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #226644;border-radius:8px;background:#EAF4EC;color:#226644;font:700 14px "Noto Sans KR","맑은 고딕",sans-serif;cursor:pointer}
+.intro-browser button svg{width:25px;height:25px;flex:none}
+.intro-browser #introChromeResult{margin:8px 0 0;color:#555;font-size:12px}
+.intro-resources{display:flex;gap:8px;margin:16px 0 0}
+.intro-resources a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 5px;box-sizing:border-box;border:1px solid #174a7e;border-radius:8px;background:#f4f8fd;color:#174a7e;font-size:13px;font-weight:800;text-decoration:none}
+.intro-resources a:hover{background:#e3effb}
+
 </style>
         <title>완재의 서울걷기 | 종로구 제6코스</title>
     </head>
@@ -174,6 +215,21 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
     </svg>
 </button>
 <div id="gpsStatus" class="gps-status" role="status" aria-live="polite"></div>
+<div id="gpsFirstHint" class="gps-first-hint" role="status" hidden><svg class="gps-hint-outline" aria-hidden="true"><path fill="#153451" stroke="#426786" stroke-width="3" stroke-linejoin="round"/></svg>아래 버튼을 눌러<br><span class="gps-hint-emphasis">현재 위치를 확인한 후</span><br>이용하세요.</div>
+
+<div id="gpsHelp" class="gps-help" hidden role="dialog" aria-modal="true" aria-labelledby="gpsHelpTitle">
+ <div class="gps-help-card">
+  <h2 id="gpsHelpTitle">GPS 연결 안내</h2>
+  <p>GPS가 연결되지 않을 경우<br>크롬에서 다시 접속해 주세요.</p><hr>
+  <button id="gpsHelpChrome" class="gps-help-chrome" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#DB4437"/><path d="M4 12 L17 34 L29 34 L16 46 A23 23 0 0 1 4 12" fill="#0F9D58"/><path d="M16 46 L30 22 L43 12 A23 23 0 0 1 16 46" fill="#F4B400"/><circle cx="24" cy="24" r="11" fill="#4285F4" stroke="#fff" stroke-width="2"/></svg>크롬에서 바로 열기</button>
+  <hr><p>바로 열기가 되지 않을 경우<br>웹지도 주소를 복사한 후<br>크롬 주소창에 붙여넣어 주세요.</p>
+  <button id="gpsHelpCopy" class="gps-help-copy" type="button">웹지도 주소 복사</button>
+  <input id="gpsHelpUrl" aria-label="웹지도 주소" readonly hidden>
+  <p id="gpsCopyResult" role="status" aria-live="polite"></p>
+  <button id="gpsHelpClose" class="gps-help-close" type="button">닫기</button>
+ </div>
+</div>
+
 
         <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
             <div class="intro-card">
@@ -186,6 +242,17 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
                     표시된 길을 따라 걷다가 자신만의 좋은 골목을 발견해 보셔도 좋습니다.
                 </p>
                 <p class="intro-emphasis">길은 어디로든 통합니다.</p>
+                <div class="intro-resources">
+                    <a href="../leaflet/jongno_course06_leaflet.pdf" target="_blank" rel="noopener noreferrer">📄 안내 리플릿</a>
+                    <a href="../maps/jongno_course06_map_A4.pdf" target="_blank" rel="noopener noreferrer">🗺️ 탐방지도</a>
+                </div>
+                <div id="introBrowser" class="intro-browser" hidden>
+                    
+<p><span style="color:#B05070">원활한 GPS 이용을 위해</span><br>
+<strong style="display:inline-block;margin-top:4px;color:#226644;font-size:17px;font-weight:800">크롬 접속을 권장합니다.</strong></p>
+                    <button id="introChrome" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#DB4437"/><path d="M4 12 L17 34 L29 34 L16 46 A23 23 0 0 1 4 12" fill="#0F9D58"/><path d="M16 46 L30 22 L43 12 A23 23 0 0 1 16 46" fill="#F4B400"/><circle cx="24" cy="24" r="11" fill="#4285F4" stroke="#fff" stroke-width="2"/></svg>크롬에서 바로 열기</button>
+                    <p id="introChromeResult" role="status" aria-live="polite" hidden></p>
+                </div>
                 <div class="intro-footer">
                     <label class="intro-check"><input id="introDontShow" type="checkbox">오늘은 다시 보지 않기</label>
                     <button id="introConfirm" class="intro-confirm" type="button">확인</button>
@@ -784,6 +851,14 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
     var dontShow=document.getElementById('introDontShow');
     var storageKey='wanjaeCourse06IntroHiddenDate';
     var todayKey=new Date().toISOString().slice(0,10);
+    try{
+        var arrival=new URL(window.location.href);
+        if(arrival.searchParams.get('skipIntro')==='1'){
+            overlay.classList.add('is-hidden');
+            arrival.searchParams.delete('skipIntro');
+            history.replaceState(history.state,'',arrival.href);
+        }
+    }catch(e){}
     try{if(localStorage.getItem(storageKey)===todayKey)overlay.classList.add('is-hidden');}catch(e){}
     function closeIntro(){
         if(dontShow.checked){try{localStorage.setItem(storageKey,todayKey);}catch(e){}}
@@ -806,6 +881,69 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
     var accuracyCircle = null;
     var firstFix = true;
     var lastPosition = null;
+
+
+    var help = document.getElementById('gpsHelp');
+    var helpUrl = document.getElementById('gpsHelpUrl');
+    var copyResult = document.getElementById('gpsCopyResult');
+    var pendingTimer = null, helpTimer = null, attempt = 0;
+    function cancelHelpTimer(){clearTimeout(helpTimer);helpTimer=null;}
+    function scheduleHelp(msg){
+        cancelHelpTimer();
+        showStatus(msg,3000);
+        var token=attempt;
+        helpTimer=setTimeout(function(){if(token===attempt){status.classList.remove('show');openHelp(msg);}},8000);
+    }
+    function closeHelp(){help.hidden=true;btn.focus();}
+    function openHelp(msg){
+        copyResult.textContent='';helpUrl.hidden=true;help.hidden=false;
+        document.getElementById('gpsHelpChrome').focus();
+    }
+    document.getElementById('gpsHelpClose').addEventListener('click',closeHelp);
+    help.addEventListener('keydown',function(e){if(e.key==='Escape')closeHelp();});
+    function openChrome(result, skipIntro){
+        var url=document.querySelector('meta[property="og:url"]').content;
+        if(skipIntro){var target=new URL(url);target.searchParams.set('skipIntro','1');url=target.href;}
+        var ua=navigator.userAgent || '';
+        result.textContent='열리지 않으면 웹지도 주소 복사 버튼을 이용해 주세요.';
+        try{
+            if(/Android/i.test(ua)){
+                window.location.href='intent://'+url.replace(/^https:\/\//i,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+            }else if(/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints>1)){
+                window.location.href=url.replace(/^https:/i,'googlechromes:');
+            }else{
+                result.textContent='크롬을 직접 실행한 후 복사한 주소를 붙여넣어 주세요.';
+            }
+        }catch(e){result.textContent='웹지도 주소를 복사하여 크롬에서 열어 주세요.';}
+    }
+    document.getElementById('gpsHelpChrome').addEventListener('click',function(){openChrome(copyResult,true);});
+    var introBrowser=document.getElementById('introBrowser');
+    var introChromeResult=document.getElementById('introChromeResult');
+    // Only offer the shortcut in recognized in-app browsers on mobile.
+    var introUA=navigator.userAgent || '';
+    var introMobile=/Android|iPhone|iPad|iPod/i.test(introUA) || (/Macintosh/i.test(introUA) && navigator.maxTouchPoints>1);
+    if(introMobile && /NAVER|KAKAOTALK|DaumApps|Instagram|FBAN|FBAV|; wv\)/i.test(introUA)){
+        introBrowser.hidden=false;
+    }
+    document.getElementById('introChrome').addEventListener('click',function(){
+        openChrome(introChromeResult,true);
+        introChromeResult.textContent='열리지 않으면 확인을 눌러 지도를 이용해 주세요.';
+        introChromeResult.hidden=false;
+    });
+    document.getElementById('gpsHelpCopy').addEventListener('click',async function(){
+var url=document.querySelector('meta[property="og:url"]').content;
+
+        try{await navigator.clipboard.writeText(url);copyResult.textContent='주소가 복사되었습니다.';return;}catch(e){}
+        helpUrl.value=url;helpUrl.hidden=false;helpUrl.focus();helpUrl.select();helpUrl.setSelectionRange(0,url.length);
+        try{if(document.execCommand('copy')){copyResult.textContent='주소가 복사되었습니다.';return;}}catch(e){}
+        copyResult.textContent='주소를 길게 눌러 직접 복사해 주세요.';
+    });
+    function stopFailedWatch(){
+        clearTimeout(pendingTimer);pendingTimer=null;attempt++;
+        if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;}
+        btn.classList.remove('is-active');
+    }
+
 
     function showStatus(msg, ms){
         status.textContent = msg;
@@ -922,6 +1060,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
     }
 
     function updatePosition(pos){
+        clearTimeout(pendingTimer);pendingTimer=null;cancelHelpTimer();help.hidden=true;btn.classList.add('is-active');
         var lat = pos.coords.latitude;
         var lng = pos.coords.longitude;
         var acc = Math.max(3, pos.coords.accuracy || 0);
@@ -962,23 +1101,26 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
         if(err && err.code === 1) msg = '위치 권한을 허용해 주세요.';
         else if(err && err.code === 2) msg = 'GPS 위치를 확인할 수 없습니다.';
         else if(err && err.code === 3) msg = 'GPS 응답 시간이 초과되었습니다.';
-        showStatus(msg, 3200);
-        btn.classList.remove('is-active');
+        if(firstFix || (err && err.code===1)){
+            stopFailedWatch();scheduleHelp(msg);
+        }else{showStatus(msg,3200);}
     }
-
     async function startGps(){
-        if(!navigator.geolocation){
-            showStatus('이 브라우저는 위치 기능을 지원하지 않습니다.');
-            return;
-        }
+        cancelHelpTimer();
+        if(!navigator.geolocation){scheduleHelp('이 브라우저는 위치 기능을 지원하지 않습니다.');return;}
         if(watchId === null){
             firstFix = true;
-            watchId = navigator.geolocation.watchPosition(
-                updatePosition, geoError,
-                {enableHighAccuracy:true, maximumAge:1000, timeout:12000}
-            );
+            var token=++attempt;
             btn.classList.add('is-active');
             showStatus('GPS 현재 위치를 확인하는 중…');
+            pendingTimer=setTimeout(function(){if(token===attempt && firstFix)geoError({code:3});},18000);
+            try{
+                watchId = navigator.geolocation.watchPosition(
+                    function(pos){if(token===attempt)updatePosition(pos);},
+                    function(err){if(token===attempt)geoError(err);},
+                    {enableHighAccuracy:true, maximumAge:1000, timeout:12000}
+                );
+            }catch(e){geoError(null);}
         }else if(lastPosition){
             map.setView(lastPosition, Math.max(map.getZoom(),18));
             showStatus('현재 위치로 이동');
@@ -991,5 +1133,48 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 </script>
 
     
-    </body>
+        <script>
+/* GPS guidance only: independent of existing GPS and map logic. */
+(function(){
+    var hint=document.getElementById('gpsFirstHint');
+    var btn=document.getElementById('gpsTestBtn');
+    var overlay=document.getElementById('introOverlay');
+    var shown=false, timer=null, observer=null;
+    function hideHint(){
+        shown=true;
+        hint.hidden=true;
+        clearTimeout(timer);
+        if(observer) observer.disconnect();
+    }
+    function alignHint(){
+        if(hint.hidden) return;
+        var h=hint.getBoundingClientRect(), g=btn.getBoundingClientRect();
+        var w=h.width, y=h.height-1.5, x=g.left+g.width/2-h.left;
+        var tip=y+10, r=9, l=1.5, q=w-1.5;
+        hint.querySelector('path').setAttribute('d',
+            'M '+(l+r)+' '+l+' H '+(q-r)+' Q '+q+' '+l+' '+q+' '+(l+r)+
+            ' V '+(y-r)+' Q '+q+' '+y+' '+(q-r)+' '+y+
+            ' H '+(x+10)+' L '+x+' '+tip+' L '+(x-10)+' '+y+
+            ' H '+(l+r)+' Q '+l+' '+y+' '+l+' '+(y-r)+
+            ' V '+(l+r)+' Q '+l+' '+l+' '+(l+r)+' '+l+' Z');
+        hint.style.bottom=(window.innerHeight-g.top+12)+'px';
+    }
+    window.addEventListener('resize',alignHint);
+    function showWhenReady(){
+        if(shown || (overlay && !overlay.classList.contains('is-hidden'))) return;
+        shown=true;
+        if(observer) observer.disconnect();
+        hint.hidden=false;
+        alignHint();
+        timer=setTimeout(hideHint,10000);
+    }
+    btn.addEventListener('click',hideHint,true);
+    if(overlay && !overlay.classList.contains('is-hidden')){
+        observer=new MutationObserver(showWhenReady);
+        observer.observe(overlay,{attributes:true,attributeFilter:['class']});
+    }
+    showWhenReady();
+})();
+</script>
+</body>
 </html>
