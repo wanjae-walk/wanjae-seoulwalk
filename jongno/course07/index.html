@@ -617,7 +617,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
         map.addLayer(layer__C07__3);
         function pop__C07__4(feature, layer) {
             var photo=photoSrc(feature.properties['PHOTO']);
-            var photoHtml=photo?'<div style="margin-bottom:10px;"><img src="'+photo+'" style="width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:8px;margin:0 0 10px 0;box-shadow:0 2px 6px rgba(0,0,0,.2);display:block;box-sizing:border-box;" onerror="this.style.display=\'none\'"></div>':'';
+            var photoHtml=photo?'<div style="margin-bottom:10px;"><img class="wg-photo-trigger" tabindex="0" role="button" aria-label="사진 확대" src="'+photo+'" style="width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:8px;margin:0 0 10px 0;box-shadow:0 2px 6px rgba(0,0,0,.2);display:block;box-sizing:border-box;" onerror="this.parentElement.style.display=\'none\'"><div style="font-size:11px;color:#666;text-align:center;margin-top:5px;">터치/클릭하면 사진을 확대해서 볼 수 있습니다.</div></div>':'';
             var popupContent =
                 '<div style="font-family:\'맑은 고딕\',sans-serif;width:260px;max-width:calc(100vw - 110px);box-sizing:border-box;">' +
                     photoHtml +
@@ -665,7 +665,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
         map.addLayer(layer__C07__4);
         function pop__C07__5(feature, layer) {
             var photo=photoSrc(feature.properties['PHOTO']);
-            var photoHtml=photo?'<div style="margin-bottom:10px;"><img src="'+photo+'" style="width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:8px;margin:0 0 10px 0;box-shadow:0 2px 6px rgba(0,0,0,.2);display:block;box-sizing:border-box;" onerror="this.style.display=\'none\'"></div>':'';
+            var photoHtml=photo?'<div style="margin-bottom:10px;"><img class="wg-photo-trigger" tabindex="0" role="button" aria-label="사진 확대" src="'+photo+'" style="width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:8px;margin:0 0 10px 0;box-shadow:0 2px 6px rgba(0,0,0,.2);display:block;box-sizing:border-box;" onerror="this.parentElement.style.display=\'none\'"><div style="font-size:11px;color:#666;text-align:center;margin-top:5px;">터치/클릭하면 사진을 확대해서 볼 수 있습니다.</div></div>':'';
             var url=safeUrl(feature.properties['URL']);
             var urlHtml=url?'<div style="margin-top:12px;padding-top:10px;border-top:1px solid #e2e2e2;"><a href="'+url+'" target="_blank" rel="noopener noreferrer" style="color:#174a7e;font-size:14px;font-weight:bold;text-decoration:none;">🔗 관련 링크</a></div>':'';
             var popupContent =
@@ -718,7 +718,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
         function pop__C07__6(feature, layer) {
             var url=safeUrl(feature.properties['URL']);
             var photo=photoSrc(feature.properties['PHOTO']);
-            var photoHtml=photo?'<div style="margin-bottom:10px;"><img src="'+photo+'" style="width:100%;height:170px;object-fit:cover;border-radius:8px;display:block;" onerror="this.style.display=\'none\'"></div>':'';
+            var photoHtml=photo?'<div style="margin-bottom:10px;"><img class="wg-photo-trigger" tabindex="0" role="button" aria-label="사진 확대" src="'+photo+'" style="width:100%;height:170px;object-fit:cover;border-radius:8px;display:block;" onerror="this.parentElement.style.display=\'none\'"><div style="font-size:11px;color:#666;text-align:center;margin-top:5px;">터치/클릭하면 사진을 확대해서 볼 수 있습니다.</div></div>':'';
             var nextPoi=safeText(feature.properties['NEXT_POI']).trim(), nextDist=safeText(feature.properties['NEXT_DIST']).trim(), nextTime=safeText(feature.properties['NEXT_TIME']).trim(), nextGuide=safeText(feature.properties['NEXT_GUIDE']).trim();
             var nextHtml='';
             var poiName=(safeText(feature.properties['WEB_LABEL'])||safeText(feature.properties['NAME'])).trim();
@@ -1190,5 +1190,34 @@ var url=document.querySelector('meta[property="og:url"]').content;
     showWhenReady();
 })();
 </script>
+<style>.wg-photo-trigger{cursor:zoom-in}#wg-modal{position:fixed;inset:0;z-index:99999;background:#000e;display:none;align-items:center;justify-content:center;overflow:hidden;touch-action:none}#wg-modal img{max-width:95vw;max-height:85vh;object-fit:contain;cursor:grab;touch-action:none}#wg-close{position:absolute;top:12px;right:12px;z-index:1;font-size:28px}#wg-zoom{position:absolute;bottom:16px;z-index:1;display:flex;gap:12px}#wg-zoom button{font-size:22px;padding:6px 16px}</style>
+<div id="wg-modal" role="dialog" aria-label="사진 확대"><button id="wg-close" aria-label="닫기">×</button><img alt="확대 사진"><div id="wg-zoom"><button data-z="-1">−</button><button data-z="1">＋</button></div></div>
+<script>(function(){var m=document.getElementById('wg-modal'),im=m.querySelector('img'),z=1,x=0,y=0,drag=null,points=new Map(),pinch=null;function draw(){im.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'}function zoom(d){z=Math.max(1,Math.min(5,z+d));if(z===1)x=y=0;draw()}function close(){points.clear();drag=null;pinch=null;m.style.display='none';im.removeAttribute('src')}function open(src){z=1;x=y=0;draw();im.src=src;m.style.display='flex';document.getElementById('wg-close').focus()}document.addEventListener('click', function(e) {
+    if (e.target.matches('.wg-photo-trigger')) {
+        open(e.target.currentSrc || e.target.src);
+    }
+}, true);
+m.addEventListener('click', function(e) {
+    if (e.target.id === 'wg-close') close();
+    if (e.target.dataset.z) zoom(Number(e.target.dataset.z) * .5);
+});
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && m.style.display === 'flex') {
+        e.stopPropagation();
+        close();
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.wg-photo-trigger')) {
+        e.preventDefault();
+        e.stopPropagation();
+        open(e.target.currentSrc || e.target.src);
+    }
+}, true);
+m.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?.25:-.25)},{passive:false});im.draggable=false;
+function pair(){var a=Array.from(points.values());return {d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};}
+function rebase(){drag=null;pinch=null;if(points.size===2){var p=pair(),r=m.getBoundingClientRect();pinch={d:Math.max(1,p.d),z:z,x:x,y:y,cx:p.x-r.left-r.width/2,cy:p.y-r.top-r.height/2};}else if(points.size===1){var p=Array.from(points.values())[0];drag=[p.x-x,p.y-y];}}
+m.addEventListener('pointerdown',function(e){if(e.target.closest('button')||points.size>=2||(e.pointerType==='mouse'&&e.button!==0))return;if(e.target!==im&&points.size===0){if(e.target===m)close();return;} e.preventDefault();points.set(e.pointerId,{x:e.clientX,y:e.clientY});m.setPointerCapture(e.pointerId);rebase();});
+m.addEventListener('pointermove',function(e){if(!points.has(e.pointerId))return;e.preventDefault();points.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&points.size===2){var p=pair(),r=m.getBoundingClientRect();z=Math.max(1,Math.min(5,pinch.z*p.d/pinch.d));var k=z/pinch.z;x=p.x-r.left-r.width/2-(pinch.cx-pinch.x)*k;y=p.y-r.top-r.height/2-(pinch.cy-pinch.y)*k;if(z===1)x=y=0;draw();}else if(drag&&z>1){x=e.clientX-drag[0];y=e.clientY-drag[1];draw();}});
+function endPointer(e){if(points.delete(e.pointerId))rebase();}m.addEventListener('pointerup',endPointer);m.addEventListener('pointercancel',endPointer);m.addEventListener('lostpointercapture',endPointer);
+})();</script>
 </body>
 </html>
