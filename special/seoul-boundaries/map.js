@@ -113,12 +113,13 @@ function addLocationControl(map) {
     let generation = 0;
 
     control.onAdd = () => {
-        const container = L.DomUtil.create('div', 'leaflet-bar');
+        const container = L.DomUtil.create('div');
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = '◎ 내 위치';
         button.setAttribute('aria-pressed', 'false');
         button.style.setProperty('--layer-color', '#215b9b');
+        button.style.border = '2px solid #215b9b';
         container.appendChild(button);
         L.DomEvent.disableClickPropagation(container);
         L.DomEvent.disableScrollPropagation(container);
