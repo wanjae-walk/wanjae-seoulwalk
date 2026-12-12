@@ -79,7 +79,7 @@ function initializeMap() {
                 style: { color: settings.color, weight: settings.weight, fillOpacity: 0.035 },
                 onEachFeature(feature, boundary) {
                     const popup = document.createElement('strong');
-                    popup.textContent = settings.name + ' · ' + feature.properties.name;
+                    popup.textContent = feature.properties.name;
                     boundary.bindPopup(popup);
                 }
             });
