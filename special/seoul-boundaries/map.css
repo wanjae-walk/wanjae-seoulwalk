@@ -53,3 +53,32 @@ footer { padding: 5px 12px; font-size: 11px; }
 .map-nav a{display:flex;align-items:center;justify-content:center;position:relative;min-height:0;margin:0;padding:0 6px;box-sizing:border-box;text-align:center;color:#174a7e;font-family:"Noto Sans KR","맑은 고딕",sans-serif;font-size:12px;line-height:1.25;font-weight:700;text-decoration:none;white-space:nowrap}
 .map-nav a + a::before{content:"";position:absolute;top:0;inset-inline:0;height:1px;background:rgba(23,74,126,.32);pointer-events:none}.map-nav a:hover{background:#174a7e;color:#fff}
 @media (max-width:480px) { .map-nav { right:12px; } }
+
+.location-hint {
+    position: absolute;
+    right: 2px;
+    bottom: calc(100% + 12px);
+    width: min(180px, calc(100vw - 30px));
+    padding: 8px 10px;
+    border: 2px solid #426786;
+    border-radius: 10px;
+    background: #153451;
+    color: white;
+    text-align: center;
+    font: 700 13px/1.45 system-ui, "맑은 고딕", sans-serif;
+    pointer-events: none;
+}
+.location-hint[hidden] { display: none; }
+.location-hint strong { color: #ffeb85; }
+.location-hint::after {
+    content: "";
+    position: absolute;
+    right: 21px;
+    bottom: -7px;
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+    background: #153451;
+    border-right: 2px solid #426786;
+    border-bottom: 2px solid #426786;
+}

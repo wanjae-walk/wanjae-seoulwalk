@@ -116,10 +116,29 @@ function addLocationControl(map) {
         const container = L.DomUtil.create('div');
         const button = document.createElement('button');
         button.type = 'button';
-        button.textContent = '◎ 내 위치';
+        button.textContent = '내 위치';
         button.setAttribute('aria-pressed', 'false');
         button.className = 'location-button';
-        container.appendChild(button);
+        const hint = document.createElement('div');
+        hint.id = 'location-hint';
+        hint.className = 'location-hint';
+        const emphasis = document.createElement('strong');
+        emphasis.textContent = '현재 위치를 확인한 후';
+        hint.append('아래 버튼을 눌러', document.createElement('br'), emphasis,
+            document.createElement('br'), '이용하세요.');
+        container.append(hint, button);
+        button.setAttribute('aria-describedby', hint.id);
+
+        function dismissHint() {
+            hint.hidden = true;
+            button.removeAttribute('aria-describedby');
+        }
+
+        const hintTimer = window.setTimeout(dismissHint, 7000);
+        button.addEventListener('click', () => {
+            window.clearTimeout(hintTimer);
+            dismissHint();
+        }, { once: true });
         L.DomEvent.disableClickPropagation(container);
         L.DomEvent.disableScrollPropagation(container);
 
@@ -134,7 +153,7 @@ function addLocationControl(map) {
                 positionMarker = undefined;
                 accuracyCircle = undefined;
             }
-            button.textContent = '◎ 내 위치';
+            button.textContent = '내 위치';
             button.setAttribute('aria-pressed', 'false');
         }
 
