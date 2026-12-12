@@ -15,9 +15,9 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="서울 동네 경계 지도 커버">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="map.css?v=course-menu-5">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="map.js?v=gps-button-cover-3"></script>
+<script defer src="map.js?v=course-menu-5"></script>
 </head>
 <body>
 <header>
@@ -29,7 +29,13 @@
   </nav>
   <p id="status" role="status">자치구 경계를 불러오는 중입니다.</p>
 </header>
-<main id="map" aria-label="서울 동네 경계 지도"></main>
+<div class="map-frame">
+  <main id="map" aria-label="서울 동네 경계 지도"></main>
+  <nav class="map-nav" aria-label="완재의 서울걷기">
+    <a href="../../index.html">⌂ 서울 25개 자치구</a>
+    <a href="https://blog.naver.com/kedistar" target="_blank" rel="noopener noreferrer">🚶 완재의 서울걷기 블로그</a>
+  </nav>
+</div>
 <footer>경계 자료 · 완재의 서울걷기 QGIS 프로젝트 ‘서울시 기초공간정보’</footer>
 </body>
 </html>

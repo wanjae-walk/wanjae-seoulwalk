@@ -39,3 +39,17 @@ footer { padding: 5px 12px; font-size: 11px; }
     -webkit-text-stroke: 3px white;
     pointer-events: none;
 }
+
+.location-button {
+    --layer-color: #215b9b;
+    min-height: 38px;
+    padding: 3px 11px;
+    border: 2px solid var(--layer-color);
+}
+
+.map-frame { position: relative; min-height: 0; }
+.map-frame #map { height: 100%; }
+.map-nav{position:absolute;top:12px;right:14px;z-index:9999;width:170px;display:flex;flex-direction:column;overflow:hidden;background:rgba(255,255,255,.96);border:1px solid #174a7e;border-radius:9px;box-shadow:0 2px 8px rgba(0,0,0,.20)}
+.map-nav a{display:flex;align-items:center;justify-content:center;min-height:38px;padding:7px 6px;box-sizing:border-box;text-align:center;border-bottom:1px solid rgba(23,74,126,.32);color:#174a7e;font-family:"Noto Sans KR","맑은 고딕",sans-serif;font-size:12px;line-height:1.25;font-weight:700;text-decoration:none;white-space:nowrap}
+.map-nav a:last-child{border-bottom:0}.map-nav a:hover{background:#174a7e;color:#fff}
+@media (max-width:480px) { .map-nav { right:12px; } }

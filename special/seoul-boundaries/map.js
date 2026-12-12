@@ -106,7 +106,7 @@ function initializeMap() {
 
 
 function addLocationControl(map) {
-    const control = L.control({ position: 'topright' });
+    const control = L.control({ position: 'bottomright' });
     let positionMarker;
     let accuracyCircle;
     let watchId = null;
@@ -118,8 +118,7 @@ function addLocationControl(map) {
         button.type = 'button';
         button.textContent = '◎ 내 위치';
         button.setAttribute('aria-pressed', 'false');
-        button.style.setProperty('--layer-color', '#215b9b');
-        button.style.border = '2px solid #215b9b';
+        button.className = 'location-button';
         container.appendChild(button);
         L.DomEvent.disableClickPropagation(container);
         L.DomEvent.disableScrollPropagation(container);
