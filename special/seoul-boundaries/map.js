@@ -23,6 +23,8 @@ function initializeMap() {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
+    addLocationControl(map);
+
     const labels = L.layerGroup().addTo(map);
     const datasets = new Map();
     let activeLayer;
@@ -100,4 +102,91 @@ function initializeMap() {
 
     buttons.forEach(button => button.addEventListener('click', () => showLayer(button.dataset.layer)));
     showLayer('district');
+}
+
+
+function addLocationControl(map) {
+    const control = L.control({ position: 'topright' });
+    let positionMarker;
+    let accuracyCircle;
+    let watchId = null;
+    let generation = 0;
+
+    control.onAdd = () => {
+        const container = L.DomUtil.create('div', 'leaflet-bar');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = '◎ 내 위치';
+        button.setAttribute('aria-pressed', 'false');
+        button.style.setProperty('--layer-color', '#215b9b');
+        container.appendChild(button);
+        L.DomEvent.disableClickPropagation(container);
+        L.DomEvent.disableScrollPropagation(container);
+
+        function stopTracking() {
+            if (watchId === null) return;
+            generation++;
+            navigator.geolocation.clearWatch(watchId);
+            watchId = null;
+            if (positionMarker) {
+                positionMarker.remove();
+                accuracyCircle.remove();
+                positionMarker = undefined;
+                accuracyCircle = undefined;
+            }
+            button.textContent = '◎ 내 위치';
+            button.setAttribute('aria-pressed', 'false');
+        }
+
+        window.addEventListener('pagehide', stopTracking);
+        button.addEventListener('click', () => {
+            if (watchId !== null) {
+                stopTracking();
+                return;
+            }
+
+            if (!navigator.geolocation) {
+                statusText.textContent = '이 브라우저에서는 현재 위치를 확인할 수 없습니다.';
+                return;
+            }
+
+            const current = ++generation;
+            button.textContent = '위치 확인 중… · 취소';
+            button.setAttribute('aria-pressed', 'true');
+            watchId = navigator.geolocation.watchPosition(({ coords }) => {
+                if (current !== generation) return;
+                const position = [coords.latitude, coords.longitude];
+                const firstPosition = !positionMarker;
+                if (firstPosition) {
+                    accuracyCircle = L.circle(position, {
+                        radius: coords.accuracy, color: '#2165b8',
+                        weight: 1, fillOpacity: 0.1, interactive: false
+                    }).addTo(map);
+                    positionMarker = L.circleMarker(position, {
+                        radius: 7, color: '#fff', weight: 2,
+                        fillColor: '#236bce', fillOpacity: 1, interactive: false
+                    }).addTo(map);
+                } else {
+                    accuracyCircle.setLatLng(position).setRadius(coords.accuracy);
+                    positionMarker.setLatLng(position);
+                }
+
+                accuracyCircle.bringToFront();
+                positionMarker.bringToFront();
+                if (firstPosition) map.setView(position, Math.max(map.getZoom(), 16));
+                button.textContent = '위치 추적 끄기';
+            }, error => {
+                if (current !== generation) return;
+                if (error.code === 1) {
+                    stopTracking();
+                    statusText.textContent = '브라우저에서 위치 권한을 허용한 뒤 다시 눌러 주세요.';
+                    return;
+                }
+                button.textContent = '위치 신호 대기 중 · 취소';
+                statusText.textContent = '위치 신호를 기다리는 중입니다. 잠시 기다리거나 휴대폰 위치 설정을 확인해 주세요.';
+            }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+        });
+        return container;
+    };
+    control.addTo(map);
 }
