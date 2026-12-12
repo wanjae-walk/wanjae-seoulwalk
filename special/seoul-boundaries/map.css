@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    font: 15px/1.5 system-ui, "맑은 고딕", sans-serif;
+    background: #f8f7f2;
+    color: #23352e;
+}
+header { padding: 12px 16px 8px; }
+h1 { margin: 0 0 8px; font-size: 23px; line-height: 1.3; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+button {
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    color: var(--layer-color);
+    background: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+[data-layer="district"] { --layer-color: #704696; }
+[data-layer="admin"] { --layer-color: #2d69b4; }
+[data-layer="legal"] { --layer-color: #2c734b; }
+button[aria-pressed="true"] { background: var(--layer-color); color: white; }
+button:focus-visible { outline: 2px solid #23352e; outline-offset: 2px; }
+#status { margin: 6px 0 0; min-height: 1.5em; font-size: 13px; }
+#map { background: #e9eee6; }
+footer { padding: 5px 12px; font-size: 11px; }
+.boundary-label {
+    white-space: nowrap;
+    text-align: center;
+    font: bold 13px/1.1 system-ui, "맑은 고딕", sans-serif;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 3px white;
+    pointer-events: none;
+}

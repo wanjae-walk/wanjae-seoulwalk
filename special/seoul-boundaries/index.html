@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="서울의 자치구·행정동·법정동 경계와 이름을 확인하는 지도입니다.">
+<title>서울 동네 경계 지도 | 완재의 서울걷기</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="map.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="map.js"></script>
+</head>
+<body>
+<header>
+  <h1>서울 동네 경계 지도</h1>
+  <nav aria-label="경계 종류">
+    <button type="button" data-layer="district" aria-pressed="true">자치구</button>
+    <button type="button" data-layer="admin" aria-pressed="false">행정동</button>
+    <button type="button" data-layer="legal" aria-pressed="false">법정동</button>
+  </nav>
+  <p id="status" role="status">자치구 경계를 불러오는 중입니다.</p>
+</header>
+<main id="map" aria-label="서울 동네 경계 지도"></main>
+<footer>경계 자료 · 완재의 서울걷기 QGIS 프로젝트 ‘서울시 기초공간정보’</footer>
+</body>
+</html>
