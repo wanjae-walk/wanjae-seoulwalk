@@ -18,6 +18,33 @@
 <link rel="stylesheet" href="map.css?v=compact-hint-10">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script defer src="map.js?v=location-hint-9"></script>
+<!-- Initial guidance: adapted from Jongno course 08 -->
+<style>
+.intro-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.28);box-sizing:border-box}
+.intro-overlay.is-hidden{display:none}
+.intro-card{position:relative;width:min(390px,calc(100vw - 36px));box-sizing:border-box;padding:28px 22px 20px;background:rgba(255,255,255,.98);border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.28);font-family:"Noto Sans KR","맑은 고딕",sans-serif;color:#222;text-align:center}
+.intro-close{position:absolute;top:10px;right:12px;border:0;background:transparent;color:#444;font-size:26px;line-height:1;cursor:pointer}
+.intro-icon{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#174a7e;color:#fff;font-size:30px}
+.intro-title{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #d8d8d8;color:#174a7e;font-size:24px;line-height:1.3;font-weight:800}
+.intro-text{margin:0;font-size:15px;line-height:1.8;word-break:keep-all}
+.intro-emphasis{margin:16px 0 0;color:#174a7e;font-size:18px;font-weight:800}
+.intro-complete-date{margin:10px 0 0;color:#d97706;font-size:14px;font-weight:800;letter-spacing:.2px}
+.intro-resources{display:flex;gap:8px;margin:16px 0 0}
+.intro-resources a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 5px;box-sizing:border-box;border:1px solid #174a7e;border-radius:8px;background:#f4f8fd;color:#174a7e;font-size:13px;font-weight:800;text-decoration:none}
+.intro-resources a:hover{background:#e3effb}
+.intro-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid #d8d8d8}
+.intro-check{display:flex;align-items:center;gap:6px;color:#666;font-size:13px;text-align:left}
+.intro-confirm{min-width:88px;padding:10px 18px;border:0;border-radius:8px;background:#174a7e;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+@media(max-width:480px){.intro-card{padding:26px 18px 18px}.intro-title{font-size:22px}.intro-text{font-size:14px;line-height:1.75}}
+.intro-card{max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow-y:auto}
+.intro-browser{margin-top:16px;padding-top:14px;border-top:1px solid #d8d8d8}
+.intro-browser[hidden]{display:none!important}
+.intro-browser p{margin:0 0 10px;color:#555;font-size:13px;line-height:1.5;word-break:keep-all}
+.intro-browser button{width:fit-content;max-width:100%;min-height:42px;margin:0 auto;padding:8px 18px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #226644;border-radius:8px;background:#EAF4EC;color:#226644;font:700 14px "Noto Sans KR","맑은 고딕",sans-serif;cursor:pointer}
+.intro-browser button svg{width:25px;height:25px;flex:none}
+.intro-browser #introChromeResult{margin:8px 0 0;color:#555;font-size:12px}
+.intro-overlay .intro-title{display:block}.intro-overlay .intro-card{overscroll-behavior:contain}.intro-overlay .intro-check input{width:auto}.intro-overlay .intro-close{padding:0 5px}.intro-overlay .intro-text{color:#222}.intro-layer-key{display:flex;justify-content:center;gap:8px;margin:12px 0}.intro-layer-key span{border:1px solid currentColor;border-radius:7px;padding:5px 10px;font-weight:700;font-size:14px}.intro-browser #introChromeResult[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <header>
@@ -37,5 +64,86 @@
   </nav>
 </div>
 <footer>경계 자료 · 완재의 서울걷기 QGIS 프로젝트 ‘서울시 기초공간정보’</footer>
+        <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+            <div class="intro-card">
+                <button id="introClose" class="intro-close" type="button" aria-label="안내 닫기">×</button>
+                <div class="intro-icon" aria-hidden="true">🚶</div>
+                <h1 id="introTitle" class="intro-title">서울 동네 경계 지도 안내</h1>
+                <p class="intro-text">서울의 자치구, 행정동, 법정동의<br>이름과 경계를 확인할 수 있는 지도입니다.</p>
+                <div class="intro-layer-key"><span style="color:#69448D">자치구</span><span style="color:#2C66A8">행정동</span><span style="color:#2C7253">법정동</span></div>
+                <p class="intro-text">지도에서 ‘내 위치’ 버튼을 누르면<br>현재 위치를 확인할 수 있습니다.</p>
+                <p class="intro-emphasis">천천히 걸으며, 서울을 이해하다.</p>
+                <div id="introBrowser" class="intro-browser" hidden>
+                    
+<p><span style="color:#B05070">원활한 GPS 이용을 위해</span><br>
+<strong style="display:inline-block;margin-top:4px;color:#226644;font-size:17px;font-weight:800">크롬 접속을 권장합니다.</strong></p>
+                    <button id="introChrome" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#DB4437"/><path d="M4 12 L17 34 L29 34 L16 46 A23 23 0 0 1 4 12" fill="#0F9D58"/><path d="M16 46 L30 22 L43 12 A23 23 0 0 1 16 46" fill="#F4B400"/><circle cx="24" cy="24" r="11" fill="#4285F4" stroke="#fff" stroke-width="2"/></svg>크롬에서 바로 열기</button>
+                    <p id="introChromeResult" role="status" aria-live="polite" hidden></p>
+                </div>
+                <div class="intro-footer">
+                    <label class="intro-check"><input id="introDontShow" type="checkbox">오늘은 다시 보지 않기</label>
+                    <button id="introConfirm" class="intro-confirm" type="button">확인</button>
+                </div>
+            </div>
+        </div>
+<script>
+(function(){
+    var overlay=document.getElementById('introOverlay');
+    var closeBtn=document.getElementById('introClose');
+    var confirmBtn=document.getElementById('introConfirm');
+    var dontShow=document.getElementById('introDontShow');
+    var storageKey='wanjaeSeoulBoundariesIntroHiddenDate';
+    var todayKey=new Date().toLocaleDateString('sv-SE');
+    try{
+        var arrival=new URL(window.location.href);
+        if(arrival.searchParams.get('skipIntro')==='1'){
+            overlay.classList.add('is-hidden');
+            arrival.searchParams.delete('skipIntro');
+            history.replaceState(history.state,'',arrival.href);
+        }
+    }catch(e){}
+    try{if(localStorage.getItem(storageKey)===todayKey)overlay.classList.add('is-hidden');}catch(e){}
+    function closeIntro(){
+        if(dontShow.checked){try{localStorage.setItem(storageKey,todayKey);}catch(e){}}
+        overlay.classList.add('is-hidden');
+    }
+    overlay.addEventListener('keydown',function(e){if(e.key==='Escape')closeIntro();});
+    closeBtn.addEventListener('click',closeIntro);
+    confirmBtn.addEventListener('click',closeIntro);
+    overlay.addEventListener('click',function(e){if(e.target===overlay)closeIntro();});
+})();
+
+(function(){
+    function openChrome(result, skipIntro){
+        var url=document.querySelector('meta[property="og:url"]').content;
+        if(skipIntro){var target=new URL(url);target.searchParams.set('skipIntro','1');url=target.href;}
+        var ua=navigator.userAgent || '';
+        result.textContent='열리지 않으면 브라우저 메뉴에서 외부 브라우저로 열어 주세요.';
+        try{
+            if(/Android/i.test(ua)){
+                window.location.href='intent://'+url.replace(/^https:\/\//i,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+            }else if(/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints>1)){
+                window.location.href=url.replace(/^https:/i,'googlechromes:');
+            }else{
+                result.textContent='크롬을 직접 실행한 후 복사한 주소를 붙여넣어 주세요.';
+            }
+        }catch(e){result.textContent='웹지도 주소를 복사하여 크롬에서 열어 주세요.';}
+    }
+    var introBrowser=document.getElementById('introBrowser');
+    var introChromeResult=document.getElementById('introChromeResult');
+    // Only offer the shortcut in recognized in-app browsers on mobile.
+    var introUA=navigator.userAgent || '';
+    var introMobile=/Android|iPhone|iPad|iPod/i.test(introUA) || (/Macintosh/i.test(introUA) && navigator.maxTouchPoints>1);
+    if(introMobile && /NAVER|KAKAOTALK|DaumApps|Instagram|FBAN|FBAV|; wv\)/i.test(introUA)){
+        introBrowser.hidden=false;
+    }
+    document.getElementById('introChrome').addEventListener('click',function(){
+        openChrome(introChromeResult,true);
+        introChromeResult.textContent='열리지 않으면 브라우저 메뉴에서 외부 브라우저로 열어 주세요.';
+        introChromeResult.hidden=false;
+    });
+
+})();
+</script>
 </body>
 </html>
