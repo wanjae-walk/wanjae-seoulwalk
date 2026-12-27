@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#214e3b">
 <title>완재의 서울걷기</title>
-<meta name="description" content="천천히 걸으며, 서울을 이해하다. 서울 25개 자치구 걷기코스와 탐방자료집, 특별기획을 만나 보세요.">
+<meta name="description" content="천천히 걸으며, 서울을 이해하다. 서울 25개 자치구 걷기코스와 탐방자료집, 함께 읽는 책, 특별기획을 만나 보세요.">
 <link rel="canonical" href="https://wanjae-walk.github.io/wanjae-seoulwalk/home/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="완재의 서울걷기">
 <meta property="og:title" content="완재의 서울걷기 | 서울걷기 아카이브">
-<meta property="og:description" content="천천히 걸으며, 서울을 이해하다. 서울 25개 자치구의 걷기코스와 웹지도, 탐방자료집을 만나 보세요.">
+<meta property="og:description" content="천천히 걸으며, 서울을 이해하다. 서울 25개 자치구의 걷기코스와 웹지도, 탐방자료집과 함께 읽는 책을 만나 보세요.">
 <meta property="og:url" content="https://wanjae-walk.github.io/wanjae-seoulwalk/home/">
 <meta property="og:image" content="https://wanjae-walk.github.io/wanjae-seoulwalk/home/cover.png">
 <meta property="og:image:type" content="image/png">
@@ -202,6 +202,33 @@ footer .copyright{margin:8px 0 0}
   .card{gap:8px}
 }
 
+
+/* V1.8: four main destinations; a compact mobile column and a desktop grid. */
+nav.primary{grid-template-columns:minmax(0,1fr)}
+@media(min-height:681px) and (max-width:767px){
+  main{padding-block:clamp(10px,1.6vh,15px);gap:clamp(11px,1.7vh,16px)}
+  nav.primary{gap:clamp(8px,1.2vh,12px)}
+  .card{min-height:clamp(61px,8.35vh,77px);padding-block:8px}
+  .special a{min-height:clamp(64px,8.8vh,78px)}
+}
+@media(min-width:768px){
+  .shell{max-width:720px;min-height:min(100vh,700px);min-height:min(100dvh,700px)}
+  main{padding-inline:20px;gap:16px}
+  nav.primary{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card{min-height:76px;padding:11px 13px;gap:11px}
+  .label strong{font-size:17px}
+  .label small{font-size:12px}
+  .special{gap:12px}
+  .special a{min-height:70px}
+  footer{padding-inline:20px}
+}
+@media(min-width:768px) and (max-height:730px){
+  main{padding-block:10px;gap:11px}
+  nav.primary{gap:9px}
+  .card{min-height:64px;padding:8px 11px}
+  .special a{min-height:60px}
+}
+
 </style>
 </head>
 <body>
@@ -235,6 +262,7 @@ footer .copyright{margin:8px 0 0}
 <a class="card" href="../#districts"><span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg></span><span class="label"><strong>서울 걷기코스</strong><small>25개 자치구별 탐방코스와 웹지도</small></span><span class="arrow" aria-hidden="true"></span></a>
 <a class="card" href="https://blog.naver.com/kedistar/224524174036"><span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6C9 3 5 3 3 4v15c4-1 7 0 9 2 2-2 5-3 9-2V4c-2-1-6-1-9 2Zm0 0v15"/></svg></span><span class="label"><strong>탐방자료집</strong><small>길에서 만나는 명소와 역사 이야기</small></span><span class="arrow" aria-hidden="true"></span></a>
 <a class="card" href="https://blog.naver.com/kedistar"><span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v6M8 2v3M15 2v3M8 8h7M8 12h4M8 16h2"/><path d="m14 17 5-5a1.5 1.5 0 0 1 2 2l-5 5-3 1 1-3Z"/></svg></span><span class="label"><strong>완재의 서울걷기 블로그</strong><small>직접 걸으며 기록한 서울 이야기</small></span><span class="arrow" aria-hidden="true"></span></a>
+<a class="card" href="https://blog.naver.com/kedistar/224533058232"><span class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="9" y="4" width="5" height="16" rx="1"/><path d="m15.3 5.5 3.8-1 3.8 14.5-3.8 1zM3 8h5M9 8h5M2 22h20"/></svg></span><span class="label"><strong>함께 읽는 책</strong><small>서울을 더 깊이 이해하는 책</small></span><span class="arrow" aria-hidden="true"></span></a>
 </nav>
 <section aria-labelledby="special-title"><h2 class="section-title" id="special-title">서울걷기 특별기획</h2>
 <div class="special">
