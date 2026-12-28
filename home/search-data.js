@@ -1,21 +1,163 @@
-// 완재의 서울걷기 검색 데이터 V2.5 - 종로구 제8·9코스
+// 완재의 서울걷기 검색 데이터 V2.8 - 종로구 제7·8·9코스
 window.WANJAE_SEARCH_DATA = [
   {
     "type": "탐방코스",
     "area": "종로구 제7코스",
     "title": "부암동, 예술과 자연을 걷다",
-    "description": "부암동의 예술과 자연을 만나는 탐방코스",
-    "keywords": "부암동 환기미술관 백석동천 예술 자연",
+    "description": "부암동의 한옥·미술관·숲길과 역사문화",
+    "keywords": "부암동 예술 자연",
     "links": [
       [
-        "걷기코스 목록",
-        "https://wanjae-walk.github.io/wanjae-seoulwalk/#districts"
+        "제7코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course07/"
       ],
       [
-        "탐방자료집 목록",
-        "https://blog.naver.com/kedistar/224524174036"
+        "제7코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224532420794"
+      ],
+      [
+        "제7코스 블로그",
+        "https://blog.naver.com/kedistar/224436902066"
       ]
-    ]
+    ],
+    "places": [
+      {
+        "name": "광화문역 2번 출구 KT지사 버스정류장",
+        "label": "1. 광화문역 2번 출구 KT지사 버스정류장",
+        "type": "주요 명소",
+        "category": "교통",
+        "description": "제7코스의 출발점입니다. 광화문역 2번 출구에서 나와 KT지사 앞 버스정류장에서 부암동 방향 버스(1020번, 7212번)를 이용합니다.",
+        "keywords": "지하철, 버스, 출발점",
+        "photoPath": "images/종로구/제7코스/종로_C07_01_광화문역 2번 출구.jpg",
+        "latitude": 37.57230879193022,
+        "longitude": 126.97738931508816,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course07/?poi=%EA%B4%91%ED%99%94%EB%AC%B8%EC%97%AD+2%EB%B2%88+%EC%B6%9C%EA%B5%AC+KT%EC%A7%80%EC%82%AC+%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5&kind=poi&skipIntro=1#19/37.5723088/126.9773893"
+      },
+      {
+        "name": "창의문",
+        "label": "2. 창의문",
+        "type": "주요 명소",
+        "category": "역사문화",
+        "description": "창의문은 한양도성의 사소문 가운데 하나로, 북소문이라고도 불립니다. 자하문이라는 이름으로도 잘 알려져 있으며, 현재 남아 있는 문루는 조선 영조 때 다시 세운 것입니다.",
+        "keywords": "한양도성, 사소문, 자하문, 창의문",
+        "photoPath": "images/종로구/제7코스/종로_C07_02_창의문.jpg",
+        "latitude": 37.592598540600534,
+        "longitude": 126.96659141692479,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course07/?poi=%EC%B0%BD%EC%9D%98%EB%AC%B8&kind=poi&skipIntro=1#19/37.5925985/126.9665914"
+      },
+      {
+        "name": "무계원",
+        "label": "3. 무계원",
+        "type": "주요 명소",
+        "category": "전통문화",
+        "description": "무계원은 부암동에 자리한 전통문화공간으로, 한옥의 아름다움과 전통문화를 함께 만날 수 있는 곳입니다. 고즈넉한 한옥과 마당이 부암동 골목의 분위기와 잘 어우러집니다.",
+        "keywords": "부암동, 한옥, 전통문화, 무계원",
+        "photoPath": "images/종로구/제7코스/종로_C07_03_무계원.jpg",
+        "latitude": 37.591792709245404,
+        "longitude": 126.9635905386854,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course07/?poi=%EB%AC%B4%EA%B3%84%EC%9B%90&kind=poi&skipIntro=1#19/37.5917927/126.9635905"
+      },
+      {
+        "name": "석파정 서울미술관",
+        "label": "4. 석파정 서울미술관",
+        "type": "주요 명소",
+        "category": "문화예술",
+        "description": "석파정 서울미술관은 현대미술 전시와 조선 후기 흥선대원군의 별서였던 석파정을 함께 만날 수 있는 문화공간입니다. 미술관 뒤편 석파정은 자연 지형과 전통 건축이 어우러진 부암동의 대표적인 역사문화 공간입니다.",
+        "keywords": "석파정, 서울미술관, 흥선대원군, 미술, 전통건축",
+        "photoPath": "images/종로구/제7코스/종로_C07_04_석파정 서울미술관.jpg",
+        "latitude": 37.59499700573309,
+        "longitude": 126.96338868731415,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course07/?poi=%EC%84%9D%ED%8C%8C%EC%A0%95+%EC%84%9C%EC%9A%B8%EB%AF%B8%EC%88%A0%EA%B4%80&kind=poi&skipIntro=1#19/37.5949970/126.9633887"
+      },
+      {
+        "name": "환기미술관",
+        "label": "5. 환기미술관",
+        "type": "주요 명소",
+        "category": "문화예술",
+        "description": "환기미술관은 한국 추상미술을 대표하는 화가 김환기의 예술세계를 기리기 위해 세워진 미술관입니다. 김환기의 작품과 자료를 통해 그의 예술세계를 살펴볼 수 있으며, 부암동의 자연환경과 어우러진 건축 공간도 인상적입니다.",
+        "keywords": "김환기, 추상미술, 미술관, 부암동",
+        "photoPath": "images/종로구/제7코스/종로_C07_05_환기미술관.jpg",
+        "latitude": 37.594270492293774,
+        "longitude": 126.96594806895544,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course07/?poi=%ED%99%98%EA%B8%B0%EB%AF%B8%EC%88%A0%EA%B4%80&kind=poi&skipIntro=1#19/37.5942705/126.9659481"
+      },
+      {
+        "name": "백석동천(백사실계곡)",
+        "label": "6. 백석동천(백사실계곡)",
+        "type": "주요 명소",
+        "category": "자연·역사문화",
+        "description": "백석동천은 북악산 자락에 자리한 별서 유적과 자연경관이 어우러진 곳으로, 백사실계곡이라는 이름으로도 잘 알려져 있습니다. 숲과 계곡, 연못과 건물터 등이 남아 있어 도심 속에서 옛 별서의 정취와 자연을 함께 느낄 수 있습니다.",
+        "keywords": "백석동천, 백사실계곡, 별서, 계곡, 북악산",
+        "photoPath": "images/종로구/제7코스/종로_C07_06_백석동천 백사실계곡.jpg",
+        "latitude": 37.59906639056467,
+        "longitude": 126.96736385575326,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course07/?poi=%EB%B0%B1%EC%84%9D%EB%8F%99%EC%B2%9C%28%EB%B0%B1%EC%82%AC%EC%8B%A4%EA%B3%84%EA%B3%A1%29&kind=poi&skipIntro=1#19/37.5990664/126.9673639"
+      },
+      {
+        "name": "세검정",
+        "label": "7. 세검정",
+        "type": "주요 명소",
+        "category": "역사문화",
+        "description": "세검정은 홍제천 계곡가에 자리한 정자로, 예부터 경치가 아름다운 곳으로 알려져 있습니다. 현재의 정자는 화재로 소실된 옛 세검정을 복원한 것으로, 주변의 물길과 산세가 어우러진 세검정 일대의 대표적인 역사문화 명소입니다.",
+        "keywords": "세검정, 홍제천, 정자, 역사문화",
+        "photoPath": "images/종로구/제7코스/종로_C07_07_세검정.jpg",
+        "latitude": 37.600961152980375,
+        "longitude": 126.95971915412261,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course07/?poi=%EC%84%B8%EA%B2%80%EC%A0%95&kind=poi&skipIntro=1#19/37.6009612/126.9597192"
+      },
+      {
+        "name": "홍지문 및 탕춘대성",
+        "label": "8. 홍지문 및 탕춘대성",
+        "type": "주요 명소",
+        "category": "역사문화",
+        "description": "홍지문은 조선 숙종 때 한양도성과 북한산성을 연결하기 위해 쌓은 탕춘대성의 성문입니다. 홍제천 위 오간수문과 성곽이 함께 남아 있어 서울의 옛 방어체계를 살펴볼 수 있는 역사문화유산입니다.",
+        "keywords": "홍지문, 탕춘대성, 한양도성, 북한산성, 홍제천",
+        "photoPath": "images/종로구/제7코스/종로_C07_08_홍지문 및 탕춘대성.jpg",
+        "latitude": 37.598786347009636,
+        "longitude": 126.9567066714864,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course07/?poi=%ED%99%8D%EC%A7%80%EB%AC%B8+%EB%B0%8F+%ED%83%95%EC%B6%98%EB%8C%80%EC%84%B1&kind=poi&skipIntro=1#19/37.5987863/126.9567067"
+      },
+      {
+        "name": "상명대입구·석파정 버스정류장",
+        "label": "9. 상명대입구·석파정 버스정류장(광화문 복귀)",
+        "type": "주요 명소",
+        "category": "교통",
+        "description": "홍지문과 탕춘대성 탐방을 마친 후 상명대입구·석파정 버스정류장으로 이동합니다. 이곳에서 광화문 방면 버스를 이용해 출발지로 돌아가며 제7코스 여정을 마무리합니다.",
+        "keywords": "버스정류장, 광화문, 복귀",
+        "photoPath": "images/종로구/제7코스/종로_C07_09_버스정류장.jpg",
+        "latitude": 37.59976522085237,
+        "longitude": 126.95812108575349,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course07/?poi=%EC%83%81%EB%AA%85%EB%8C%80%EC%9E%85%EA%B5%AC%C2%B7%EC%84%9D%ED%8C%8C%EC%A0%95+%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5&kind=poi&skipIntro=1#19/37.5997652/126.9581211"
+      },
+      {
+        "name": "영화 기생충 촬영지",
+        "label": "영화 기생충 촬영지",
+        "type": "볼거리",
+        "category": "",
+        "description": "봉준호 감독의 영화 〈기생충〉(2019)에 등장하는 계단 장면이 촬영된 부암동 일대입니다. 영화 속 인물들이 이동하는 장면의 배경으로 사용된 장소로, 실제 서울의 골목과 계단을 살펴볼 수 있습니다.",
+        "keywords": "",
+        "photoPath": "images/종로구/제7코스/종로_C07_SPOT_01_기생충 영화촬영지.jpg",
+        "latitude": 37.593053041929394,
+        "longitude": 126.96387969538645,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course07/?poi=%EC%98%81%ED%99%94+%EA%B8%B0%EC%83%9D%EC%B6%A9+%EC%B4%AC%EC%98%81%EC%A7%80&kind=spot&skipIntro=1#19/37.5930530/126.9638797"
+      },
+      {
+        "name": "목인박물관 목석원",
+        "label": "목인박물관 목석원",
+        "type": "완재’s Pick",
+        "category": "박물관·전시",
+        "description": "목인박물관 목석원은 전통 목조각과 석조각을 전시하는 사립박물관입니다. 다양한 목인(木人)과 석조 유물을 통해 우리 조상들의 생활문화와 예술세계를 살펴볼 수 있습니다. 야외 정원에서는 자연과 함께 배치된 여러 석조각을 감상할 수 있습니다.",
+        "keywords": "목인, 전통 목조각, 석조각, 야외정원",
+        "photoPath": "",
+        "latitude": 37.588972948568994,
+        "longitude": 126.96321555892891,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course07/?poi=%EB%AA%A9%EC%9D%B8%EB%B0%95%EB%AC%BC%EA%B4%80+%EB%AA%A9%EC%84%9D%EC%9B%90&kind=poi&skipIntro=1#19/37.5889729/126.9632156"
+      }
+    ],
+    "source": "종로구_C07_Master.gpkg",
+    "distanceKm": 4.28,
+    "walkingMinutes": 65,
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/leaflet/jongno_course07_cover.png"
   },
   {
     "type": "탐방코스",
