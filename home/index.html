@@ -370,7 +370,7 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
     <p class="archive-search-count" id="archive-search-count" role="status" aria-live="polite" hidden></p>
     <ul class="archive-search-results" id="archive-search-results"></ul>
     <p class="archive-search-empty" id="archive-search-empty" hidden>등록된 자료 중 일치하는 검색 결과가 없습니다.<br>다른 검색어 또는 자료 유형으로 찾아보세요.</p>
-    <p class="archive-search-note">V2.1 시범 운영: 종로구 제9코스 13개 장소는 개별 위치로 연결됩니다. 나머지는 기존 시범 자료입니다. 네이버 전체 검색과 별개입니다.</p>
+    <p class="archive-search-note">V2.3 시범 운영: 종로구 제9코스 13개 장소는 개별 위치로 연결됩니다. 나머지는 기존 시범 자료입니다. 네이버 전체 검색과 별개입니다.</p>
   </div>
 </dialog>
 <script src="search-data.js"></script>
@@ -387,6 +387,54 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
   const results=document.getElementById('archive-search-results');
   const empty=document.getElementById('archive-search-empty');
   let selected='전체';
+  // V2.3: Remember search state on the current history entry before opening a result.
+  // sessionStorage is a one-shot fallback for WebViews that discard history.state.
+  const returnKey='wanjae-archive-search-return-v1';
+  const returnScope=location.origin+location.pathname;
+  function rememberSearch(){
+    if(!dialog.open || !input.value.trim()) return;
+    const snapshot={scope:returnScope,query:input.value,type:selected,scroll:dialog.scrollTop,savedAt:Date.now()};
+    try{history.replaceState({...history.state,[returnKey]:snapshot},'');}catch(e){}
+    try{sessionStorage.setItem(returnKey,JSON.stringify(snapshot));}catch(e){}
+  }
+  function clearRememberedSearch(){
+    try{
+      if(history.state && history.state[returnKey]){
+        const state={...history.state};delete state[returnKey];history.replaceState(state,'');
+      }
+    }catch(e){}
+    try{
+      const fallback=JSON.parse(sessionStorage.getItem(returnKey)||'null');
+      if(fallback && fallback.scope===returnScope)sessionStorage.removeItem(returnKey);
+    }catch(e){}
+  }
+  function validSnapshot(s){
+    return s && s.scope===returnScope && typeof s.query==='string' && s.query.trim() &&
+      ['전체','탐방코스','함께 읽는 책','특별기획'].includes(s.type) &&
+      typeof s.scroll==='number' && Number.isFinite(s.scroll);
+  }
+  function restoreSearch(){
+    let snapshot=null;
+    try{snapshot=history.state && history.state[returnKey];}catch(e){}
+    try{
+      const fallback=JSON.parse(sessionStorage.getItem(returnKey)||'null');
+      if(validSnapshot(fallback)){
+        if(!validSnapshot(snapshot) && Date.now()-fallback.savedAt<3600000)snapshot=fallback;
+        sessionStorage.removeItem(returnKey);
+      }
+    }catch(e){}
+    if(!validSnapshot(snapshot))return;
+    // Avoid reopening the phone keyboard; reconstruct the same results and restore scroll.
+    const rebuild=!dialog.open || input.value!==snapshot.query || selected!==snapshot.type;
+    input.value=snapshot.query;setType(snapshot.type);
+    if(!dialog.open)dialog.showModal();
+    document.body.style.overflow='hidden';
+    if(rebuild)render();
+    dialog.querySelector('.archive-search-close').focus({preventScroll:true});
+    const scroll=Math.max(0,snapshot.scroll);
+    dialog.scrollTop=scroll;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(dialog.open)dialog.scrollTop=scroll;}));
+  }
   const norm = value => String(value??'').normalize('NFKC').toLowerCase().replace(/[\s·.,ㆍ-]+/g,'');
   const searchable = values => norm(values.join(' '));
   function render(){
@@ -450,12 +498,19 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
   }
   trigger.addEventListener('click',()=>{dialog.showModal();document.body.style.overflow='hidden';input.focus({preventScroll:true});render();});
   dialog.querySelector('.archive-search-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{document.body.style.overflow='';trigger.focus({preventScroll:true});});
+  dialog.addEventListener('close',()=>{clearRememberedSearch();document.body.style.overflow='';trigger.focus({preventScroll:true});});
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-  input.addEventListener('input',()=>{setType('전체');render();});
+  input.addEventListener('input',()=>{clearRememberedSearch();setType('전체');render();});
   dialog.querySelector('form').addEventListener('submit',e=>{e.preventDefault();render();});
-  filters.addEventListener('click',e=>{const b=e.target.closest('button[data-type]');if(b){setType(b.dataset.type);render();}});
-  dialog.querySelector('.archive-search-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){input.value=b.textContent;setType('전체');render();input.focus({preventScroll:true});}});
+  filters.addEventListener('click',e=>{const b=e.target.closest('button[data-type]');if(b){clearRememberedSearch();setType(b.dataset.type);render();}});
+  dialog.querySelector('.archive-search-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){clearRememberedSearch();input.value=b.textContent;setType('전체');render();input.focus({preventScroll:true});}});
+  // Save synchronously before the result link navigates in this tab.
+  results.addEventListener('click',e=>{
+    const link=e.target.closest('a[href]');
+    if(link && !e.defaultPrevented && e.button===0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey)rememberSearch();
+  });
+  // pageshow fires on normal navigation as well as browser back/forward cache restoration.
+  window.addEventListener('pageshow',restoreSearch);
 })();
 </script>
 
