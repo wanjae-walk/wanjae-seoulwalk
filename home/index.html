@@ -231,9 +231,9 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
 
 
 /* V1.9: 자료찾기 — 기존 홈페이지의 높이와 메뉴 구조 유지 */
-.hero .archive-search-trigger{position:absolute;z-index:2;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 11px;border-radius:22px;border:1px solid #e1ca9f88;background:#214e3bef;color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px #152e2726}
-.archive-search-trigger svg{width:19px;height:19px;flex:none;color:var(--gold)}
-.archive-search-trigger:hover{background:#35664c}
+.hero .archive-search-trigger{position:absolute;z-index:2;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 11px;border-radius:22px;border:1px solid #e1ca9f;background:#e1ca9f;color:#214e3b;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px #152e2726}
+.archive-search-trigger svg{width:19px;height:19px;flex:none;color:#214e3b}
+.hero .archive-search-trigger:hover{background:#ead8b5;border-color:#ead8b5}
 .archive-search-trigger:focus-visible,.archive-search button:focus-visible,.archive-search input:focus-visible{outline:3px solid #bb8628;outline-offset:2px}
 .archive-search{box-sizing:border-box;width:min(100% - 24px,600px);max-width:600px;max-height:min(86dvh,760px);padding:0;border:1px solid #d8e4d7;border-radius:18px;background:#f7f8f4;color:var(--forest);box-shadow:0 16px 70px #142f2455;overflow:auto}
 .archive-search::backdrop{background:#122e25a6}
@@ -370,7 +370,7 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
     <p class="archive-search-count" id="archive-search-count" role="status" aria-live="polite" hidden></p>
     <ul class="archive-search-results" id="archive-search-results"></ul>
     <p class="archive-search-empty" id="archive-search-empty" hidden>등록된 자료 중 일치하는 검색 결과가 없습니다.<br>다른 검색어 또는 자료 유형으로 찾아보세요.</p>
-    <p class="archive-search-note">V2.3 시범 운영: 종로구 제9코스 13개 장소는 개별 위치로 연결됩니다. 나머지는 기존 시범 자료입니다. 네이버 전체 검색과 별개입니다.</p>
+    <p class="archive-search-note">V2.4 시범 운영: 종로구 제9코스 13개 장소는 개별 위치로 연결됩니다. 나머지는 기존 시범 자료입니다. 네이버 전체 검색과 별개입니다.</p>
   </div>
 </dialog>
 <script src="search-data.js"></script>
