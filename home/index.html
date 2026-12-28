@@ -229,11 +229,69 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
   .special a{min-height:60px}
 }
 
+
+/* V1.9: 자료찾기 — 기존 홈페이지의 높이와 메뉴 구조 유지 */
+.hero .archive-search-trigger{position:absolute;z-index:2;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 11px;border-radius:22px;border:1px solid #e1ca9f88;background:#214e3bef;color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px #152e2726}
+.archive-search-trigger svg{width:19px;height:19px;flex:none;color:var(--gold)}
+.archive-search-trigger:hover{background:#35664c}
+.archive-search-trigger:focus-visible,.archive-search button:focus-visible,.archive-search input:focus-visible{outline:3px solid #bb8628;outline-offset:2px}
+.archive-search{box-sizing:border-box;width:min(100% - 24px,600px);max-width:600px;max-height:min(86dvh,760px);padding:0;border:1px solid #d8e4d7;border-radius:18px;background:#f7f8f4;color:var(--forest);box-shadow:0 16px 70px #142f2455;overflow:auto}
+.archive-search::backdrop{background:#122e25a6}
+.archive-search-header{position:sticky;top:0;z-index:1;background:#f7f8f4;padding:19px 18px 12px;border-bottom:1px solid #dce5db}
+.archive-search-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.archive-search-heading h2{font-size:21px;letter-spacing:-.045em;line-height:1.35;margin:0;display:flex;align-items:center;gap:8px}
+.archive-search-heading h2 svg{width:23px;height:23px}
+.archive-search button{font:inherit;cursor:pointer;color:inherit}
+.archive-search-close{background:#e5eee3;border:0;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;flex:none}
+.archive-search-close svg{width:21px;height:21px}
+.archive-search-form{display:flex;gap:7px;min-width:0}
+.archive-search-field{display:flex;align-items:center;gap:7px;min-width:0;flex:1;border:1px solid #b5cabb;border-radius:10px;background:#fff;padding:0 10px}
+.archive-search-field svg{width:19px;height:19px;flex:none;color:#537b60}
+.archive-search-field input{width:100%;min-width:0;border:0;background:transparent;color:var(--forest);font:inherit;font-size:16px;height:46px;padding:0;outline:none}
+.archive-search-field:focus-within{outline:2px solid #60836b;outline-offset:1px}
+.archive-search-form button{border:0;border-radius:10px;background:var(--forest);color:#fff;font-size:14px;font-weight:600;padding:0 15px;white-space:nowrap;min-height:46px}
+.archive-search-body{padding:15px 18px 20px}
+.archive-search-hint{font-size:13px;line-height:1.6;color:#53685a;margin:0 0 12px}
+.archive-search-chips{display:flex;flex-wrap:wrap;gap:7px}
+.archive-search-chips button,.archive-search-filters button{min-height:36px;background:#fff;border:1px solid #ccdbcd;border-radius:20px;font-size:13px;padding:6px 12px}
+.archive-search-filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.archive-search-filters button[aria-pressed="true"]{color:#fff;background:#285d43;border-color:#285d43}
+.archive-search-count{font-size:13px;color:#53685a;margin:0 0 10px}
+.archive-search-results{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.archive-search-result{border:1px solid #dce5db;border-radius:12px;background:#fff;padding:14px}
+.archive-search-result .kind{display:block;color:#55745e;font-size:12px;margin:0 0 4px}
+.archive-search-result h3{font-size:17px;line-height:1.45;letter-spacing:-.035em;margin:0}
+.archive-search-result p{font-size:13px;line-height:1.5;color:#53685a;margin:5px 0 11px}
+.archive-search-result .result-links{display:flex;flex-wrap:wrap;gap:8px}
+.archive-search-result a{display:inline-flex;align-items:center;min-height:36px;border:1px solid #c4d4c5;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:600;color:#214e3b;background:#edf2e9}
+.archive-search-note{border-top:1px solid #dce5db;margin:17px 0 0;padding-top:11px;font-size:12px;color:#64766a;line-height:1.5}
+.archive-search-empty{padding:20px 0;text-align:center;font-size:14px;color:#53685a;line-height:1.7}
+[hidden]{display:none!important}
+@media(max-width:340px){.hero .archive-search-trigger{top:9px;right:9px;min-height:40px;padding-inline:8px;gap:4px;font-size:11px}.archive-search-header,.archive-search-body{padding-inline:12px}}
+@media(max-height:680px){.hero .archive-search-trigger{top:8px;right:9px}}
+
+
+/* V2.0: source-based place matches. */
+.archive-search-result .matched-places{border-top:1px solid #e3ebe1;margin:10px 0 12px;padding-top:10px}
+.archive-search-result .match-title{font-size:12px;font-weight:700;color:#55745e;margin:0 0 6px}
+.archive-search-result .match-list{list-style:none;display:grid;gap:5px;margin:0;padding:0}
+.archive-search-result .match-list li{font-size:13px;line-height:1.45;background:#edf2e9;border-radius:6px;padding:7px 9px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.archive-search-result .match-kind{font-size:11px;color:#58705d;white-space:nowrap}
+.archive-search-result .route-info{font-size:12px;font-weight:600;color:#53685a;margin:0 0 9px}
+.archive-search-result .result-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:9px 0}
+.archive-search-load-error{padding:10px;border:1px solid #e1ca9f;border-radius:8px;background:#fff5df;font-size:13px;line-height:1.55}
+
+.archive-search-result .match-list li{display:block;padding:10px}
+.archive-search-result .place-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.archive-search-result .place-description{font-size:12px;line-height:1.55;margin:5px 0 8px}
+.archive-search-result a.place-map{display:flex;align-items:center;justify-content:center;background:#285d43;border-color:#285d43;color:#fff;min-height:40px;margin-top:7px;font-size:13px}
+.archive-search-result a.place-map svg{width:16px;height:16px;margin-right:5px}
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="hero">
+<button type="button" class="archive-search-trigger" id="archive-search-open" aria-haspopup="dialog" aria-controls="archive-search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>자료찾기</span></button>
 <div class="hero-art" role="img" aria-label="녹색 산 능선, 금빛 완재 현판과 산을 향해 굽이치는 걷는 길">
 <svg viewBox="0 0 360 108" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <rect width="360" height="108" fill="#214e3b"/>
@@ -283,5 +341,123 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
 <p class="copyright">© 완재의 서울걷기 2026–2035</p>
 </footer>
 </div>
+
+<dialog class="archive-search" id="archive-search" aria-labelledby="archive-search-title">
+  <div class="archive-search-header">
+    <div class="archive-search-heading">
+      <h2 id="archive-search-title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>자료찾기</h2>
+      <button class="archive-search-close" type="button" aria-label="자료찾기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <form class="archive-search-form" role="search">
+      <div class="archive-search-field"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="archive-search-input" type="search" placeholder="지역·명소·인물·주제" aria-label="검색어" autocomplete="off" enterkeyhint="search"></div>
+      <button type="submit">검색</button>
+    </form>
+    <div class="archive-search-filters" aria-label="자료 유형" hidden>
+      <button type="button" data-type="전체" aria-pressed="true">전체</button>
+      <button type="button" data-type="탐방코스" aria-pressed="false">탐방코스</button>
+      <button type="button" data-type="함께 읽는 책" aria-pressed="false">함께 읽는 책</button>
+      <button type="button" data-type="특별기획" aria-pressed="false">특별기획</button>
+    </div>
+  </div>
+  <div class="archive-search-body">
+    <div id="archive-search-intro">
+      <p class="archive-search-hint">완재의 서울걷기에서 관심 있는 장소와 자료를 찾아보세요.</p>
+      <div class="archive-search-chips" aria-label="추천 검색어">
+        <button type="button">창신동</button><button type="button">정순왕후</button><button type="button">한양도성</button><button type="button">경성백경</button>
+      </div>
+    </div>
+    <p id="archive-search-load-error" class="archive-search-load-error" role="alert" hidden>검색 데이터 파일을 불러오지 못했습니다. index.html과 search-data.js가 같은 폴더에 있는지 확인해 주세요.</p>
+    <p class="archive-search-count" id="archive-search-count" role="status" aria-live="polite" hidden></p>
+    <ul class="archive-search-results" id="archive-search-results"></ul>
+    <p class="archive-search-empty" id="archive-search-empty" hidden>등록된 자료 중 일치하는 검색 결과가 없습니다.<br>다른 검색어 또는 자료 유형으로 찾아보세요.</p>
+    <p class="archive-search-note">V2.1 시범 운영: 종로구 제9코스 13개 장소는 개별 위치로 연결됩니다. 나머지는 기존 시범 자료입니다. 네이버 전체 검색과 별개입니다.</p>
+  </div>
+</dialog>
+<script src="search-data.js"></script>
+<script>
+(() => {
+  'use strict';
+  const records=Array.isArray(window.WANJAE_SEARCH_DATA)?window.WANJAE_SEARCH_DATA:null;
+  const dialog=document.getElementById('archive-search');
+  const trigger=document.getElementById('archive-search-open');
+  const input=document.getElementById('archive-search-input');
+  const intro=document.getElementById('archive-search-intro');
+  const filters=dialog.querySelector('.archive-search-filters');
+  const count=document.getElementById('archive-search-count');
+  const results=document.getElementById('archive-search-results');
+  const empty=document.getElementById('archive-search-empty');
+  let selected='전체';
+  const norm = value => String(value??'').normalize('NFKC').toLowerCase().replace(/[\s·.,ㆍ-]+/g,'');
+  const searchable = values => norm(values.join(' '));
+  function render(){
+    const q=input.value.trim();
+    results.replaceChildren();
+    intro.hidden=!!q; filters.hidden=!q; count.hidden=!q; empty.hidden=true;
+    if(!records){
+      document.getElementById('archive-search-load-error').hidden=false;
+      count.hidden=true;filters.hidden=true;
+      return;
+    }
+    if(!q) return;
+    const terms=q.split(/\s+/).map(norm).filter(Boolean);
+    if(!terms.length){count.textContent='검색어를 입력해 주세요.';return;}
+    const matches = haystack => terms.every(t=>haystack.includes(t)) || haystack.includes(norm(q));
+    const placeText = p => searchable([p.name,p.label,p.type,p.category,p.description,p.keywords]);
+    const found=records.filter(r=>(selected==='전체'||r.type===selected)&&matches(searchable([
+      r.type,r.area,r.title,r.description,r.keywords,...(r.places||[]).map(placeText)
+    ])));
+    count.textContent='검색 결과 '+found.length+'건';
+    empty.hidden=found.length!==0;
+    for(const r of found){
+      const item=document.createElement('li');item.className='archive-search-result';
+      const kind=document.createElement('span');kind.className='kind';kind.textContent=r.area;
+      const title=document.createElement('h3');title.textContent=r.title;
+      item.append(kind,title);
+      if(r.imageUrl){
+        const img=document.createElement('img');img.className='result-cover';img.alt=r.title+' 대표 사진';img.src=r.imageUrl;
+        img.loading='lazy';img.addEventListener('error',()=>img.remove());item.append(img);
+      }
+      const desc=document.createElement('p');desc.textContent=r.description;item.append(desc);
+      if(typeof r.distanceKm==='number' && typeof r.walkingMinutes==='number'){
+        const info=document.createElement('p');info.className='route-info';info.textContent=r.distanceKm.toFixed(2)+' km · 순수 도보 약 '+r.walkingMinutes+'분';item.append(info);
+      }
+      const hits=(r.places||[]).filter(p=>matches(placeText(p)));
+      if(hits.length){
+        const match=document.createElement('div');match.className='matched-places';
+        const heading=document.createElement('p');heading.className='match-title';heading.textContent='일치하는 장소 · '+hits.length+'곳';
+        const list=document.createElement('ul');list.className='match-list';
+        for(const p of hits){
+          const li=document.createElement('li');
+          const row=document.createElement('div');row.className='place-name';
+          const name=document.createElement('strong');name.textContent=p.label||p.name;
+          const type=document.createElement('span');type.className='match-kind';type.textContent=p.type;
+          row.append(name,type);li.append(row);
+          if(p.description){const pd=document.createElement('p');pd.className='place-description';pd.textContent=p.description;li.append(pd);}
+          if(p.mapUrl){const a=document.createElement('a');a.className='place-map';a.href=p.mapUrl;a.textContent='웹지도에서 '+p.name+' 위치 보기';li.append(a);}
+          list.append(li);
+        }
+        match.append(heading,list);item.append(match);
+      }
+      const links=document.createElement('div');links.className='result-links';
+      for(const [label,url] of r.links){
+        const a=document.createElement('a');a.textContent=label;a.href=url;links.append(a);
+      }
+      item.append(links);results.append(item);
+    }
+  }
+  function setType(type){
+    selected=type;filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===type)));
+  }
+  trigger.addEventListener('click',()=>{dialog.showModal();document.body.style.overflow='hidden';input.focus({preventScroll:true});render();});
+  dialog.querySelector('.archive-search-close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{document.body.style.overflow='';trigger.focus({preventScroll:true});});
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+  input.addEventListener('input',()=>{setType('전체');render();});
+  dialog.querySelector('form').addEventListener('submit',e=>{e.preventDefault();render();});
+  filters.addEventListener('click',e=>{const b=e.target.closest('button[data-type]');if(b){setType(b.dataset.type);render();}});
+  dialog.querySelector('.archive-search-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){input.value=b.textContent;setType('전체');render();input.focus({preventScroll:true});}});
+})();
+</script>
+
 </body>
 </html>
