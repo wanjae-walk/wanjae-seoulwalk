@@ -370,7 +370,7 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
     <p class="archive-search-count" id="archive-search-count" role="status" aria-live="polite" hidden></p>
     <ul class="archive-search-results" id="archive-search-results"></ul>
     <p class="archive-search-empty" id="archive-search-empty" hidden>등록된 자료 중 일치하는 검색 결과가 없습니다.<br>다른 검색어 또는 자료 유형으로 찾아보세요.</p>
-    <p class="archive-search-note">V2.4 시범 운영: 종로구 제9코스 13개 장소는 개별 위치로 연결됩니다. 나머지는 기존 시범 자료입니다. 네이버 전체 검색과 별개입니다.</p>
+    <p class="archive-search-note">V2.5 시범 운영: 종로구 제8·9코스 25개 장소는 개별 위치로 연결됩니다. 코스 주제·명소·볼거리·완재 추천 및 등록 설명을 검색합니다. 나머지는 기존 시범 자료입니다.</p>
   </div>
 </dialog>
 <script src="search-data.js"></script>
@@ -450,10 +450,39 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
     const terms=q.split(/\s+/).map(norm).filter(Boolean);
     if(!terms.length){count.textContent='검색어를 입력해 주세요.';return;}
     const matches = haystack => terms.every(t=>haystack.includes(t)) || haystack.includes(norm(q));
-    const placeText = p => searchable([p.name,p.label,p.type,p.category,p.description,p.keywords]);
-    const found=records.filter(r=>(selected==='전체'||r.type===selected)&&matches(searchable([
-      r.type,r.area,r.title,r.description,r.keywords,...(r.places||[]).map(placeText)
-    ])));
+    // V2.5: 검색 범위는 코스 주제와 등록된 장소의 이름·키워드·설명으로 제한.
+    // 서로 다른 장소의 설명을 합쳐서 일치시키지 않는다.
+    const qnorm=norm(q);
+    const exact = v => norm(v)===qnorm;
+    function courseScore(r){
+      if(exact(r.title)||exact(r.area))return 95;
+      if(matches(searchable([r.area,r.title])))return 85;
+      if(matches(searchable([r.description,r.keywords])))return 65;
+      if(matches(searchable([r.area,r.title,r.description,r.keywords])))return 60;
+      return 0;
+    }
+    function placeScore(p,r){
+      const name=norm(p.name), key=searchable([p.category,p.keywords]), desc=norm(p.description);
+      if(exact(p.name))return 110;
+      if(matches(name))return 100;
+      if(matches(key))return 80;
+      if(matches(desc))return 50;
+      // 복합 검색은 같은 장소 안에서만 허용. 코스명·지역명으로 범위를 좁힐 수 있다.
+      const local=searchable([p.name,p.category,p.keywords,p.description]);
+      if(matches(local))return 60;
+      const scope=searchable([r.area,r.title]);
+      if(terms.some(t=>local.includes(t)&&!scope.includes(t)) &&
+          terms.every(t=>local.includes(t)||scope.includes(t)))return 45;
+      return 0;
+    }
+    const ranked=records.filter(r=>selected==='전체'||r.type===selected).map(r=>{
+      const hits=(r.places||[]).map(p=>({p,score:placeScore(p,r)})).filter(h=>h.score>0)
+        .sort((a,b)=>b.score-a.score);
+      const own=courseScore(r);
+      return {r,hits,score:Math.max(own,...hits.map(h=>h.score))};
+    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+    const found=ranked.map(x=>x.r);
+    const hitMap=new Map(ranked.map(x=>[x.r,x.hits.map(h=>h.p)]));
     count.textContent='검색 결과 '+found.length+'건';
     empty.hidden=found.length!==0;
     for(const r of found){
@@ -469,7 +498,7 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
       if(typeof r.distanceKm==='number' && typeof r.walkingMinutes==='number'){
         const info=document.createElement('p');info.className='route-info';info.textContent=r.distanceKm.toFixed(2)+' km · 순수 도보 약 '+r.walkingMinutes+'분';item.append(info);
       }
-      const hits=(r.places||[]).filter(p=>matches(placeText(p)));
+      const hits=hitMap.get(r)||[];
       if(hits.length){
         const match=document.createElement('div');match.className='matched-places';
         const heading=document.createElement('p');heading.className='match-title';heading.textContent='일치하는 장소 · '+hits.length+'곳';

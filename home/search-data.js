@@ -1,4 +1,4 @@
-// 완재의 서울걷기 검색 데이터 V2.2 - 제9코스 개별 게시글 연결
+// 완재의 서울걷기 검색 데이터 V2.5 - 종로구 제8·9코스
 window.WANJAE_SEARCH_DATA = [
   {
     "type": "탐방코스",
@@ -21,18 +21,172 @@ window.WANJAE_SEARCH_DATA = [
     "type": "탐방코스",
     "area": "종로구 제8코스",
     "title": "성 밖에 남은 시간, 숭인동을 걷다",
-    "description": "정순왕후의 삶과 숭인동의 역사",
-    "keywords": "숭인동 창신역 비우당 자주동천 정업원 정순왕후 삼각산청룡사 청룡사 동망봉 동망정 숭인재 묘각사 풍물거리시장 동관왕묘 동묘 영도교",
+    "description": "정순왕후의 이야기·숭인동의 역사와 생활문화",
+    "keywords": "숭인동 정순왕후 단종",
     "links": [
       [
-        "걷기코스 목록",
-        "https://wanjae-walk.github.io/wanjae-seoulwalk/#districts"
+        "제8코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-jongno/course08/"
       ],
       [
-        "탐방자료집 목록",
-        "https://blog.naver.com/kedistar/224524174036"
+        "제8코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224524165442"
+      ],
+      [
+        "제8코스 블로그",
+        "https://blog.naver.com/kedistar/224512981204"
       ]
-    ]
+    ],
+    "places": [
+      {
+        "name": "창신역 2번 출구",
+        "label": "1. 창신역 2번 출구",
+        "type": "주요 명소",
+        "category": "교통·출발점",
+        "description": "종로구 제8코스의 출발점입니다. 창신역 2번 출구에서 출발해 삼각산청룡사와 정업원 터로 향하며, 숭인동에 남은 정순왕후의 이야기를 따라가는 탐방을 시작합니다.",
+        "keywords": "창신역, 6호선, 출발점",
+        "photoPath": "images/종로구/제8코스/종로_C08_01_창신역 2번 출구.jpg",
+        "latitude": 37.579987133464996,
+        "longitude": 127.01503763361683,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-jongno/course08/?poi=%EC%B0%BD%EC%8B%A0%EC%97%AD+2%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5799871/127.0150376"
+      },
+      {
+        "name": "비우당·자주동천",
+        "label": "2. 비우당·자주동천",
+        "type": "주요 명소",
+        "category": "역사인물·유적",
+        "description": "비우당 곁에는 정순왕후가 옷감을 물들였다는 이야기가 전해지는 자주동천이 있습니다. 바위에 새겨진 ‘자주동천’ 글씨를 살펴보며 정순왕후에게 전해 내려오는 이야기를 만나볼 수 있습니다.",
+        "keywords": "비우당, 자주동천, 정순왕후, 염색, 창신동",
+        "photoPath": "images/종로구/제8코스/종로_C08_02_비우당 자주동천.jpg",
+        "latitude": 37.58093092428922,
+        "longitude": 127.01309393278618,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-jongno/course08/?poi=%EB%B9%84%EC%9A%B0%EB%8B%B9%C2%B7%EC%9E%90%EC%A3%BC%EB%8F%99%EC%B2%9C&kind=poi&skipIntro=1#19/37.5809309/127.0130939"
+      },
+      {
+        "name": "삼각산청룡사·정업원 터",
+        "label": "3. 삼각산청룡사·정업원 터",
+        "type": "주요 명소",
+        "category": "역사인물·유적",
+        "description": "삼각산청룡사 곁에는 단종의 비 정순왕후의 이야기가 전해지는 정업원 터가 있습니다. 비각에 남아 있는 ‘정업원구기’ 비석을 보며, 숭인동에서 정순왕후를 어떻게 기억해 왔는지 살펴볼 수 있습니다.",
+        "keywords": "청룡사, 정업원 터, 정업원구기, 정순왕후, 단종, 숭인동",
+        "photoPath": "images/종로구/제8코스/종로_C08_03_삼각산청룡사.jpg",
+        "latitude": 37.5798352386345,
+        "longitude": 127.01698960271686,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-jongno/course08/?poi=%EC%82%BC%EA%B0%81%EC%82%B0%EC%B2%AD%EB%A3%A1%EC%82%AC%C2%B7%EC%A0%95%EC%97%85%EC%9B%90+%ED%84%B0&kind=poi&skipIntro=1#19/37.5798352/127.0169896"
+      },
+      {
+        "name": "동망봉",
+        "label": "4. 동망봉",
+        "type": "주요 명소",
+        "category": "역사인물·전승",
+        "description": "동망봉은 정순왕후가 단종이 유배된 영월 쪽을 바라보며 그를 그리워했다는 이야기가 전해지는 곳입니다. 숭인근린공원 안의 동망정에서 잠시 쉬며 그 이야기를 되새길 수 있습니다.",
+        "keywords": "동망봉, 동망정, 정순왕후, 단종, 숭인근린공원",
+        "photoPath": "images/종로구/제8코스/종로_C08_04_동망봉.jpg",
+        "latitude": 37.57818551320891,
+        "longitude": 127.01796064498464,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-jongno/course08/?poi=%EB%8F%99%EB%A7%9D%EB%B4%89&kind=poi&skipIntro=1#19/37.5781855/127.0179606"
+      },
+      {
+        "name": "숭인재",
+        "label": "5. 숭인재",
+        "type": "주요 명소",
+        "category": "역사·기념공간",
+        "description": "숭인재는 정순왕후를 기리고 주민들에게 쉼터를 제공하기 위해 조성한 공간입니다. 동망봉에서 정순왕후의 이야기를 들은 뒤, 오늘날 숭인동이 그 기억을 어떻게 이어가는지 살펴볼 수 있습니다.",
+        "keywords": "숭인재, 정순왕후, 숭인동, 숭인근린공원",
+        "photoPath": "images/종로구/제8코스/종로_C08_05_숭인재.jpg",
+        "latitude": 37.57754844235012,
+        "longitude": 127.01830094405784,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-jongno/course08/?poi=%EC%88%AD%EC%9D%B8%EC%9E%AC&kind=poi&skipIntro=1#19/37.5775484/127.0183009"
+      },
+      {
+        "name": "낙산 묘각사",
+        "label": "6. 낙산 묘각사",
+        "type": "주요 명소",
+        "category": "종교·사찰",
+        "description": "낙산 묘각사는 일제강점기에 이홍선(법호 태허)이 낙산 동쪽에 세운 사찰입니다. 현재 대한불교관음종의 총본산이며, 경내에는 바위에 새긴 마애관음상이 있습니다.",
+        "keywords": "낙산 묘각사, 숭인동, 사찰",
+        "photoPath": "images/종로구/제8코스/종로_C08_06_낙산 묘각사.jpg",
+        "latitude": 37.57565930160683,
+        "longitude": 127.01877447645607,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-jongno/course08/?poi=%EB%82%99%EC%82%B0+%EB%AC%98%EA%B0%81%EC%82%AC&kind=poi&skipIntro=1#19/37.5756593/127.0187745"
+      },
+      {
+        "name": "동묘벼룩시장",
+        "label": "7. 동묘벼룩시장",
+        "type": "주요 명소",
+        "category": "시장·생활문화",
+        "description": "동묘벼룩시장은 숭인동 서울 동관왕묘 주변 골목에 형성된 중고품 시장입니다. 구제 의류와 오래된 생활용품, 골동품을 파는 노점과 가게가 이어집니다.",
+        "keywords": "동묘벼룩시장, 동묘구제시장, 숭인동, 중고품, 구제 의류",
+        "photoPath": "images/종로구/제8코스/종로_C08_07_동묘벼룩시장.jpg",
+        "latitude": 37.57324695828057,
+        "longitude": 127.01764325071096,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-jongno/course08/?poi=%EB%8F%99%EB%AC%98%EB%B2%BC%EB%A3%A9%EC%8B%9C%EC%9E%A5&kind=poi&skipIntro=1#19/37.5732470/127.0176433"
+      },
+      {
+        "name": "서울 동관왕묘(동묘)",
+        "label": "8. 서울 동관왕묘(동묘)",
+        "type": "주요 명소",
+        "category": "역사·사당",
+        "description": "서울 동관왕묘는 임진왜란에 참전한 명나라의 요청으로 흥인지문 밖에 세운 관우 사당입니다. 1601년(선조 34년)에 완공되었으며, 흔히 동묘라고 부릅니다.",
+        "keywords": "서울 동관왕묘, 동묘, 관우, 임진왜란, 숭인동",
+        "photoPath": "images/종로구/제8코스/종로_C08_08_동관왕묘.jpg",
+        "latitude": 37.572543880947144,
+        "longitude": 127.01861984847656,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-jongno/course08/?poi=%EC%84%9C%EC%9A%B8+%EB%8F%99%EA%B4%80%EC%99%95%EB%AC%98%28%EB%8F%99%EB%AC%98%29&kind=poi&skipIntro=1#19/37.5725439/127.0186198"
+      },
+      {
+        "name": "영도교",
+        "label": "9. 영도교",
+        "type": "주요 명소",
+        "category": "역사·교량",
+        "description": "영도교는 숭인동과 황학동을 잇는 청계천의 다리입니다. 영월로 유배를 떠나는 단종과 정순왕후가 이곳에서 헤어졌다는 이야기가 전해져 ‘이별다리’라고도 불립니다.",
+        "keywords": "영도교, 청계천, 단종, 정순왕후, 이별다리",
+        "photoPath": "images/종로구/제8코스/종로_C08_09_영도교.jpg",
+        "latitude": 37.5711015728192,
+        "longitude": 127.01903170175798,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-jongno/course08/?poi=%EC%98%81%EB%8F%84%EA%B5%90&kind=poi&skipIntro=1#19/37.5711016/127.0190317"
+      },
+      {
+        "name": "동묘앞역 5번 출구",
+        "label": "10. 동묘앞역 5번 출구",
+        "type": "주요 명소",
+        "category": "교통·도착점",
+        "description": "종로구 제8코스의 도착점입니다. 창신역에서 출발해 숭인동에 남은 정순왕후의 이야기를 따라 걷고, 동묘벼룩시장과 서울 동관왕묘, 영도교를 거쳐 이곳에서 탐방을 마무리합니다.",
+        "keywords": "동묘앞역, 5번 출구, 도착점",
+        "photoPath": "images/종로구/제8코스/종로_C08_10_동묘앞역 5번 출구.jpg",
+        "latitude": 37.571654730055876,
+        "longitude": 127.0157962552799,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-jongno/course08/?poi=%EB%8F%99%EB%AC%98%EC%95%9E%EC%97%AD+5%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5716547/127.0157963"
+      },
+      {
+        "name": "정업원구기 찾아가는 길",
+        "label": "정업원구기 찾아가는 길",
+        "type": "볼거리",
+        "category": "",
+        "description": "청룡사에서 화장실 방향 계단을 내려갑니다. 내려가는 방향을 기준으로 오른쪽에 있는 철제 쪽문을 열고 들어가면 ‘정업원구기’ 비석을 볼 수 있습니다.",
+        "keywords": "정업원구기비, 정업원구기",
+        "photoPath": "images/종로구/제8코스/종로_C08_SPOT_01_정업원구기터(1).png",
+        "latitude": 37.58004291151939,
+        "longitude": 127.01673800675633,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-jongno/course08/?poi=%EC%A0%95%EC%97%85%EC%9B%90%EA%B5%AC%EA%B8%B0+%EC%B0%BE%EC%95%84%EA%B0%80%EB%8A%94+%EA%B8%B8&kind=spot&skipIntro=1#19/37.5800429/127.0167380"
+      },
+      {
+        "name": "숭인1동 채석장 절개지",
+        "label": "숭인1동 채석장 절개지",
+        "type": "완재’s Pick",
+        "category": "",
+        "description": "숭인1동 공영주차장 쪽에서 올려다보면 옛 채석의 흔적이 남은 암벽이 보입니다. 암벽 아래로 주택과 골목이 이어집니다.",
+        "keywords": "숭인1동, 채석장, 절개지, 동망봉",
+        "photoPath": "images/종로구/제8코스/종로_C08_RECOMMEND_01_숭인동 절개지.jpg",
+        "latitude": 37.57715313401397,
+        "longitude": 127.01678713590447,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-jongno/course08/?poi=%EC%88%AD%EC%9D%B81%EB%8F%99+%EC%B1%84%EC%84%9D%EC%9E%A5+%EC%A0%88%EA%B0%9C%EC%A7%80&kind=poi&skipIntro=1#19/37.5771531/127.0167871"
+      }
+    ],
+    "source": "종로구_C08_Master.gpkg",
+    "distanceKm": 3.91,
+    "walkingMinutes": 59,
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-jongno/leaflet/jongno_course08_cover.png"
   },
   {
     "type": "탐방코스",
