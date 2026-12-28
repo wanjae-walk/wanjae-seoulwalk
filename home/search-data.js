@@ -1,4 +1,4 @@
-// 완재의 서울걷기 검색 데이터 V2.9 - 종로구 제6·7·8·9코스
+// 완재의 서울걷기 검색 데이터 V3.0 - 종로구 제6~9코스, 중구 제1코스
 window.WANJAE_SEARCH_DATA = [
   {
     "type": "탐방코스",
@@ -647,6 +647,187 @@ window.WANJAE_SEARCH_DATA = [
     "distanceKm": 4.01,
     "walkingMinutes": 59,
     "imageUrl": "https://wanjae-walk.github.io/wanjae-jongno/leaflet/jongno_course09_cover.png"
+  },
+  {
+    "type": "탐방코스",
+    "area": "중구 제1코스",
+    "title": "덕수궁과 정동, 대한제국의 시간을 걷다",
+    "description": "덕수궁·정동의 근대문화유산과 대한제국의 역사",
+    "keywords": "덕수궁 정동 대한제국 근대문화유산",
+    "links": [
+      [
+        "제1코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/"
+      ],
+      [
+        "제1코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224531297957"
+      ],
+      [
+        "제1코스 블로그",
+        "https://blog.naver.com/kedistar/224461423748"
+      ]
+    ],
+    "places": [
+      {
+        "name": "시청역 5번 출구",
+        "label": "1. 시청역 5번 출구",
+        "type": "주요 명소",
+        "category": "교통",
+        "description": "중구 제1코스의 출발 지점입니다. 서울광장을 지나 환구단과 덕수궁, 정동 일대의 근대문화유산을 따라 대한제국의 역사를 살펴보는 여정을 시작합니다.",
+        "keywords": "시청역, 환구단, 대한제국",
+        "photoPath": "images/중구/제1코스/중구_C01_01_시청역 5번 출구.png",
+        "latitude": 37.56611011269668,
+        "longitude": 126.97743035446943,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%EC%8B%9C%EC%B2%AD%EC%97%AD+5%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5661101/126.9774304"
+      },
+      {
+        "name": "환구단",
+        "label": "2. 환구단",
+        "type": "주요 명소",
+        "category": "역사문화",
+        "description": "환구단은 1897년 고종이 하늘에 제사를 지내고 황제 즉위 의례를 거행한 장소입니다. 대한제국의 자주독립과 황제국의 위상을 상징하는 공간으로, 1913년 일제에 의해 제단이 철거되었습니다. 현재는 황궁우와 석고 등 일부 유적이 남아 당시의 역사를 전하고 있습니다.",
+        "keywords": "환구단, 원구단, 고종, 대한제국, 황궁우",
+        "photoPath": "images/중구/제1코스/중구_C01_02_환구단.jpg",
+        "latitude": 37.565108253927164,
+        "longitude": 126.97896294059859,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%ED%99%98%EA%B5%AC%EB%8B%A8&kind=poi&skipIntro=1#19/37.5651083/126.9789629"
+      },
+      {
+        "name": "덕수궁",
+        "label": "3. 덕수궁",
+        "type": "주요 명소",
+        "category": "역사문화",
+        "description": "덕수궁은 대한제국의 황궁으로, 본래 경운궁이라 불렸습니다. 1907년 고종의 퇴위 이후 덕수궁으로 이름이 바뀌었으며, 중화전과 석조전 등 전통과 서양식 건축물이 공존해 대한제국의 근대화 노력을 보여줍니다.",
+        "keywords": "덕수궁, 경운궁, 고종, 대한제국, 중화전, 석조전",
+        "photoPath": "images/중구/제1코스/중구_C01_03_덕수궁.png",
+        "latitude": 37.56501517255597,
+        "longitude": 126.97660775070953,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%EB%8D%95%EC%88%98%EA%B6%81&kind=poi&skipIntro=1#19/37.5650152/126.9766078"
+      },
+      {
+        "name": "서울시립미술관",
+        "label": "4. 서울시립미술관",
+        "type": "주요 명소",
+        "category": "문화예술",
+        "description": "서울시립미술관 서소문본관은 옛 대법원 건물의 정면부를 보존하여 2002년 개관한 미술관입니다. 근대 건축의 흔적과 현대미술이 공존하는 공간으로, 다양한 기획전시와 문화 프로그램을 통해 시민들에게 예술을 접할 기회를 제공합니다.",
+        "keywords": "서울시립미술관, 서소문본관, 옛 대법원, 근대건축, 현대미술",
+        "photoPath": "images/중구/제1코스/중구_C01_04_서울시립미술관.png",
+        "latitude": 37.56431290235524,
+        "longitude": 126.97379731265447,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80&kind=poi&skipIntro=1#19/37.5643129/126.9737973"
+      },
+      {
+        "name": "배재학당역사박물관",
+        "label": "5. 배재학당역사박물관",
+        "type": "주요 명소",
+        "category": "역사문화",
+        "description": "배재학당은 1885년 미국인 선교사 아펜젤러가 설립한 우리나라 최초의 근대식 교육기관 중 하나입니다. 현재 박물관으로 사용되는 배재학당 동관은 1916년에 건립된 건물로, 근대 교육의 역사와 당시 학생들의 생활상을 전하고 있습니다.",
+        "keywords": "배재학당, 아펜젤러, 근대교육, 배재학당 동관, 역사박물관",
+        "photoPath": "images/중구/제1코스/중구_C01_05_배재학당역사박물관.png",
+        "latitude": 37.56411458192856,
+        "longitude": 126.97275808054093,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%EB%B0%B0%EC%9E%AC%ED%95%99%EB%8B%B9%EC%97%AD%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80&kind=poi&skipIntro=1#19/37.5641146/126.9727581"
+      },
+      {
+        "name": "정동제일교회",
+        "label": "6. 정동제일교회",
+        "type": "주요 명소",
+        "category": "역사문화",
+        "description": "정동제일교회는 1885년 미국인 선교사 아펜젤러가 설립한 한국 최초의 감리교회입니다. 1897년 완공된 붉은 벽돌의 예배당은 한국 초기 개신교 건축을 대표하는 건물로, 근대 종교와 교육의 역사를 간직하고 있습니다.",
+        "keywords": "정동제일교회, 아펜젤러, 감리교, 근대건축, 배재학당",
+        "photoPath": "images/중구/제1코스/중구_C01_06_정동제일교회.png",
+        "latitude": 37.565090526371414,
+        "longitude": 126.97269998649041,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%EC%A0%95%EB%8F%99%EC%A0%9C%EC%9D%BC%EA%B5%90%ED%9A%8C&kind=poi&skipIntro=1#19/37.5650905/126.9727000"
+      },
+      {
+        "name": "덕수궁 중명전",
+        "label": "7. 덕수궁 중명전",
+        "type": "주요 명소",
+        "category": "역사문화",
+        "description": "중명전은 대한제국 시기 황실 도서관으로 사용되다가 고종의 집무 공간이 된 건물입니다. 1905년 일본이 대한제국의 외교권을 빼앗은 을사늑약이 강제로 체결된 장소로, 국권 침탈의 아픈 역사를 간직하고 있습니다.",
+        "keywords": "중명전, 덕수궁, 고종, 을사늑약, 대한제국",
+        "photoPath": "images/중구/제1코스/중구_C01_07_덕수궁 중명전.png",
+        "latitude": 37.566588902378896,
+        "longitude": 126.97253662466703,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%EB%8D%95%EC%88%98%EA%B6%81+%EC%A4%91%EB%AA%85%EC%A0%84&kind=poi&skipIntro=1#19/37.5665889/126.9725366"
+      },
+      {
+        "name": "구 러시아공사관",
+        "label": "8. 구 러시아공사관",
+        "type": "주요 명소",
+        "category": "역사문화",
+        "description": "구 러시아공사관은 1896년 고종이 경복궁을 떠나 약 1년간 머물렀던 아관파천의 현장입니다. 1890년 완공된 공사관 건물은 한국전쟁으로 대부분 파괴되고 현재는 탑 일부만 남아 있으며, 당시 열강의 외교적 영향력과 대한제국 성립 전후의 역사를 보여줍니다.",
+        "keywords": "구 러시아공사관, 아관파천, 고종, 정동공원, 대한제국",
+        "photoPath": "images/중구/제1코스/중구_C01_08_구러시아공사관.png",
+        "latitude": 37.56804214655236,
+        "longitude": 126.97158379083682,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%EA%B5%AC+%EB%9F%AC%EC%8B%9C%EC%95%84%EA%B3%B5%EC%82%AC%EA%B4%80&kind=poi&skipIntro=1#19/37.5680421/126.9715838"
+      },
+      {
+        "name": "고종의 길",
+        "label": "9. 고종의 길",
+        "type": "주요 명소",
+        "category": "역사문화",
+        "description": "고종의 길은 1896년 아관파천 당시 고종이 경복궁을 떠나 러시아공사관으로 이동했던 역사를 기념하는 탐방로입니다. 덕수궁 선원전 터와 구 러시아공사관을 잇는 길로 복원되어, 대한제국 성립 전후 격동의 역사를 되새기게 합니다.",
+        "keywords": "고종의 길, 아관파천, 고종, 러시아공사관, 덕수궁",
+        "photoPath": "images/중구/제1코스/중구_C01_09_고종의 길.jpg",
+        "latitude": 37.5678242175866,
+        "longitude": 126.97186821544003,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%EA%B3%A0%EC%A2%85%EC%9D%98+%EA%B8%B8&kind=poi&skipIntro=1#19/37.5678242/126.9718682"
+      },
+      {
+        "name": "시청역 3번 출구",
+        "label": "10. 시청역 3번 출구",
+        "type": "주요 명소",
+        "category": "교통",
+        "description": "중구 제1코스의 도착 지점입니다. 환구단에서 시작해 덕수궁과 정동의 근대문화유산을 둘러보며 대한제국의 역사와 서울의 변화를 살펴본 여정을 마무리합니다.",
+        "keywords": "시청역, 3번 출구, 도착지, 덕수궁, 정동",
+        "photoPath": "images/중구/제1코스/중구_C01_10_시청역 3번 출구.png",
+        "latitude": 37.566200785421344,
+        "longitude": 126.97705508476926,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%EC%8B%9C%EC%B2%AD%EC%97%AD+3%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5662008/126.9770551"
+      },
+      {
+        "name": "서울시청 하늘광장",
+        "label": "서울시청 하늘광장",
+        "type": "볼거리",
+        "category": "",
+        "description": "서울시청 신청사 상층부에 마련된 하늘광장은 도심 풍경을 감상할 수 있는 공간입니다. 유리창 너머로 서울광장과 덕수궁 일대의 모습을 내려다보며 서울의 과거와 현재를 함께 살펴볼 수 있습니다.",
+        "keywords": "",
+        "photoPath": "images/중구/제1코스/중구_C01_SPOT_01_서울시청 하늘전망대.jpg",
+        "latitude": 37.566521879815035,
+        "longitude": 126.97849989135212,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%EC%84%9C%EC%9A%B8%EC%8B%9C%EC%B2%AD+%ED%95%98%EB%8A%98%EA%B4%91%EC%9E%A5&kind=spot&skipIntro=1#19/37.5665219/126.9784999"
+      },
+      {
+        "name": "정동전망대",
+        "label": "정동전망대",
+        "type": "볼거리",
+        "category": "",
+        "description": "서울시청 서소문청사 1동 13층에 위치한 전망 공간입니다. 덕수궁의 전각과 돌담길, 정동 일대의 근대 건축물을 높은 곳에서 조망할 수 있습니다. 대한제국의 역사와 현대 서울의 풍경을 함께 감상하기 좋은 장소입니다.",
+        "keywords": "",
+        "photoPath": "images/중구/제1코스/중구_C01_SPOT_02_정동전망대.jpg",
+        "latitude": 37.56442387783987,
+        "longitude": 126.97556217579417,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%EC%A0%95%EB%8F%99%EC%A0%84%EB%A7%9D%EB%8C%80&kind=spot&skipIntro=1#19/37.5644239/126.9755622"
+      },
+      {
+        "name": "대한성공회 서울주교좌성당",
+        "label": "완재's Pick · 서울주교좌성당",
+        "type": "완재’s Pick",
+        "category": "PICK",
+        "description": "대한성공회 서울주교좌성당은 1926년 완공된 로마네스크 양식의 성당으로, 한국 전통 건축의 요소가 조화를 이루는 근대 건축물입니다.\n\n붉은 벽돌과 화강석이 어우러진 외관이 인상적이며, 성당 내부의 모자이크와 스테인드글라스도 눈여겨볼 만합니다.\n\n도심 한가운데에서 근대 건축의 아름다움과 고요한 분위기를 느낄 수 있는 공간입니다.",
+        "keywords": "성공회, 로마네스크, 근대건축, 정동",
+        "photoPath": "images/중구/제1코스/중구_C01_RECOMMEND_01_서울주교좌성당.png",
+        "latitude": 37.567200100573785,
+        "longitude": 126.97594721618286,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course01/?poi=%EB%8C%80%ED%95%9C%EC%84%B1%EA%B3%B5%ED%9A%8C+%EC%84%9C%EC%9A%B8%EC%A3%BC%EA%B5%90%EC%A2%8C%EC%84%B1%EB%8B%B9&kind=poi&skipIntro=1#19/37.5672001/126.9759472"
+      }
+    ],
+    "source": "중구_C01.gpkg",
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/leaflet/junggu_course01_cover.png?v=20261108"
   },
   {
     "type": "탐방코스",
