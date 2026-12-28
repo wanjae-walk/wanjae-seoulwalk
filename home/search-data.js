@@ -1,4 +1,4 @@
-// 완재의 서울걷기 검색 데이터 V3.1 - 종로구 제6~9코스, 중구 제1~2코스
+// 완재의 서울걷기 검색 데이터 V3.2 - 종로구 제6~9코스, 중구 제1~3코스
 window.WANJAE_SEARCH_DATA = [
   {
     "type": "탐방코스",
@@ -999,6 +999,165 @@ window.WANJAE_SEARCH_DATA = [
     "distanceKm": 4.53,
     "walkingMinutes": 68,
     "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/leaflet/junggu_course02_cover_v2.png"
+  },
+  {
+    "type": "탐방코스",
+    "area": "중구 제3코스",
+    "title": "남산의 역사와 숲길, 서울을 내려다보다",
+    "description": "남산의 역사유적·독립운동·숲길과 서울 도심 전망",
+    "keywords": "남산 회현동 독립운동 한양도성 숲길 서울전망",
+    "links": [
+      [
+        "제3코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course03/"
+      ],
+      [
+        "제3코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224527825047"
+      ],
+      [
+        "제3코스 블로그",
+        "https://blog.naver.com/kedistar/224476998850"
+      ]
+    ],
+    "places": [
+      {
+        "name": "회현역 1번 출구",
+        "label": "1. 회현역 1번 출구",
+        "type": "주요 명소",
+        "category": "교통",
+        "description": "중구 제3코스의 출발점입니다. 회현역 4호선 1번 출구에서 출발해 회현시민아파트와 남산 일대의 역사·문화 공간을 지나 남산의 숲길을 탐방합니다.",
+        "keywords": "회현역, 4호선, 1번 출구, 출발점",
+        "photoPath": "images/중구/제3코스/중구_C03_01_회현역 1번 출구.png",
+        "latitude": 37.559247640312876,
+        "longitude": 126.97983375762274,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course03/?poi=%ED%9A%8C%ED%98%84%EC%97%AD+1%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5592476/126.9798338"
+      },
+      {
+        "name": "회현시민아파트",
+        "label": "2. 회현시민아파트",
+        "type": "주요 명소",
+        "category": "근현대건축",
+        "description": "1970년에 준공된 서울의 마지막 시민아파트로, 급격한 도시화 시기 서울의 주거정책과 서민들의 생활상을 보여주는 건축물입니다. 노후화로 철거와 정비가 추진되고 있으며, 서울의 근현대 주거사를 살펴볼 수 있는 장소입니다.",
+        "keywords": "회현시민아파트, 시민아파트, 도시화, 주거문화",
+        "photoPath": "images/중구/제3코스/중구_C03_02_회현시민아파트.png",
+        "latitude": 37.55549710660944,
+        "longitude": 126.98080437649021,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course03/?poi=%ED%9A%8C%ED%98%84%EC%8B%9C%EB%AF%BC%EC%95%84%ED%8C%8C%ED%8A%B8&kind=poi&skipIntro=1#19/37.5554971/126.9808044"
+      },
+      {
+        "name": "백범광장",
+        "label": "3. 백범광장",
+        "type": "주요 명소",
+        "category": "역사·문화",
+        "description": "남산 자락에 조성된 광장으로, 대한민국 임시정부 주석을 지낸 백범 김구 선생의 동상이 세워져 있습니다. 독립운동과 민족 통일을 위해 헌신한 김구 선생의 삶을 되새기며, 남산의 역사와 도심 풍경을 함께 살펴볼 수 있는 공간입니다.",
+        "keywords": "백범광장, 김구, 독립운동, 남산공원",
+        "photoPath": "images/중구/제3코스/중구_C03_03_백범광장.png",
+        "latitude": 37.55511386517787,
+        "longitude": 126.9798608417208,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course03/?poi=%EB%B0%B1%EB%B2%94%EA%B4%91%EC%9E%A5&kind=poi&skipIntro=1#19/37.5551139/126.9798608"
+      },
+      {
+        "name": "안중근의사기념관",
+        "label": "4. 안중근의사기념관",
+        "type": "주요 명소",
+        "category": "역사·문화",
+        "description": "1909년 중국 하얼빈에서 이토 히로부미를 저격한 안중근 의사의 독립운동 정신을 기리는 기념관입니다. 안중근 의사의 생애와 의거, 동양평화론 등을 소개하는 유물과 자료를 전시하고 있으며, 독립과 평화의 의미를 되새길 수 있는 공간입니다.",
+        "keywords": "안중근, 하얼빈 의거, 독립운동, 동양평화론",
+        "photoPath": "images/중구/제3코스/중구_C03_04_안중근의사기념관.png",
+        "latitude": 37.55358282517534,
+        "longitude": 126.98047432336543,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course03/?poi=%EC%95%88%EC%A4%91%EA%B7%BC%EC%9D%98%EC%82%AC%EA%B8%B0%EB%85%90%EA%B4%80&kind=poi&skipIntro=1#19/37.5535828/126.9804743"
+      },
+      {
+        "name": "한양도성유적전시관",
+        "label": "5. 한양도성유적전시관",
+        "type": "주요 명소",
+        "category": "역사유적",
+        "description": "남산 회현자락에 남아 있는 한양도성의 성벽과 발굴 유적을 살펴볼 수 있는 야외 전시 공간입니다. 일제강점기 훼손되었던 성곽의 흔적과 조선시대 축성 기술을 확인할 수 있으며, 한양도성의 역사와 남산의 변화를 이해할 수 있는 장소입니다.",
+        "keywords": "한양도성, 회현자락, 성곽, 발굴유적",
+        "photoPath": "images/중구/제3코스/중구_C03_05_한양도성 유적전시관.png",
+        "latitude": 37.55379876791966,
+        "longitude": 126.98151969608784,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course03/?poi=%ED%95%9C%EC%96%91%EB%8F%84%EC%84%B1%EC%9C%A0%EC%A0%81%EC%A0%84%EC%8B%9C%EA%B4%80&kind=poi&skipIntro=1#19/37.5537988/126.9815197"
+      },
+      {
+        "name": "남산하늘숲길",
+        "label": "6. 남산하늘숲길",
+        "type": "주요 명소",
+        "category": "자연·생태",
+        "description": "2025년 남산 자락에 조성된 약 1.45km의 숲길로, 소월정원 인근에서 건강정원까지 이어집니다. 숲의 지형을 따라 설치된 데크길을 걸으며 남산의 자연을 가까이에서 느낄 수 있는 산책로입니다.",
+        "keywords": "남산하늘숲길, 남산, 데크길, 숲길, 소월정원",
+        "photoPath": "images/중구/제3코스/중구_C03_06_남산 하늘숲길.png",
+        "latitude": 37.552408747143325,
+        "longitude": 126.98241292536242,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course03/?poi=%EB%82%A8%EC%82%B0%ED%95%98%EB%8A%98%EC%88%B2%EA%B8%B8&kind=poi&skipIntro=1#19/37.5524087/126.9824129"
+      },
+      {
+        "name": "남산서울타워",
+        "label": "7. 남산서울타워",
+        "type": "주요 명소",
+        "category": "전망·경관",
+        "description": "1975년 완공된 남산 정상의 방송 송신탑으로, 서울을 대표하는 전망 명소입니다. 해발 약 262m의 남산 정상에 자리하며, 전망대에서는 서울 도심과 한강, 주변 산의 풍경을 조망할 수 있습니다.",
+        "keywords": "남산서울타워, N서울타워, 남산, 서울전망",
+        "photoPath": "images/중구/제3코스/중구_C03_07_남산 서울타워.png",
+        "latitude": 37.55156906389594,
+        "longitude": 126.98813232871532,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course03/?poi=%EB%82%A8%EC%82%B0%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C&kind=poi&skipIntro=1#19/37.5515691/126.9881323"
+      },
+      {
+        "name": "명동역 2번 출구",
+        "label": "8. 명동역 2번 출구",
+        "type": "주요 명소",
+        "category": "교통",
+        "description": "중구 제3코스의 도착점입니다. 회현역에서 출발해 회현시민아파트와 백범광장, 안중근의사기념관, 한양도성유적전시관을 둘러보고 남산하늘숲길과 남산서울타워를 거쳐 명동역 2번 출구에서 탐방을 마무리합니다.",
+        "keywords": "명동역, 4호선, 2번 출구, 도착점",
+        "photoPath": "images/중구/제3코스/중구_C03_08_명동역 2번 출구.png",
+        "latitude": 37.56077474371848,
+        "longitude": 126.98590118199367,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course03/?poi=%EB%AA%85%EB%8F%99%EC%97%AD+2%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5607747/126.9859012"
+      },
+      {
+        "name": "노을전망대",
+        "label": "노을전망대",
+        "type": "볼거리",
+        "category": "",
+        "description": "남산하늘숲길에 마련된 전망 공간으로, 서울 도심과 멀리 이어지는 산줄기를 조망할 수 있는 곳입니다. 특히 해 질 무렵 붉게 물드는 하늘과 도시 풍경을 감상하기 좋은 장소입니다.",
+        "keywords": "",
+        "photoPath": "images/중구/제3코스/노을빛 숲 언덕과 도시 전경.png",
+        "latitude": 37.54991275582987,
+        "longitude": 126.98598734773833,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course03/?poi=%EB%85%B8%EC%9D%84%EC%A0%84%EB%A7%9D%EB%8C%80&kind=spot&skipIntro=1#19/37.5499128/126.9859873"
+      },
+      {
+        "name": "남산봉수대",
+        "label": "남산봉수대",
+        "type": "볼거리",
+        "category": "",
+        "description": "남산 정상에 자리한 봉수대로, 조선시대 전국 각지에서 전달된 봉수 신호를 모아 도성에 알리던 통신 시설입니다. 현재는 복원된 봉수대를 통해 조선시대의 통신 체계와 역사적 의미를 살펴볼 수 있습니다.",
+        "keywords": "",
+        "photoPath": "images/중구/제3코스/중구_C03_SPOT_02_남산봉수대.png",
+        "latitude": 37.552058086024715,
+        "longitude": 126.98753478822006,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course03/?poi=%EB%82%A8%EC%82%B0%EB%B4%89%EC%88%98%EB%8C%80&kind=spot&skipIntro=1#19/37.5520581/126.9875348"
+      },
+      {
+        "name": "잠두봉 포토아일랜드",
+        "label": "완재's Pick · 잠두봉 포토아일랜드",
+        "type": "완재’s Pick",
+        "category": "전망",
+        "description": "남산 북측에 자리한 전망 공간으로, 서울 도심의 건물과 멀리 이어지는 산줄기를 한눈에 조망할 수 있습니다. 계절과 시간에 따라 달라지는 서울의 풍경을 감상하기 좋은 곳입니다.",
+        "keywords": "남산, 잠두봉, 포토아일랜드, 서울전망",
+        "photoPath": "images/중구/제3코스/중구_C03_RECOMMEND_01_잠두봉 포토아일랜드.png",
+        "latitude": 37.554329011393094,
+        "longitude": 126.9853590574899,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course03/?poi=%EC%9E%A0%EB%91%90%EB%B4%89+%ED%8F%AC%ED%86%A0%EC%95%84%EC%9D%BC%EB%9E%9C%EB%93%9C&kind=poi&skipIntro=1#19/37.5543290/126.9853591"
+      }
+    ],
+    "source": "중구_C03.gpkg",
+    "distanceKm": 5.98,
+    "walkingMinutes": 89,
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/leaflet/junggu_course03_cover.png"
   },
   {
     "type": "탐방코스",
