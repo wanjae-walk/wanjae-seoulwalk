@@ -1,5 +1,140 @@
-// 완재의 서울걷기 검색 데이터 V2.8 - 종로구 제7·8·9코스
+// 완재의 서울걷기 검색 데이터 V2.9 - 종로구 제6·7·8·9코스
 window.WANJAE_SEARCH_DATA = [
+  {
+    "type": "탐방코스",
+    "area": "종로구 제6코스",
+    "title": "창경궁과 대학로, 조선의 궁궐에서 젊음의 거리까지",
+    "description": "조선의 궁궐·성균관의 교육문화·대학로 공연예술",
+    "keywords": "창경궁 성균관 대학로 궁궐 교육문화 젊음 공연예술",
+    "links": [
+      [
+        "제6코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course06/"
+      ],
+      [
+        "제6코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224533610451"
+      ],
+      [
+        "제6코스 블로그",
+        "https://blog.naver.com/kedistar/224431933694"
+      ]
+    ],
+    "places": [
+      {
+        "name": "안국역 3번 출구",
+        "label": "1. 안국역 3번 출구",
+        "type": "주요 명소",
+        "category": "출발점",
+        "description": "창경궁과 대학로를 잇는 제6코스의 출발점입니다. 안국역 3번 출구에서 나와 율곡로를 따라 창경궁 홍화문 방향으로 이동합니다.",
+        "keywords": "안국역, 창경궁, 출발점",
+        "photoPath": "images/종로구/제6코스/종로_C06_01_안국역 3번 출구.jpg",
+        "latitude": 37.577015550016746,
+        "longitude": 126.98638639088185,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course06/?poi=%EC%95%88%EA%B5%AD%EC%97%AD+3%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5770156/126.9863864"
+      },
+      {
+        "name": "창경궁 홍화문",
+        "label": "2. 창경궁 홍화문",
+        "type": "주요 명소",
+        "category": "궁궐",
+        "description": "홍화문은 창경궁의 정문으로, 조선 성종 때 창경궁을 창건하면서 세워졌습니다. 임진왜란 때 소실된 뒤 광해군 때 다시 세워졌으며, 창경궁의 역사와 왕실 공간으로 들어서는 상징적인 문입니다. 창경궁 내부는 자유롭게 관람한 뒤 다시 홍화문으로 나와 다음 지점으로 이동합니다.",
+        "keywords": "창경궁, 홍화문, 조선왕궁",
+        "photoPath": "images/종로구/제6코스/종로_C06_02_창경궁 홍화문.jpg",
+        "latitude": 37.57885953714426,
+        "longitude": 126.99649631588612,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course06/?poi=%EC%B0%BD%EA%B2%BD%EA%B6%81+%ED%99%8D%ED%99%94%EB%AC%B8&kind=poi&skipIntro=1#19/37.5788595/126.9964963"
+      },
+      {
+        "name": "성균관(명륜당)",
+        "label": "3. 성균관(명륜당)",
+        "type": "주요 명소",
+        "category": "역사·교육",
+        "description": "성균관은 조선시대 최고의 교육기관으로, 유학 교육과 인재 양성의 중심지였습니다. 명륜당은 유생들이 학문을 배우고 익히던 강학 공간으로, 앞뜰의 오래된 은행나무와 함께 성균관을 대표하는 공간입니다. 조선시대 교육과 선비 문화를 살펴볼 수 있습니다.",
+        "keywords": "성균관, 명륜당, 유학, 교육",
+        "photoPath": "images/종로구/제6코스/종로_C06_03_성균관.jpg",
+        "latitude": 37.58620060274705,
+        "longitude": 126.99506045681117,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course06/?poi=%EC%84%B1%EA%B7%A0%EA%B4%80%28%EB%AA%85%EB%A5%9C%EB%8B%B9%29&kind=poi&skipIntro=1#19/37.5862006/126.9950605"
+      },
+      {
+        "name": "대학로 공연예술거리",
+        "label": "4. 대학로 공연예술거리",
+        "type": "주요 명소",
+        "category": "문화·예술",
+        "description": "대학로는 소극장과 공연장이 밀집한 서울의 대표적인 공연예술 거리입니다. 다양한 연극과 공연이 이어지며 젊은 예술가와 관객들이 어우러지는 문화 공간으로 자리 잡았습니다. 골목 곳곳의 소극장을 따라 걸으며 대학로 특유의 공연문화를 느껴볼 수 있습니다.",
+        "keywords": "대학로, 소극장, 연극, 공연예술",
+        "photoPath": "images/종로구/제6코스/종로_C06_04_대학로 공연예술거리.jpg",
+        "latitude": 37.58260724037928,
+        "longitude": 127.00296128922442,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course06/?poi=%EB%8C%80%ED%95%99%EB%A1%9C+%EA%B3%B5%EC%97%B0%EC%98%88%EC%88%A0%EA%B1%B0%EB%A6%AC&kind=poi&skipIntro=1#19/37.5826072/127.0029613"
+      },
+      {
+        "name": "마로니에공원",
+        "label": "5. 마로니에공원",
+        "type": "주요 명소",
+        "category": "문화·예술",
+        "description": "마로니에공원은 옛 서울대학교 문리대와 법대 터에 조성된 대학로의 대표적인 문화공간입니다. 주변의 공연장과 미술관, 소극장과 어우러져 대학로 공연예술 문화의 중심 역할을 해왔습니다. 공원 안에는 옛 서울대학교의 흔적과 김상옥 열사상 등이 있어 대학로의 역사와 문화를 함께 살펴볼 수 있습니다.",
+        "keywords": "마로니에공원, 대학로, 공연예술, 서울대학교",
+        "photoPath": "images/종로구/제6코스/종로_C06_05_마로니에공원.jpg",
+        "latitude": 37.58012994586189,
+        "longitude": 127.00338433024685,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course06/?poi=%EB%A7%88%EB%A1%9C%EB%8B%88%EC%97%90%EA%B3%B5%EC%9B%90&kind=poi&skipIntro=1#19/37.5801299/127.0033843"
+      },
+      {
+        "name": "혜화역 2번 출구",
+        "label": "6. 혜화역 2번 출구",
+        "type": "주요 명소",
+        "category": "출발·도착",
+        "description": "혜화역 2번 출구는 창경궁과 성균관을 지나 대학로의 공연예술 문화를 함께 걸어본 종로구 제6코스의 종료지점입니다.",
+        "keywords": "혜화역, 대학로, 종료지점",
+        "photoPath": "images/종로구/제6코스/종로_C06_06_혜화역2번출구.jpg",
+        "latitude": 37.581391951532474,
+        "longitude": 127.00223305432165,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course06/?poi=%ED%98%9C%ED%99%94%EC%97%AD+2%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5813920/127.0022331"
+      },
+      {
+        "name": "대한의원",
+        "label": "대한의원",
+        "type": "볼거리",
+        "category": "",
+        "description": "1908년 세워진 우리나라 초기 근대식 의료기관 건물입니다. 대한제국 시기 서양식 의료제도의 도입과 근대 의학의 역사를 보여주는 건축물로, 현재 서울대학교병원 의학박물관으로 활용되고 있습니다.",
+        "keywords": "",
+        "photoPath": "images/종로구/제6코스/종로_C06_SPOT_01_대한의원.jpg",
+        "latitude": 37.57838052047874,
+        "longitude": 126.99895444637303,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course06/?poi=%EB%8C%80%ED%95%9C%EC%9D%98%EC%9B%90&kind=spot&skipIntro=1#19/37.5783805/126.9989544"
+      },
+      {
+        "name": "아르코미술관",
+        "label": "아르코미술관",
+        "type": "볼거리",
+        "category": "",
+        "description": "마로니에공원에 자리한 한국문화예술위원회의 미술관입니다. 붉은 벽돌 건물은 건축가 김수근이 설계했으며, 다양한 현대미술 전시와 예술 프로그램을 만날 수 있는 대학로의 대표적인 문화예술 공간입니다.",
+        "keywords": "",
+        "photoPath": "images/종로구/제6코스/종로_C06_SPOT_02_아르코미술관.jpg",
+        "latitude": 37.580496878394385,
+        "longitude": 127.00317688557598,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course06/?poi=%EC%95%84%EB%A5%B4%EC%BD%94%EB%AF%B8%EC%88%A0%EA%B4%80&kind=spot&skipIntro=1#19/37.5804969/127.0031769"
+      },
+      {
+        "name": "학림다방",
+        "label": "학림다방",
+        "type": "완재’s Pick",
+        "category": "문화·휴식",
+        "description": "1956년 문을 연 대학로의 오래된 다방입니다. 대학로의 역사와 함께하며 대학생과 문인·예술인들이 즐겨 찾던 공간으로 알려져 있습니다. 옛 다방의 분위기가 남아 있어 대학로의 시간과 문화를 느끼며 잠시 쉬어가기 좋은 곳입니다.",
+        "keywords": "학림다방, 대학로, 다방, 노포, 문화예술",
+        "photoPath": "images/종로구/제6코스/종로_C06_RECOMMEND_01_학림다방.jpg",
+        "latitude": 37.5819398152097,
+        "longitude": 127.00170119943154,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course06/?poi=%ED%95%99%EB%A6%BC%EB%8B%A4%EB%B0%A9&kind=poi&skipIntro=1#19/37.5819398/127.0017012"
+      }
+    ],
+    "source": "종로구_C06_Master.gpkg",
+    "distanceKm": 4.16,
+    "walkingMinutes": 63,
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/leaflet/jongno_course06_cover.png"
+  },
   {
     "type": "탐방코스",
     "area": "종로구 제7코스",
