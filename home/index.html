@@ -286,11 +286,16 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
 .archive-search-result .place-description{font-size:12px;line-height:1.55;margin:5px 0 8px}
 .archive-search-result a.place-map{display:flex;align-items:center;justify-content:center;background:#285d43;border-color:#285d43;color:#fff;min-height:40px;margin-top:7px;font-size:13px}
 .archive-search-result a.place-map svg{width:16px;height:16px;margin-right:5px}
-/* V2.6: compact search button; preserve lower edge and touch area. */
-.hero .archive-search-trigger{min-height:36px;top:18px}
-.hero .archive-search-trigger::after{content:"";position:absolute;inset:-6px 0 0}
-@media(max-width:340px){.hero .archive-search-trigger{min-height:34px;top:15px}}
-@media(max-height:680px){.hero .archive-search-trigger{top:14px}}
+/* V2.7: compact search button aligned with the distant trail. */
+.hero{--archive-art-height:clamp(100px,15.2vh,126px)}
+@media(max-height:659px){.hero{--archive-art-height:clamp(92px,17vh,108px)}}
+@media(max-height:680px),(min-width:601px) and (max-height:730px){.hero{--archive-art-height:clamp(78px,13.5vh,94px)}}
+.hero .hero-art{height:var(--archive-art-height)}
+.hero .archive-search-trigger{
+  min-height:32px;height:32px;top:calc(var(--archive-art-height) / 2 - 32px);
+  border-radius:16px;box-shadow:none;
+}
+.hero .archive-search-trigger::after{content:"";position:absolute;inset:-10px 0 0}
 
 </style>
 </head>
