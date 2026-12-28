@@ -1,4 +1,4 @@
-// 완재의 서울걷기 검색 데이터 V3.2 - 종로구 제6~9코스, 중구 제1~3코스
+// 완재의 서울걷기 검색 데이터 V3.3 - 종로구 제6~9코스, 중구 제1~4코스
 window.WANJAE_SEARCH_DATA = [
   {
     "type": "탐방코스",
@@ -1158,6 +1158,189 @@ window.WANJAE_SEARCH_DATA = [
     "distanceKm": 5.98,
     "walkingMinutes": 89,
     "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/leaflet/junggu_course03_cover.png"
+  },
+  {
+    "type": "탐방코스",
+    "area": "중구 제4코스",
+    "title": "장충단에서 이간수문까지, 한양도성의 흔적을 찾아",
+    "description": "장충단·한양도성 성곽길·동대문의 역사와 현대건축",
+    "keywords": "장충동 한양도성 성곽길 동대문 광희문 DDP",
+    "links": [
+      [
+        "제4코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/"
+      ],
+      [
+        "제4코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224526695931"
+      ],
+      [
+        "제4코스 블로그",
+        "https://blog.naver.com/kedistar/224483852140"
+      ]
+    ],
+    "places": [
+      {
+        "name": "동대입구역 6번 출구",
+        "label": "1. 동대입구역 6번 출구",
+        "type": "주요 명소",
+        "category": "교통·출발점",
+        "description": "중구 제4코스의 출발점입니다. 동대입구역 6번 출구에서 출발해 장충단공원으로 향하며, 한양도성의 흔적을 찾아가는 탐방을 시작합니다.",
+        "keywords": "동대입구역, 3호선, 장충동, 출발점",
+        "photoPath": "images/중구/제4코스/중구_C04_01_동대입구 6번 출구.png",
+        "latitude": 37.558869182274755,
+        "longitude": 127.00502316377877,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%EB%8F%99%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD+6%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5588692/127.0050232"
+      },
+      {
+        "name": "장충단공원",
+        "label": "2. 장충단공원",
+        "type": "주요 명소",
+        "category": "역사·공원",
+        "description": "장충단은 1900년 고종이 을미사변 등으로 희생된 충신과 열사를 기리기 위해 설치한 제단입니다. 현재는 공원으로 조성되어 있으며, 장충단비와 수표교 등 역사유산이 남아 있습니다.",
+        "keywords": "장충단, 고종, 을미사변, 장충단비",
+        "photoPath": "images/중구/제4코스/중구_C04_02_장충단비.png",
+        "latitude": 37.5582681364284,
+        "longitude": 127.00476290499756,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%EC%9E%A5%EC%B6%A9%EB%8B%A8%EA%B3%B5%EC%9B%90&kind=poi&skipIntro=1#19/37.5582681/127.0047629"
+      },
+      {
+        "name": "한양도성 장충동 성곽길",
+        "label": "3. 한양도성 장충동 성곽길",
+        "type": "주요 명소",
+        "category": "역사유적",
+        "description": "한양도성은 조선 태조 때 한양을 둘러싸기 위해 축조한 성곽입니다. 장충동 성곽길은 남산에서 광희문으로 이어지는 구간으로, 성곽의 안과 밖을 걸으며 도성의 구조와 옛 한양의 흔적을 살펴볼 수 있습니다.",
+        "keywords": "한양도성, 장충동 성곽길, 남산, 광희문",
+        "photoPath": "images/중구/제4코스/중구_C04_03_한양도성 장충동 성곽길.png",
+        "latitude": 37.55798645339946,
+        "longitude": 127.0079883610004,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%ED%95%9C%EC%96%91%EB%8F%84%EC%84%B1+%EC%9E%A5%EC%B6%A9%EB%8F%99+%EC%84%B1%EA%B3%BD%EA%B8%B8&kind=poi&skipIntro=1#19/37.5579865/127.0079884"
+      },
+      {
+        "name": "광희문",
+        "label": "4. 광희문",
+        "type": "주요 명소",
+        "category": "역사유적",
+        "description": "광희문은 조선시대 한양도성의 사소문 가운데 하나로, 도성 동남쪽에 위치한 성문입니다. 시신을 도성 밖으로 운구하던 통로로 이용되어 시구문이라고도 불렸으며, 현재의 문은 1975년 복원된 것입니다.",
+        "keywords": "광희문, 한양도성, 사소문, 시구문",
+        "photoPath": "images/중구/제4코스/중구_C04_04_광희문.png",
+        "latitude": 37.56433546569422,
+        "longitude": 127.01006879034092,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%EA%B4%91%ED%9D%AC%EB%AC%B8&kind=poi&skipIntro=1#19/37.5643355/127.0100688"
+      },
+      {
+        "name": "동대문디자인플라자",
+        "label": "5. 동대문디자인플라자",
+        "type": "주요 명소",
+        "category": "현대건축·문화",
+        "description": "동대문디자인플라자(DDP)는 옛 동대문운동장 자리에 2014년 개관한 복합문화공간입니다. 건축가 자하 하디드가 설계한 유선형 건축물로, 전시와 디자인 행사가 열리는 서울의 대표적인 문화시설입니다.",
+        "keywords": "DDP, 자하 하디드, 동대문운동장, 현대건축",
+        "photoPath": "images/중구/제4코스/중구_C04_05_동대문디자인플라자.png",
+        "latitude": 37.5662102735444,
+        "longitude": 127.0082298503026,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%EB%8F%99%EB%8C%80%EB%AC%B8%EB%94%94%EC%9E%90%EC%9D%B8%ED%94%8C%EB%9D%BC%EC%9E%90&kind=poi&skipIntro=1#19/37.5662103/127.0082299"
+      },
+      {
+        "name": "동대문역사관",
+        "label": "6. 동대문역사관",
+        "type": "주요 명소",
+        "category": "역사·박물관",
+        "description": "동대문역사관은 옛 동대문운동장 철거 과정에서 발굴된 유적과 유물을 전시하는 박물관입니다. 조선시대부터 근현대에 이르는 다양한 출토 자료를 통해 이 일대의 역사와 도시의 변화를 살펴볼 수 있습니다.",
+        "keywords": "동대문역사관, 발굴유적, 한양도성, 동대문운동장",
+        "photoPath": "images/중구/제4코스/중구_C04_06_동대문역사관.png",
+        "latitude": 37.5670878564329,
+        "longitude": 127.01135122532087,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%EB%8F%99%EB%8C%80%EB%AC%B8%EC%97%AD%EC%82%AC%EA%B4%80&kind=poi&skipIntro=1#19/37.5670879/127.0113512"
+      },
+      {
+        "name": "동대문운동장기념관",
+        "label": "7. 동대문운동장기념관",
+        "type": "주요 명소",
+        "category": "역사·기념관",
+        "description": "동대문운동장기념관은 1925년 개장한 경성운동장에서 시작된 동대문운동장의 역사를 소개하는 전시공간입니다. 옛 운동장의 사진과 관련 자료를 통해 한국 근현대 체육의 발자취와 이 일대의 변화를 살펴볼 수 있습니다.",
+        "keywords": "동대문운동장, 경성운동장, 체육사, 동대문역사문화공원",
+        "photoPath": "images/중구/제4코스/중구_C04_07_동대문운동장기념관.png",
+        "latitude": 37.56774487789424,
+        "longitude": 127.01149294157503,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%EB%8F%99%EB%8C%80%EB%AC%B8%EC%9A%B4%EB%8F%99%EC%9E%A5%EA%B8%B0%EB%85%90%EA%B4%80&kind=poi&skipIntro=1#19/37.5677449/127.0114929"
+      },
+      {
+        "name": "이간수문",
+        "label": "8. 이간수문",
+        "type": "주요 명소",
+        "category": "역사유적",
+        "description": "이간수문은 조선시대 한양도성 아래로 물이 흐르도록 설치한 두 칸의 수문입니다. 동대문운동장 철거 과정에서 발굴되어 복원·정비되었으며, 도성의 배수시설과 성곽 구조를 살펴볼 수 있는 유적입니다.",
+        "keywords": "이간수문, 한양도성, 수문, 동대문역사문화공원",
+        "photoPath": "images/중구/제4코스/중구_C04_08_이간수문.png",
+        "latitude": 37.56829168488535,
+        "longitude": 127.01039129824075,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%EC%9D%B4%EA%B0%84%EC%88%98%EB%AC%B8&kind=poi&skipIntro=1#19/37.5682917/127.0103913"
+      },
+      {
+        "name": "동대문역 7번 출구",
+        "label": "9. 동대문역 7번 출구",
+        "type": "주요 명소",
+        "category": "교통·도착점",
+        "description": "중구 제4코스의 도착점입니다. 장충단공원에서 출발해 한양도성 장충동 성곽길과 광희문, 이간수문을 지나며 도성의 흔적을 살펴보는 탐방을 마무리합니다.",
+        "keywords": "동대문역, 1호선, 4호선, 도착점",
+        "photoPath": "images/중구/제4코스/중구_C04_09_동대문역 7번 출구.png",
+        "latitude": 37.57085313693979,
+        "longitude": 127.0101357492585,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%EB%8F%99%EB%8C%80%EB%AC%B8%EC%97%AD+7%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5708531/127.0101357"
+      },
+      {
+        "name": "수표교",
+        "label": "수표교",
+        "type": "볼거리",
+        "category": "",
+        "description": "조선 세종 때 청계천에 놓인 돌다리로, 하천의 수위를 측정하던 수표가 설치되어 이름이 붙었습니다. 1958년 청계천 복개공사로 철거된 뒤 장충단공원으로 옮겨져 보존되고 있습니다.",
+        "keywords": "",
+        "photoPath": "images/중구/제4코스/중구_C04_SPOT_01_수표교.png",
+        "latitude": 37.55815371852963,
+        "longitude": 127.00492371494502,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%EC%88%98%ED%91%9C%EA%B5%90&kind=spot&skipIntro=1#19/37.5581537/127.0049237"
+      },
+      {
+        "name": "장충체육관",
+        "label": "장충체육관",
+        "type": "볼거리",
+        "category": "",
+        "description": "1963년 개관한 국내 최초의 실내체육관으로, 스포츠 경기와 문화행사가 열리는 서울의 대표적인 체육시설입니다. 2015년 리모델링을 거쳐 현대적인 복합 체육문화공간으로 재개관했습니다.",
+        "keywords": "",
+        "photoPath": "images/중구/제4코스/중구_C04_SPOT_02_장충체육관.png",
+        "latitude": 37.558612485861694,
+        "longitude": 127.00641115947033,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%EC%9E%A5%EC%B6%A9%EC%B2%B4%EC%9C%A1%EA%B4%80&kind=spot&skipIntro=1#19/37.5586125/127.0064112"
+      },
+      {
+        "name": "오간수문 터",
+        "label": "오간수문 터",
+        "type": "볼거리",
+        "category": "",
+        "description": "오간수문은 조선시대 청계천 물이 한양도성 밖으로 빠져나가도록 설치한 다섯 칸의 수문입니다. 현재 수문은 남아 있지 않으며, 청계천 오간수교 부근에서 옛 수문의 위치와 흔적을 살펴볼 수 있습니다.",
+        "keywords": "",
+        "photoPath": "images/중구/제4코스/중구_C04_SPOT_03_오간수문 터.jpg",
+        "latitude": 37.56976136962735,
+        "longitude": 127.00987269636819,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%EC%98%A4%EA%B0%84%EC%88%98%EB%AC%B8+%ED%84%B0&kind=spot&skipIntro=1#19/37.5697614/127.0098727"
+      },
+      {
+        "name": "축성 시기에 따른 한양도성 성곽",
+        "label": "완재's Pick · 한양도성 축성 시기별 성곽",
+        "type": "완재’s Pick",
+        "category": "완재's Pick",
+        "description": "한양도성은 축성·보수 시기에 따라 성돌의 크기와 쌓는 방식이 다릅니다. 이 구간에서는 서로 다른 형태의 성돌을 비교하며 한양도성의 변천 과정을 살펴볼 수 있습니다.",
+        "keywords": "한양도성, 장충동 성곽길, 축성 시기, 성돌, 축성 방식",
+        "photoPath": "images/중구/제4코스/중구_C04_RECOMMEND_01_축성시기에 따른 성곽 형태.png",
+        "latitude": 37.5512883,
+        "longitude": 127.0040680309506,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course04/?poi=%EC%B6%95%EC%84%B1+%EC%8B%9C%EA%B8%B0%EC%97%90+%EB%94%B0%EB%A5%B8+%ED%95%9C%EC%96%91%EB%8F%84%EC%84%B1+%EC%84%B1%EA%B3%BD&kind=poi&skipIntro=1#19/37.5512883/127.0040680"
+      }
+    ],
+    "source": "중구_C04.gpkg",
+    "distanceKm": 5.2,
+    "walkingMinutes": 79,
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/leaflet/junggu_course04_cover.png"
   },
   {
     "type": "탐방코스",
