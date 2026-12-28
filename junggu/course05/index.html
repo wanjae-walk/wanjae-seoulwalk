@@ -1194,5 +1194,44 @@ m.addEventListener('pointerdown',function(e){if(e.target.closest('button')||poin
 m.addEventListener('pointermove',function(e){if(!points.has(e.pointerId))return;e.preventDefault();points.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&points.size===2){var p=pair(),r=m.getBoundingClientRect();z=Math.max(1,Math.min(5,pinch.z*p.d/pinch.d));var k=z/pinch.z;x=p.x-r.left-r.width/2-(pinch.cx-pinch.x)*k;y=p.y-r.top-r.height/2-(pinch.cy-pinch.y)*k;if(z===1)x=y=0;draw();}else if(drag&&z>1){x=e.clientX-drag[0];y=e.clientY-drag[1];draw();}});
 function endPointer(e){if(points.delete(e.pointerId))rebase();}m.addEventListener('pointerup',endPointer);m.addEventListener('pointercancel',endPointer);m.addEventListener('lostpointercapture',endPointer);
 })();</script>
-    </body>
+        <script>
+/* 완재의 서울걷기 V2.1: 자료찾기에서 직접 명소/볼거리 열기 */
+(function(){
+    'use strict';
+    var params=new URLSearchParams(window.location.search);
+    var requested=params.get('poi');
+    if(!requested)return;
+    var kind=params.get('kind');
+    var groups=kind==='spot'?[layer_Course__4]:kind==='poi'?[layer_Course__5]:[layer_Course__5,layer_Course__4];
+    var norm=function(v){return String(v==null?'':v).normalize('NFKC').trim();};
+    function status(msg){
+        var el=document.createElement('div');
+        el.setAttribute('role','status');
+        el.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:85vw;z-index:12000;background:#214e3b;color:white;border-radius:9px;padding:10px 14px;font:14px/1.5 sans-serif;text-align:center;box-shadow:0 2px 8px #0003;';
+        el.textContent=msg;document.body.appendChild(el);
+        setTimeout(function(){el.remove();},5500);
+    }
+    map.whenReady(function(){
+        var matches=[];
+        groups.forEach(function(group){
+            group.eachLayer(function(layer){
+                var props=layer.feature&&layer.feature.properties;
+                if(!props||typeof layer.getLatLng!=='function'||typeof layer.openPopup!=='function')return;
+                if(norm(props.NAME)===norm(requested))matches.push({group:group,layer:layer});
+            });
+        });
+        if(matches.length!==1){status('검색 장소를 지도에서 정확히 찾지 못했습니다. 코스 지도를 확인해 주세요.');return;}
+        var target=matches[0],marker=target.layer;
+        // Normal entry retains its existing introduction. Search-linked entry reveals the map immediately.
+        var intro=document.getElementById('introOverlay');
+        if(intro)intro.classList.add('is-hidden');
+        if(!map.hasLayer(target.group))map.addLayer(target.group);
+        var latlng=marker.getLatLng();
+        map.invalidateSize({pan:false});
+        map.setView(latlng,19,{animate:false});
+        marker.openPopup();
+    });
+})();
+</script>
+</body>
 </html>

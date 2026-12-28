@@ -1,4 +1,4 @@
-// 완재의 서울걷기 검색 데이터 V3.3 - 종로구 제6~9코스, 중구 제1~4코스
+// 완재의 서울걷기 검색 데이터 V3.4 - 종로구 제6~9코스, 중구 제1~5코스
 window.WANJAE_SEARCH_DATA = [
   {
     "type": "탐방코스",
@@ -1345,19 +1345,149 @@ window.WANJAE_SEARCH_DATA = [
   {
     "type": "탐방코스",
     "area": "중구 제5코스",
-    "title": "을지로의 제조업 골목 탐방",
-    "description": "인쇄·공구·제조업 골목과 시장을 만나는 코스",
-    "keywords": "중구 을지로 입정동 산림동 세운상가 방산시장 산업화 근대 제조업 골목",
+    "title": "서소문과 중림동, 근현대사의 흔적을 찾아서",
+    "description": "서소문·중림동의 근현대사·주거문화·생활산업",
+    "keywords": "서소문 중림동 근현대사 근대건축 생활문화",
     "links": [
       [
-        "탐방자료집 보기",
-        "https://blog.naver.com/kedistar/224524165442"
+        "제5코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course05/"
       ],
       [
-        "걷기코스 목록",
-        "https://wanjae-walk.github.io/wanjae-seoulwalk/#districts"
+        "제5코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224525015805"
+      ],
+      [
+        "제5코스 블로그",
+        "https://blog.naver.com/kedistar/224494568455"
       ]
-    ]
+    ],
+    "places": [
+      {
+        "name": "충정로역 5번 출구",
+        "label": "1. 충정로역 5번 출구",
+        "type": "주요 명소",
+        "category": "교통·출발점",
+        "description": "중구 제5코스의 출발점입니다. 충정로역 5번 출구에서 출발해 손기정기념관으로 향하며, 서울역 서쪽에 남아 있는 근현대 역사와 생활의 흔적을 찾아가는 탐방을 시작합니다.",
+        "keywords": "충정로역, 2호선, 5호선, 출발점",
+        "photoPath": "images/중구/제5코스/중구_C05_01_충정로역 5번출구.jpg",
+        "latitude": 37.559022107967685,
+        "longitude": 126.96379272473291,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course05/?poi=%EC%B6%A9%EC%A0%95%EB%A1%9C%EC%97%AD+5%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5590221/126.9637927"
+      },
+      {
+        "name": "손기정기념관",
+        "label": "2. 손기정기념관",
+        "type": "주요 명소",
+        "category": "역사·기념관",
+        "description": "손기정기념관은 1936년 베를린 올림픽 마라톤에서 우승한 손기정 선수의 생애와 업적을 기리는 기념관입니다. 손기정이 다녔던 옛 양정의숙 건물을 활용한 공간으로, 일제강점기 한국 체육의 역사와 손기정의 발자취를 살펴볼 수 있습니다.",
+        "keywords": "손기정, 베를린 올림픽, 마라톤, 1936년, 양정고등학교",
+        "photoPath": "images/중구/제5코스/중구_C05_02_손기정 기념관.jpg",
+        "latitude": 37.55570840286121,
+        "longitude": 126.96482672768232,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course05/?poi=%EC%86%90%EA%B8%B0%EC%A0%95%EA%B8%B0%EB%85%90%EA%B4%80&kind=poi&skipIntro=1#19/37.5557084/126.9648267"
+      },
+      {
+        "name": "중림창고",
+        "label": "3. 중림창고",
+        "type": "주요 명소",
+        "category": "도시재생·문화",
+        "description": "중림창고는 중림동의 오래된 창고를 재생하여 조성한 복합문화공간입니다. 기존 건물의 구조와 골목의 특성을 살려 조성되었으며, 오래된 동네가 새로운 문화공간으로 변화하는 모습을 살펴볼 수 있습니다.",
+        "keywords": "중림창고, 중림동, 도시재생, 복합문화공간",
+        "photoPath": "images/중구/제5코스/중구_C05_03_중림창고.jpg",
+        "latitude": 37.55968586214588,
+        "longitude": 126.96722666308496,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course05/?poi=%EC%A4%91%EB%A6%BC%EC%B0%BD%EA%B3%A0&kind=poi&skipIntro=1#19/37.5596859/126.9672267"
+      },
+      {
+        "name": "성요셉아파트",
+        "label": "4. 성요셉아파트",
+        "type": "주요 명소",
+        "category": "근현대건축·주거",
+        "description": "성요셉아파트는 1970년대에 지어진 중림동의 오래된 주거 건축물입니다. 경사진 지형을 따라 길게 이어지는 독특한 구조가 특징으로, 서울의 근대화 과정에서 형성된 주거 공간과 동네의 변화를 살펴볼 수 있습니다.",
+        "keywords": "성요셉아파트, 중림동, 1970년대, 주거건축",
+        "photoPath": "images/중구/제5코스/중구_C05_04_성요셉아파트.jpg",
+        "latitude": 37.55960017536775,
+        "longitude": 126.96747566294866,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course05/?poi=%EC%84%B1%EC%9A%94%EC%85%89%EC%95%84%ED%8C%8C%ED%8A%B8&kind=poi&skipIntro=1#19/37.5596002/126.9674757"
+      },
+      {
+        "name": "중림동 약현성당",
+        "label": "5. 중림동 약현성당",
+        "type": "주요 명소",
+        "category": "근대건축·종교",
+        "description": "중림동 약현성당은 1892년에 완공된 우리나라 최초의 서양식 벽돌조 성당입니다. 고딕 양식의 특징을 보여주는 건축물로, 한국 천주교의 역사와 근대 건축의 발달 과정을 살펴볼 수 있습니다.",
+        "keywords": "약현성당, 중림동, 1892년, 근대건축, 천주교",
+        "photoPath": "images/중구/제5코스/중구_C05_05_중림동 약현성당.jpg",
+        "latitude": 37.55916211381452,
+        "longitude": 126.96765927017104,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course05/?poi=%EC%A4%91%EB%A6%BC%EB%8F%99+%EC%95%BD%ED%98%84%EC%84%B1%EB%8B%B9&kind=poi&skipIntro=1#19/37.5591621/126.9676593"
+      },
+      {
+        "name": "김정호 집 터",
+        "label": "6. 김정호 집 터",
+        "type": "주요 명소",
+        "category": "역사인물·유적",
+        "description": "김정호는 조선 후기의 지리학자로, 전국의 지리 정보를 집대성한 『대동여지도』를 제작한 인물입니다. 이곳은 김정호가 살았던 것으로 전해지는 장소로, 조선 후기 지도 제작과 지리학의 발전을 되새길 수 있습니다.",
+        "keywords": "김정호, 고산자, 대동여지도, 조선 후기, 지도 제작",
+        "photoPath": "images/중구/제5코스/중구_C05_06_김정호집 터.jpg",
+        "latitude": 37.559159463200125,
+        "longitude": 126.96907280065119,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course05/?poi=%EA%B9%80%EC%A0%95%ED%98%B8+%EC%A7%91+%ED%84%B0&kind=poi&skipIntro=1#19/37.5591595/126.9690728"
+      },
+      {
+        "name": "염천교 수제화거리",
+        "label": "7. 염천교 수제화거리",
+        "type": "주요 명소",
+        "category": "산업·생활문화",
+        "description": "염천교 수제화거리는 서울역 인근 염천교 주변에 형성된 오래된 수제화 전문 거리입니다. 광복 이후 구두 제작과 판매업이 발달한 곳으로, 지금도 수제화 상점과 장인들의 작업장이 남아 있어 서울의 제화 산업과 생활사를 살펴볼 수 있습니다.",
+        "keywords": "염천교, 수제화거리, 구두, 제화 산업, 장인",
+        "photoPath": "images/중구/제5코스/중구_C05_07_염천교 수제화거리.jpg",
+        "latitude": 37.559364894240765,
+        "longitude": 126.97019590199068,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course05/?poi=%EC%97%BC%EC%B2%9C%EA%B5%90+%EC%88%98%EC%A0%9C%ED%99%94%EA%B1%B0%EB%A6%AC&kind=poi&skipIntro=1#19/37.5593649/126.9701959"
+      },
+      {
+        "name": "서소문성지 역사박물관",
+        "label": "8. 서소문성지 역사박물관",
+        "type": "주요 명소",
+        "category": "역사·박물관",
+        "description": "서소문성지 역사박물관은 조선 후기 천주교 박해와 순교의 역사를 기억하기 위해 조성된 박물관입니다. 서소문 밖 네거리 일대는 조선시대 주요 처형지 가운데 하나였으며, 박물관에서는 천주교 순교의 역사와 당시 사회의 모습을 살펴볼 수 있습니다.",
+        "keywords": "서소문성지, 서소문역사공원, 천주교, 순교, 조선 후기",
+        "photoPath": "images/중구/제5코스/중구_C05_08_서소문성지 역사박물관.jpg",
+        "latitude": 37.56018236931697,
+        "longitude": 126.96957734173672,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course05/?poi=%EC%84%9C%EC%86%8C%EB%AC%B8%EC%84%B1%EC%A7%80+%EC%97%AD%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80&kind=poi&skipIntro=1#19/37.5601824/126.9695773"
+      },
+      {
+        "name": "서울역 3번 출구",
+        "label": "9. 서울역 3번 출구",
+        "type": "주요 명소",
+        "category": "교통·도착점",
+        "description": "중구 제5코스의 도착점입니다. 충정로역에서 출발해 손기정기념관과 중림동의 오래된 주거 공간, 약현성당과 서소문성지 역사박물관을 지나며 서울역 서쪽에 남아 있는 역사와 생활의 흔적을 살펴보는 탐방을 마무리합니다.",
+        "keywords": "서울역, 1호선, 4호선, 도착점",
+        "photoPath": "images/중구/제5코스/중구_C05_09_서울역 3번 출구.jpg",
+        "latitude": 37.557661593809556,
+        "longitude": 126.97274057978582,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course05/?poi=%EC%84%9C%EC%9A%B8%EC%97%AD+3%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5576616/126.9727406"
+      },
+      {
+        "name": "윤슬: 서울을 비추는 만리동",
+        "label": "윤슬: 서울을 비추는 만리동",
+        "type": "완재’s Pick",
+        "category": "공공미술·도시문화",
+        "description": "만리동광장에 조성된 공공미술 작품입니다. 햇빛이나 달빛에 반짝이는 물결을 뜻하는 '윤슬'을 모티브로, 빛을 반사하는 구조물을 통해 서울의 풍경을 새롭게 바라볼 수 있는 공간입니다.",
+        "keywords": "윤슬, 만리동광장, 공공미술, 서울로7017, 도시재생",
+        "photoPath": "images/중구/제5코스/중구_C05_RECOMMEND_01_윤슬 서울을 비추는 만리동.jpg",
+        "latitude": 37.555656451955144,
+        "longitude": 126.96856245550322,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course05/?poi=%EC%9C%A4%EC%8A%AC%3A+%EC%84%9C%EC%9A%B8%EC%9D%84+%EB%B9%84%EC%B6%94%EB%8A%94+%EB%A7%8C%EB%A6%AC%EB%8F%99&kind=poi&skipIntro=1#19/37.5556565/126.9685625"
+      }
+    ],
+    "source": "중구_C05.gpkg",
+    "distanceKm": 3.63,
+    "walkingMinutes": 56,
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/leaflet/junggu_course05_cover.png"
   },
   {
     "type": "함께 읽는 책",
