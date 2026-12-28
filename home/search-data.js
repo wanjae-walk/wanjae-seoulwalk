@@ -1,4 +1,4 @@
-// 완재의 서울걷기 검색 데이터 V3.0 - 종로구 제6~9코스, 중구 제1코스
+// 완재의 서울걷기 검색 데이터 V3.1 - 종로구 제6~9코스, 중구 제1~2코스
 window.WANJAE_SEARCH_DATA = [
   {
     "type": "탐방코스",
@@ -828,6 +828,177 @@ window.WANJAE_SEARCH_DATA = [
     ],
     "source": "중구_C01.gpkg",
     "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/leaflet/junggu_course01_cover.png?v=20261108"
+  },
+  {
+    "type": "탐방코스",
+    "area": "중구 제2코스",
+    "title": "숭례문과 회현동, 근대 서울의 길을 걷다",
+    "description": "서울역·숭례문·남대문시장·회현동의 근대문화와 도시재생",
+    "keywords": "서울역 남대문 숭례문 회현동 근대 서울 도시재생",
+    "links": [
+      [
+        "제2코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/"
+      ],
+      [
+        "제2코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224530712421"
+      ],
+      [
+        "제2코스 블로그",
+        "https://blog.naver.com/kedistar/224469419976"
+      ]
+    ],
+    "places": [
+      {
+        "name": "서울역 1호선 2번 출구",
+        "label": "1. 서울역 1호선 2번 출구",
+        "type": "주요 명소",
+        "category": "교통",
+        "description": "중구 제2코스의 출발점입니다. 서울역 1호선 2번 출구에서 출발해 문화역서울284와 서울로7017, 숭례문, 남대문시장을 거쳐 회현동 골목길을 탐방합니다.",
+        "keywords": "서울역, 1호선, 2번 출구",
+        "photoPath": "images/중구/제2코스/중구_C02_01_서울역 2번 출구.png",
+        "latitude": 37.55624922744861,
+        "longitude": 126.97209414300632,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/?poi=%EC%84%9C%EC%9A%B8%EC%97%AD+1%ED%98%B8%EC%84%A0+2%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5562492/126.9720941"
+      },
+      {
+        "name": "문화역서울284",
+        "label": "2. 문화역서울284",
+        "type": "주요 명소",
+        "category": "근대건축",
+        "description": "1925년 경성역으로 건립된 근대 역사 건축물입니다. 르네상스 양식의 외관과 중앙홀, 대합실 등이 특징이며, 2011년 복합문화공간으로 재탄생해 전시와 문화행사가 열리고 있습니다.",
+        "keywords": "경성역, 구 서울역사, 근대건축, 철도",
+        "photoPath": "images/중구/제2코스/중구_C02_02_문화역서울284.png",
+        "latitude": 37.55587884915026,
+        "longitude": 126.97182406171235,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/?poi=%EB%AC%B8%ED%99%94%EC%97%AD%EC%84%9C%EC%9A%B8284&kind=poi&skipIntro=1#19/37.5558788/126.9718241"
+      },
+      {
+        "name": "서울로7017",
+        "label": "3. 서울로7017",
+        "type": "주요 명소",
+        "category": "도시재생",
+        "description": "1970년 개통한 서울역 고가도로를 보행길로 재생하여 2017년 개장한 공중 보행공원입니다. 도심의 건물과 철도 풍경을 감상하며 걸을 수 있는 서울의 대표적인 도시재생 공간입니다.",
+        "keywords": "서울로7017, 서울역고가, 보행공원",
+        "photoPath": "images/중구/제2코스/중구_C02_03_서울로7017.png",
+        "latitude": 37.55670985609693,
+        "longitude": 126.97122724385632,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/?poi=%EC%84%9C%EC%9A%B8%EB%A1%9C7017&kind=poi&skipIntro=1#19/37.5567099/126.9712272"
+      },
+      {
+        "name": "숭례문",
+        "label": "4. 숭례문",
+        "type": "주요 명소",
+        "category": "역사유적",
+        "description": "조선 태조 때인 1398년에 완공된 한양도성의 남쪽 정문으로, 국보로 지정되어 있습니다. '남대문'이라는 이름으로도 널리 알려져 있으며, 2008년 화재로 큰 피해를 입은 뒤 복원되어 2013년 다시 개방되었습니다.",
+        "keywords": "숭례문, 남대문, 한양도성, 국보",
+        "photoPath": "images/중구/제2코스/중구_C02_04_숭례문.jpg",
+        "latitude": 37.56012122207462,
+        "longitude": 126.97550441539771,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/?poi=%EC%88%AD%EB%A1%80%EB%AC%B8&kind=poi&skipIntro=1#19/37.5601212/126.9755044"
+      },
+      {
+        "name": "남대문시장",
+        "label": "5. 남대문시장",
+        "type": "주요 명소",
+        "category": "전통시장",
+        "description": "조선시대 한양의 남쪽 관문인 숭례문 인근에서 발달한 전통시장입니다. 조선 후기 칠패시장의 상업적 전통을 잇는 곳으로, 의류와 잡화, 먹거리 등 다양한 상품을 판매하며 서울의 오랜 상업문화를 보여줍니다.",
+        "keywords": "남대문시장, 칠패시장, 전통시장, 상업문화",
+        "photoPath": "images/중구/제2코스/중구_C02_05_남대문시장.jpg",
+        "latitude": 37.560390584245845,
+        "longitude": 126.97810353326095,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/?poi=%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5&kind=poi&skipIntro=1#19/37.5603906/126.9781035"
+      },
+      {
+        "name": "한국은행 화폐박물관",
+        "label": "6. 한국은행 화폐박물관",
+        "type": "주요 명소",
+        "category": "근대건축",
+        "description": "1912년 조선은행 본점으로 건립된 근대 건축물로, 현재 한국은행 화폐박물관으로 활용되고 있습니다. 르네상스 양식의 석조 건물이며, 국내외 화폐와 금융의 역사를 소개하는 전시 공간입니다.",
+        "keywords": "한국은행, 화폐박물관, 조선은행, 근대금융",
+        "photoPath": "images/중구/제2코스/중구_C02_06_한국은행화폐박물관.jpg",
+        "latitude": 37.561868843474635,
+        "longitude": 126.98082287963899,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/?poi=%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89+%ED%99%94%ED%8F%90%EB%B0%95%EB%AC%BC%EA%B4%80&kind=poi&skipIntro=1#19/37.5618688/126.9808229"
+      },
+      {
+        "name": "회현동 은행나무",
+        "label": "7. 회현동 은행나무",
+        "type": "주요 명소",
+        "category": "역사·문화",
+        "description": "회현동 골목에 자리한 오래된 은행나무로, 오랫동안 마을의 역사와 주민들의 삶을 지켜온 나무입니다. 도심 속 오래된 골목의 정취와 회현동의 생활문화를 느낄 수 있는 장소입니다.",
+        "keywords": "회현동, 은행나무, 골목길, 마을역사",
+        "photoPath": "images/중구/제2코스/중구_C02_07_회현동 은행나무.png",
+        "latitude": 37.5596502978671,
+        "longitude": 126.98120142751974,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/?poi=%ED%9A%8C%ED%98%84%EB%8F%99+%EC%9D%80%ED%96%89%EB%82%98%EB%AC%B4&kind=poi&skipIntro=1#19/37.5596503/126.9812014"
+      },
+      {
+        "name": "피크닉(piknic)",
+        "label": "8. 피크닉(piknic)",
+        "type": "주요 명소",
+        "category": "복합문화공간",
+        "description": "회현동의 옛 제약회사 사옥을 재생한 복합문화공간입니다. 전시실과 카페, 상점 등이 어우러져 있으며, 오래된 건축물에 새로운 문화적 가치를 더한 도시재생 사례입니다.",
+        "keywords": "피크닉, piknic, 회현동, 도시재생, 전시",
+        "photoPath": "images/중구/제2코스/중구_C02_08_피크닉.png",
+        "latitude": 37.55706971997699,
+        "longitude": 126.97804648887359,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/?poi=%ED%94%BC%ED%81%AC%EB%8B%89%28piknic%29&kind=poi&skipIntro=1#19/37.5570697/126.9780465"
+      },
+      {
+        "name": "회현역 4번 출구",
+        "label": "9. 회현역 4번 출구",
+        "type": "주요 명소",
+        "category": "교통",
+        "description": "중구 제2코스의 도착점입니다. 서울역에서 출발해 문화역서울284, 서울로7017, 숭례문, 남대문시장, 한국은행 화폐박물관과 회현동 골목길을 둘러보는 탐방을 마무리합니다.",
+        "keywords": "회현역, 4호선, 4번 출구, 도착점",
+        "photoPath": "images/중구/제2코스/중구_C02_09_회현역 4번 출구.jpg",
+        "latitude": 37.55777030797529,
+        "longitude": 126.97750557729061,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/?poi=%ED%9A%8C%ED%98%84%EC%97%AD+4%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5577703/126.9775056"
+      },
+      {
+        "name": "남대문시장 칼국수골목",
+        "label": "남대문시장 칼국수골목",
+        "type": "볼거리",
+        "category": "",
+        "description": "남대문시장의 대표적인 먹거리 골목으로, 좁은 통로 양쪽에 칼국수집들이 모여 있습니다. 손님들로 북적이는 식당과 음식 만드는 모습을 가까이에서 볼 수 있어 전통시장의 활기를 느낄 수 있습니다.",
+        "keywords": "",
+        "photoPath": "images/중구/제2코스/중구_C02_SPOT_01_칼국수골목.jpg",
+        "latitude": 37.558194177046076,
+        "longitude": 126.97702007325073,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/?poi=%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5+%EC%B9%BC%EA%B5%AD%EC%88%98%EA%B3%A8%EB%AA%A9&kind=spot&skipIntro=1#19/37.5581942/126.9770201"
+      },
+      {
+        "name": "남대문시장 갈치조림골목",
+        "label": "남대문시장 갈치조림골목",
+        "type": "볼거리",
+        "category": "",
+        "description": "남대문시장의 대표적인 먹거리 골목으로, 매콤한 갈치조림을 내는 식당들이 모여 있습니다. 좁은 골목에 오래된 식당들이 자리해 시장 특유의 활기와 서민적인 음식 문화를 느낄 수 있습니다.",
+        "keywords": "",
+        "photoPath": "images/중구/제2코스/중구_C02_SPOT_02_갈치골목.jpg",
+        "latitude": 37.56038891653526,
+        "longitude": 126.97702848847406,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/?poi=%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5+%EA%B0%88%EC%B9%98%EC%A1%B0%EB%A6%BC%EA%B3%A8%EB%AA%A9&kind=spot&skipIntro=1#19/37.5603889/126.9770285"
+      },
+      {
+        "name": "서울로7017에서 바라본 도심 풍경",
+        "label": "서울로7017에서 바라본 도심 풍경",
+        "type": "완재’s Pick",
+        "category": "추천",
+        "description": "서울로7017에서 바라보면 서울역과 숭례문 일대의 넓은 도로와 고층 건물들이 한눈에 펼쳐집니다. 옛 고가도로가 보행길로 바뀐 공간에서 현대 서울의 역동적인 풍경을 감상할 수 있습니다.",
+        "keywords": "",
+        "photoPath": "images/중구/제2코스/중구_C02_RECOMMEND_01_서울로7017에서 바라본 숭례문앞도로.png",
+        "latitude": 37.556618127427754,
+        "longitude": 126.9723475204689,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/course02/?poi=%EC%84%9C%EC%9A%B8%EB%A1%9C7017%EC%97%90%EC%84%9C+%EB%B0%94%EB%9D%BC%EB%B3%B8+%EB%8F%84%EC%8B%AC+%ED%92%8D%EA%B2%BD&kind=poi&skipIntro=1#19/37.5566181/126.9723475"
+      }
+    ],
+    "source": "중구_C02.gpkg",
+    "distanceKm": 4.53,
+    "walkingMinutes": 68,
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/junggu/leaflet/junggu_course02_cover_v2.png"
   },
   {
     "type": "탐방코스",
