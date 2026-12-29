@@ -166,19 +166,12 @@ function addLocationControl(map) {
         let helpTimer = null;
         let tracking = false;
         let failureMessage = '';
-        let feedbackTimer = null;
-        let progressStartedAt = null;
         const searchingMessage = 'GPS 현재 위치를 확인하는 중…';
-        const minimumSearchingMs = 1000;
 
         function showFeedback(message) {
             setLocationStatus(message);
             feedback.textContent = message;
             feedback.hidden = !message;
-        }
-        function clearFeedbackTimer() {
-            window.clearTimeout(feedbackTimer);
-            feedbackTimer = null;
         }
 
         function clearPendingTimer() {
@@ -192,15 +185,12 @@ function addLocationControl(map) {
         function closeHelp() {
             clearHelpTimer();
             help.hidden = true;
-            clearFeedbackTimer();
             showFeedback('');
             button.focus();
         }
         function openHelp() {
             clearHelpTimer();
-            clearFeedbackTimer();
-            setLocationStatus(failureMessage);
-            feedback.hidden = true;
+            showFeedback('');
             helpReason.textContent = failureMessage;
             copyResult.textContent = '';
             helpUrl.hidden = true;
@@ -216,8 +206,6 @@ function addLocationControl(map) {
             tracking = false;
             clearPendingTimer();
             clearHelpTimer();
-            clearFeedbackTimer();
-            progressStartedAt = null;
             if (watchId !== null) {
                 try { navigator.geolocation.clearWatch(watchId); } catch (e) {}
                 watchId = null;
@@ -233,20 +221,11 @@ function addLocationControl(map) {
             showFeedback('');
         }
         function fail(message) {
-            const remaining = progressStartedAt === null ? 0
-                : Math.max(0, minimumSearchingMs - (Date.now() - progressStartedAt));
+            const wasSearching = !positionMarker;
             stopTracking();
             failureMessage = message;
-            // Keep the initial progress visible even if the native browser rejects GPS immediately.
-            if (remaining > 0) {
-                showFeedback(searchingMessage);
-                feedbackTimer = window.setTimeout(() => {
-                    feedbackTimer = null;
-                    showFeedback(message);
-                }, remaining);
-            } else {
-                showFeedback(message);
-            }
+            // Keep a single progress notice until the help dialog; the reason appears only inside it.
+            if (wasSearching) showFeedback(searchingMessage);
             helpTimer = window.setTimeout(openHelp, 3000);
         }
 
@@ -256,7 +235,7 @@ function addLocationControl(map) {
         });
         button.addEventListener('click', () => {
             if (helpTimer !== null) {
-                // A repeated tap during the error notice opens help, rather than restarting the timer.
+                // A repeated tap while the help dialog is pending opens help, rather than restarting the timer.
                 openHelp();
                 return;
             }
@@ -264,7 +243,6 @@ function addLocationControl(map) {
                 stopTracking();
                 return;
             }
-            progressStartedAt = Date.now();
             showFeedback(searchingMessage);
             if (!navigator.geolocation) {
                 fail('이 브라우저에서는 현재 위치를 확인할 수 없습니다.');
@@ -305,12 +283,11 @@ function addLocationControl(map) {
                     positionMarker.bringToFront();
                     if (firstPosition) map.setView(position, Math.max(map.getZoom(), 16));
                     button.textContent = '위치 추적 끄기';
-                    progressStartedAt = null;
                     showFeedback('');
                 }, error => {
                     if (current !== generation) return;
                     if (error.code === 1) {
-                        fail('브라우저에서 위치 권한을 허용해 주세요.');
+                        fail('현재 브라우저에서 위치 권한이 허용되지 않았습니다.');
                         return;
                     }
                     if (!positionMarker) {
