@@ -1,5 +1,152 @@
-// 완재의 서울걷기 검색 데이터 V3.4 - 종로구 제6~9코스, 중구 제1~5코스
+// 완재의 서울걷기 검색 데이터 V3.7 - 종로구 제5~9코스, 중구 제1~5코스
 window.WANJAE_SEARCH_DATA = [
+  {
+    "type": "탐방코스",
+    "area": "종로구 제5코스",
+    "title": "인왕산 아래, 문학과 자연을 걷다",
+    "description": "인왕산 자락의 문학·숲길·서촌의 역사문화",
+    "keywords": "인왕산 서촌 문학 자연 숲길 역사문화",
+    "links": [
+      [
+        "제5코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course05/"
+      ],
+      [
+        "제5코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224535198302"
+      ],
+      [
+        "제5코스 블로그",
+        "https://blog.naver.com/kedistar/224416185126"
+      ]
+    ],
+    "places": [
+      {
+        "name": "경복궁역 3번 출구 버스정류장",
+        "label": "1. 경복궁역 3번 출구(버스정류장)",
+        "type": "주요 명소",
+        "category": "교통",
+        "description": "제5코스의 출발점입니다. 경복궁역 3번 출구 앞 버스정류장에서 1020·7022·7212번 버스를 타고 ‘자하문고개·윤동주문학관’ 정류장에서 하차합니다(약 10~15분). 하차 후 윤동주문학관까지 도보 약 1~2분 이동합니다.",
+        "keywords": "지하철, 버스, 출발점",
+        "photoPath": "images/종로구/제5코스/종로_C05_01_경복궁역3번출구.jpg",
+        "latitude": 37.5776590458668,
+        "longitude": 126.97225918733317,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course05/?poi=%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%AD+3%EB%B2%88+%EC%B6%9C%EA%B5%AC+%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5&kind=poi&skipIntro=1#19/37.5776590/126.9722592"
+      },
+      {
+        "name": "윤동주문학관",
+        "label": "2. 윤동주문학관",
+        "type": "주요 명소",
+        "category": "문학·문화",
+        "description": "시인 윤동주의 삶과 문학을 기리는 문학관입니다. 옛 청운수도가압장의 물탱크와 시설을 활용해 조성했으며, 윤동주의 생애와 작품 세계를 살펴볼 수 있습니다. 인왕산 자락의 풍경과 함께 그의 시와 삶을 되새겨볼 수 있는 공간입니다.",
+        "keywords": "윤동주, 시인, 문학관, 인왕산",
+        "photoPath": "images/종로구/제5코스/종로_C05_02_윤동주문학관.jpg",
+        "latitude": 37.59207601996639,
+        "longitude": 126.96718597102675,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course05/?poi=%EC%9C%A4%EB%8F%99%EC%A3%BC%EB%AC%B8%ED%95%99%EA%B4%80&kind=poi&skipIntro=1#19/37.5920760/126.9671860"
+      },
+      {
+        "name": "청운문학도서관",
+        "label": "3. 청운문학도서관",
+        "type": "주요 명소",
+        "category": "문학·문화",
+        "description": "인왕산 자락에 자리한 종로구의 문학 특화 도서관입니다. 한옥과 자연이 어우러진 공간에서 책과 문학을 가까이 만날 수 있으며, 시·소설 등 다양한 문학 자료와 프로그램을 운영합니다. 인왕산의 풍경과 한옥의 정취를 함께 느낄 수 있는 곳입니다.",
+        "keywords": "문학, 도서관, 한옥, 인왕산",
+        "photoPath": "images/종로구/제5코스/종로_C05_03_청운문학도서관.jpg",
+        "latitude": 37.59036731033425,
+        "longitude": 126.96599555774533,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course05/?poi=%EC%B2%AD%EC%9A%B4%EB%AC%B8%ED%95%99%EB%8F%84%EC%84%9C%EA%B4%80&kind=poi&skipIntro=1#19/37.5903673/126.9659956"
+      },
+      {
+        "name": "수성동계곡",
+        "label": "4. 수성동계곡",
+        "type": "주요 명소",
+        "category": "자연·역사",
+        "description": "인왕산 자락에서 흘러내린 물길과 바위가 어우러진 서촌의 대표적인 계곡입니다. 조선시대부터 경치가 아름다운 곳으로 이름났으며, 겸재 정선의 「수성동」에도 그 풍경이 담겨 있습니다. 도심 가까이에서 인왕산의 자연과 옛 선비들이 즐겼던 풍류의 흔적을 함께 느낄 수 있습니다.",
+        "keywords": "인왕산, 수성동계곡, 정선, 수성동, 진경산수",
+        "photoPath": "images/종로구/제5코스/종로_C05_04_수성동계곡.jpg",
+        "latitude": 37.58293481954789,
+        "longitude": 126.9621050557774,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course05/?poi=%EC%88%98%EC%84%B1%EB%8F%99%EA%B3%84%EA%B3%A1&kind=poi&skipIntro=1#19/37.5829348/126.9621051"
+      },
+      {
+        "name": "사직단",
+        "label": "5. 사직단",
+        "type": "주요 명소",
+        "category": "역사·문화",
+        "description": "조선시대 왕이 토지의 신인 사(社)와 곡식의 신인 직(稷)에게 제사를 지내던 국가 제례 공간입니다. 조선 건국 후 한양에 도읍을 정하면서 경복궁의 서쪽에 조성되었으며, 종묘와 함께 조선 왕조의 국가 질서를 상징합니다. ‘종묘사직’이라는 말에 담긴 조선의 국가관과 제례 문화를 살펴볼 수 있는 곳입니다.",
+        "keywords": "사직단, 종묘사직, 국가제례, 조선",
+        "photoPath": "images/종로구/제5코스/종로_C05_05_사직단.jpg",
+        "latitude": 37.575656347811524,
+        "longitude": 126.96868623997365,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course05/?poi=%EC%82%AC%EC%A7%81%EB%8B%A8&kind=poi&skipIntro=1#19/37.5756563/126.9686862"
+      },
+      {
+        "name": "경복궁역 1번 출구",
+        "label": "6. 경복궁역 1번 출구",
+        "type": "주요 명소",
+        "category": "교통",
+        "description": "제5코스의 도착점입니다. 사직단을 둘러본 뒤 경복궁역 1번 출구에서 걷기를 마무리합니다.",
+        "keywords": "경복궁역, 지하철, 도착점",
+        "photoPath": "images/종로구/제5코스/종로_C05_06_경복궁역1번출구.jpg",
+        "latitude": 37.57619822019964,
+        "longitude": 126.97220056785918,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course05/?poi=%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%AD+1%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5761982/126.9722006"
+      },
+      {
+        "name": "초소책방",
+        "label": "초소책방",
+        "type": "볼거리",
+        "category": "",
+        "description": "인왕산 초소책방은 옛 경찰초소를 리모델링한 공간으로, 인왕산의 자연과 서울 도심 풍경을 함께 즐길 수 있는 쉼터입니다. 현재는 카페와 책을 함께 즐길 수 있는 공간으로 운영되고 있어 걷는 길에 잠시 쉬어가기 좋습니다.",
+        "keywords": "",
+        "photoPath": "images/종로구/제5코스/종로_C05_SPOT_01_초소책방.jpg",
+        "latitude": 37.585943356837106,
+        "longitude": 126.96421833446765,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course05/?poi=%EC%B4%88%EC%86%8C%EC%B1%85%EB%B0%A9&kind=spot&skipIntro=1#19/37.5859434/126.9642183"
+      },
+      {
+        "name": "무무대 전망대",
+        "label": "무무대 전망대",
+        "type": "볼거리",
+        "category": "",
+        "description": "인왕산로에 자리한 전망 공간으로, 서울 도심과 주변 산세를 한눈에 바라볼 수 있습니다. 인왕산을 오르지 않고도 탁 트인 전망을 즐길 수 있어 걷는 길에 잠시 머물기 좋은 곳입니다.",
+        "keywords": "",
+        "photoPath": "images/종로구/제5코스/종로_C05_SPOT_02_무무대전망대.jpg",
+        "latitude": 37.583838060471905,
+        "longitude": 126.96401570547249,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course05/?poi=%EB%AC%B4%EB%AC%B4%EB%8C%80+%EC%A0%84%EB%A7%9D%EB%8C%80&kind=spot&skipIntro=1#19/37.5838381/126.9640157"
+      },
+      {
+        "name": "황학정",
+        "label": "황학정",
+        "type": "볼거리",
+        "category": "",
+        "description": "황학정은 고종 때 세워진 활터로, 오늘날에도 전통 활쏘기의 맥을 이어가는 공간입니다. 인왕산 자락에서 우리 전통 국궁 문화를 가까이에서 살펴볼 수 있습니다.",
+        "keywords": "",
+        "photoPath": "images/종로구/제5코스/종로_C05_SPOT_03_황학정.jpg",
+        "latitude": 37.57747363731923,
+        "longitude": 126.96394816247415,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course05/?poi=%ED%99%A9%ED%95%99%EC%A0%95&kind=spot&skipIntro=1#19/37.5774736/126.9639482"
+      },
+      {
+        "name": "인왕산 숲속쉼터",
+        "label": "인왕산 숲속쉼터",
+        "type": "완재’s Pick",
+        "category": "자연·휴식",
+        "description": "인왕산 숲길을 걷다 잠시 쉬어갈 수 있는 숲속 휴식공간입니다. 기존 군 초소 건물을 재생해 조성했으며, 숲과 바위가 어우러진 인왕산의 자연을 가까이에서 느낄 수 있습니다. 큰 창 너머로 펼쳐지는 숲 풍경을 바라보며 잠시 쉬어가기 좋은 곳입니다.",
+        "keywords": "인왕산, 숲길, 숲속쉼터, 휴식, 재생공간",
+        "photoPath": "images/종로구/제5코스/종로_C05_RECOMMEND_01_숲속쉼터.jpg",
+        "latitude": 37.586496195739535,
+        "longitude": 126.96205784810425,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course05/?poi=%EC%9D%B8%EC%99%95%EC%82%B0+%EC%88%B2%EC%86%8D%EC%89%BC%ED%84%B0&kind=poi&skipIntro=1#19/37.5864962/126.9620578"
+      }
+    ],
+    "source": "종로구_C05_Master.gpkg",
+    "distanceKm": 3.91,
+    "walkingMinutes": 58,
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/leaflet/jongno_course05_cover_0918.png"
+  },
   {
     "type": "탐방코스",
     "area": "종로구 제6코스",
