@@ -906,7 +906,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
         cancelHelpTimer();
         showStatus(msg,3000);
         var token=attempt;
-        helpTimer=setTimeout(function(){if(token===attempt){status.classList.remove('show');openHelp(msg);}},8000);
+        helpTimer=setTimeout(function(){if(token===attempt){status.classList.remove('show');openHelp(msg);}},3000);
     }
     function closeHelp(){help.hidden=true;btn.focus();}
     function openHelp(msg){
