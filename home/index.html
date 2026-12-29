@@ -297,6 +297,56 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
 }
 .hero .archive-search-trigger::after{content:"";position:absolute;inset:-10px 0 0}
 
+/* V3.5: desktop-only responsive refinement.
+   Keep the mobile cascade, archive dialog and all navigation intact.
+   Natural content height avoids space-evenly expanding gaps at higher zoom. */
+@media (min-width:768px){
+  .shell{min-height:0;max-width:720px}
+  .hero{--archive-art-height:126px;padding:0 0 15px}
+  .hero .hero-art{margin-bottom:9px}
+  .hero h1{font-size:29px;line-height:1.2}
+  .slogan{margin:7px 0 6px;line-height:1.4}
+  .goal{line-height:1.4}
+  /* The distant trail starts at x=303/360, y=52/108 in the SVG.
+     Anchor the button to this actual point rather than the right edge. */
+  .hero .archive-search-trigger{
+    left:84.17%;right:auto;transform:translateX(-38%);
+    top:calc(var(--archive-art-height) * 0.4815 - 30px)
+  }
+  main{flex:0 0 auto;justify-content:flex-start;padding:17px 20px 12px;gap:16px}
+  nav.primary{gap:12px}
+  .card{min-height:76px;padding:11px 13px;gap:11px}
+  .icon{width:46px;height:46px;flex-basis:46px;border-radius:11px}
+  .icon svg{width:25px;height:25px}
+  .label small{margin-top:5px}
+  .section-title{margin:0 0 9px;line-height:1.35}
+  .special a{min-height:70px;padding:7px 4px;gap:6px}
+  .special .symbol svg{width:23px;height:23px}
+  footer{margin-top:0;padding:3px 20px 12px}
+  .welcome{padding:9px 9px 10px}
+  footer .welcome-copy{margin:4px 0 7px}
+  footer .welcome-links a{min-height:42px;padding-block:5px}
+  footer .copyright{margin:8px 0 0;line-height:1.4}
+}
+/* Short desktop windows: compact the spacing first, keep legible text.
+   Allow normal vertical scrolling if the viewport is shorter still. */
+@media (min-width:768px) and (max-height:650px){
+  .hero{--archive-art-height:114px;padding-bottom:11px}
+  .hero .hero-art{margin-bottom:7px}
+  .slogan{margin:5px 0 4px}
+  main{padding:11px 20px 8px;gap:12px}
+  nav.primary{gap:9px}
+  .card{min-height:65px;padding:8px 12px}
+  .icon{width:42px;height:42px;flex-basis:42px}
+  .section-title{margin-bottom:7px}
+  .special a{min-height:60px;padding-block:5px;gap:4px}
+  footer{padding:2px 20px 9px}
+  .welcome{padding:7px 8px 8px}
+  footer .welcome-copy{margin:3px 0 5px}
+  footer .welcome-links a{min-height:40px;padding-block:4px}
+  footer .copyright{margin:6px 0 0}
+}
+
 </style>
 </head>
 <body>
