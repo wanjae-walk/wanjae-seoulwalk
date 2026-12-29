@@ -136,7 +136,12 @@ function addLocationControl(map) {
         emphasis.textContent = '현재 위치를 확인한 후';
         hint.append('아래 버튼을 눌러', document.createElement('br'), emphasis,
             document.createElement('br'), '이용하세요.');
-        container.append(hint, button);
+        const feedback = document.createElement('div');
+        feedback.className = 'gps-location-feedback';
+        feedback.hidden = true;
+        feedback.setAttribute('aria-hidden', 'true'); // header already announces status
+        container.style.position = 'relative';
+        container.append(hint, feedback, button);
         button.setAttribute('aria-describedby', hint.id);
 
         function dismissHint() {
@@ -161,6 +166,20 @@ function addLocationControl(map) {
         let helpTimer = null;
         let tracking = false;
         let failureMessage = '';
+        let feedbackTimer = null;
+        let progressStartedAt = null;
+        const searchingMessage = 'GPS 현재 위치를 확인하는 중…';
+        const minimumSearchingMs = 1000;
+
+        function showFeedback(message) {
+            setLocationStatus(message);
+            feedback.textContent = message;
+            feedback.hidden = !message;
+        }
+        function clearFeedbackTimer() {
+            window.clearTimeout(feedbackTimer);
+            feedbackTimer = null;
+        }
 
         function clearPendingTimer() {
             window.clearTimeout(pendingTimer);
@@ -173,11 +192,15 @@ function addLocationControl(map) {
         function closeHelp() {
             clearHelpTimer();
             help.hidden = true;
-            setLocationStatus('');
+            clearFeedbackTimer();
+            showFeedback('');
             button.focus();
         }
         function openHelp() {
             clearHelpTimer();
+            clearFeedbackTimer();
+            setLocationStatus(failureMessage);
+            feedback.hidden = true;
             helpReason.textContent = failureMessage;
             copyResult.textContent = '';
             helpUrl.hidden = true;
@@ -193,6 +216,8 @@ function addLocationControl(map) {
             tracking = false;
             clearPendingTimer();
             clearHelpTimer();
+            clearFeedbackTimer();
+            progressStartedAt = null;
             if (watchId !== null) {
                 try { navigator.geolocation.clearWatch(watchId); } catch (e) {}
                 watchId = null;
@@ -205,12 +230,23 @@ function addLocationControl(map) {
             }
             button.textContent = '내 위치';
             button.setAttribute('aria-pressed', 'false');
-            setLocationStatus('');
+            showFeedback('');
         }
         function fail(message) {
+            const remaining = progressStartedAt === null ? 0
+                : Math.max(0, minimumSearchingMs - (Date.now() - progressStartedAt));
             stopTracking();
             failureMessage = message;
-            setLocationStatus(message);
+            // Keep the initial progress visible even if the native browser rejects GPS immediately.
+            if (remaining > 0) {
+                showFeedback(searchingMessage);
+                feedbackTimer = window.setTimeout(() => {
+                    feedbackTimer = null;
+                    showFeedback(message);
+                }, remaining);
+            } else {
+                showFeedback(message);
+            }
             helpTimer = window.setTimeout(openHelp, 3000);
         }
 
@@ -228,6 +264,8 @@ function addLocationControl(map) {
                 stopTracking();
                 return;
             }
+            progressStartedAt = Date.now();
+            showFeedback(searchingMessage);
             if (!navigator.geolocation) {
                 fail('이 브라우저에서는 현재 위치를 확인할 수 없습니다.');
                 return;
@@ -237,7 +275,6 @@ function addLocationControl(map) {
             tracking = true;
             button.textContent = '위치 확인 중… · 취소';
             button.setAttribute('aria-pressed', 'true');
-            setLocationStatus('GPS 현재 위치를 확인하는 중…');
             // Some embedded browsers never call either GPS callback.
             pendingTimer = window.setTimeout(() => {
                 if (current === generation && !positionMarker) {
@@ -268,7 +305,8 @@ function addLocationControl(map) {
                     positionMarker.bringToFront();
                     if (firstPosition) map.setView(position, Math.max(map.getZoom(), 16));
                     button.textContent = '위치 추적 끄기';
-                    setLocationStatus('');
+                    progressStartedAt = null;
+                    showFeedback('');
                 }, error => {
                     if (current !== generation) return;
                     if (error.code === 1) {
@@ -282,7 +320,7 @@ function addLocationControl(map) {
                         return;
                     }
                     button.textContent = '위치 신호 대기 중 · 취소';
-                    setLocationStatus('위치 신호를 기다리는 중입니다. 잠시 기다리거나 휴대폰 위치 설정을 확인해 주세요.');
+                    showFeedback('위치 신호를 기다리는 중입니다. 잠시 기다리거나 휴대폰 위치 설정을 확인해 주세요.');
                 }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
                 if (current === generation) watchId = id;
                 else navigator.geolocation.clearWatch(id);

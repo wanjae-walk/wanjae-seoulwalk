@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="map.css?v=compact-hint-10">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="map.js?v=gps-help-11"></script>
+<script defer src="map.js?v=gps-help-12"></script>
 <!-- Initial guidance: adapted from Jongno course 08 -->
 <style>
 .intro-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.28);box-sizing:border-box}
@@ -49,6 +49,10 @@
 .gps-help-card{width:360px;max-width:100%;max-height:85vh;overflow:auto;box-sizing:border-box;background:#153451;border:3px solid #426786;border-radius:14px;padding:20px 16px;color:#fff;text-align:center;box-shadow:0 4px 18px #0004;word-break:keep-all}
 .gps-help-card h2{font-size:18px;color:#FFEB85;margin:0 0 12px}.gps-help-card p{font-size:14px;line-height:1.65;margin:10px 0}.gps-help-card strong{color:#FFEB85}.gps-help-card hr{border:0;border-top:1px solid #426786;margin:14px 0}.gps-help-card button{width:100%;min-height:42px;border-radius:8px;font:700 14px "Noto Sans KR","맑은 고딕",sans-serif;cursor:pointer;margin-top:8px}.gps-help-copy{background:#fff;color:#153451;border:0}.gps-help-close{background:transparent;color:#fff;border:1px solid #426786}.gps-help-card input{width:100%;box-sizing:border-box;padding:8px;font-size:12px;margin-top:8px}.gps-help-card #gpsCopyResult{font-size:12px;color:#FFEB85;min-height:16px;margin:5px 0}
 .gps-help-chrome{background:#fff;color:#153451;border:0;display:flex;align-items:center;justify-content:center;gap:9px}.gps-help-chrome svg{width:25px;height:25px;flex:none}.gps-help-card .gps-help-copy{background:transparent;color:#fff;border:1px solid #fff}
+
+/* GPS status stays beside the location control, independent of the header. */
+.gps-location-feedback{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(260px,calc(100vw - 32px));box-sizing:border-box;padding:10px 14px;background:#153451;color:#fff;border:2px solid #426786;border-radius:10px;font:700 14px/1.5 "Noto Sans KR","맑은 고딕",sans-serif;text-align:center;word-break:keep-all;white-space:normal;box-shadow:0 2px 8px #0003;pointer-events:none}
+.gps-location-feedback[hidden]{display:none!important}
 </style>
 </head>
 <body>
