@@ -347,6 +347,23 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
   footer .copyright{margin:6px 0 0}
 }
 
+/* V3.6: proportional enlargement only on spacious desktop viewports.
+   Scale the complete home shell, not individual gaps; keep normal scrolling,
+   the original mobile layout and the separate search dialog unchanged.
+   Thresholds reserve room for the original ~690px desktop layout. */
+@media (min-width:900px) and (min-height:755px){
+  .shell{zoom:1.08}
+}
+@media (min-width:900px) and (min-height:790px){
+  .shell{zoom:1.13}
+}
+@media (min-width:950px) and (min-height:825px){
+  .shell{zoom:1.18}
+}
+@media (min-width:980px) and (min-height:890px){
+  .shell{zoom:1.25}
+}
+
 </style>
 </head>
 <body>
