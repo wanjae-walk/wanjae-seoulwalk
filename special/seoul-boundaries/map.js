@@ -1,6 +1,16 @@
 'use strict';
 
 const statusText = document.querySelector('#status');
+let boundaryMessage = statusText.textContent;
+let locationMessage = '';
+function setBoundaryStatus(message) {
+    boundaryMessage = message;
+    if (!locationMessage) statusText.textContent = message;
+}
+function setLocationStatus(message) {
+    locationMessage = message;
+    statusText.textContent = message || boundaryMessage;
+}
 const buttons = Array.from(document.querySelectorAll('[data-layer]'));
 const options = {
     district: { name: '자치구', color: '#704696', labelZoom: 9, weight: 2 },
@@ -71,7 +81,7 @@ function initializeMap() {
     async function showLayer(key) {
         const token = ++request;
         const settings = options[key];
-        statusText.textContent = settings.name + ' 경계를 불러오는 중입니다.';
+        setBoundaryStatus(settings.name + ' 경계를 불러오는 중입니다.');
         try {
             const data = await loadLayer(key);
             if (token !== request) return;
@@ -88,14 +98,14 @@ function initializeMap() {
             buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.layer === key)));
             updateLabels = () => {
                 drawLabels(data, settings);
-                statusText.textContent = map.getZoom() < settings.labelZoom
+                setBoundaryStatus(map.getZoom() < settings.labelZoom
                     ? '확대하면 ' + settings.name + ' 이름이 표시됩니다. 경계를 누르면 이름을 확인할 수 있습니다.'
-                    : '경계 안을 누르면 ' + settings.name + ' 이름을 확인할 수 있습니다.';
+                    : '경계 안을 누르면 ' + settings.name + ' 이름을 확인할 수 있습니다.');
             };
             updateLabels();
         } catch {
             if (token === request) {
-                statusText.textContent = settings.name + ' 경계를 불러오지 못했습니다. 같은 버튼을 눌러 다시 시도해 주세요.';
+                setBoundaryStatus(settings.name + ' 경계를 불러오지 못했습니다. 같은 버튼을 눌러 다시 시도해 주세요.');
             }
         }
     }
@@ -142,11 +152,51 @@ function addLocationControl(map) {
         L.DomEvent.disableClickPropagation(container);
         L.DomEvent.disableScrollPropagation(container);
 
+        const help = document.getElementById('gpsHelp');
+        const helpReason = document.getElementById('gpsHelpReason');
+        const helpUrl = document.getElementById('gpsHelpUrl');
+        const copyResult = document.getElementById('gpsCopyResult');
+        const helpChrome = document.getElementById('gpsHelpChrome');
+        let pendingTimer = null;
+        let helpTimer = null;
+        let tracking = false;
+        let failureMessage = '';
+
+        function clearPendingTimer() {
+            window.clearTimeout(pendingTimer);
+            pendingTimer = null;
+        }
+        function clearHelpTimer() {
+            window.clearTimeout(helpTimer);
+            helpTimer = null;
+        }
+        function closeHelp() {
+            clearHelpTimer();
+            help.hidden = true;
+            setLocationStatus('');
+            button.focus();
+        }
+        function openHelp() {
+            clearHelpTimer();
+            helpReason.textContent = failureMessage;
+            copyResult.textContent = '';
+            helpUrl.hidden = true;
+            help.hidden = false;
+            helpChrome.focus();
+        }
+        document.getElementById('gpsHelpClose').addEventListener('click', closeHelp);
+        help.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeHelp();
+        });
         function stopTracking() {
-            if (watchId === null) return;
             generation++;
-            navigator.geolocation.clearWatch(watchId);
-            watchId = null;
+            tracking = false;
+            clearPendingTimer();
+            clearHelpTimer();
+            if (watchId !== null) {
+                try { navigator.geolocation.clearWatch(watchId); } catch (e) {}
+                watchId = null;
+            }
             if (positionMarker) {
                 positionMarker.remove();
                 accuracyCircle.remove();
@@ -155,55 +205,90 @@ function addLocationControl(map) {
             }
             button.textContent = '내 위치';
             button.setAttribute('aria-pressed', 'false');
+            setLocationStatus('');
+        }
+        function fail(message) {
+            stopTracking();
+            failureMessage = message;
+            setLocationStatus(message);
+            helpTimer = window.setTimeout(openHelp, 3000);
         }
 
-        window.addEventListener('pagehide', stopTracking);
+        window.addEventListener('pagehide', () => {
+            stopTracking();
+            help.hidden = true;
+        });
         button.addEventListener('click', () => {
-            if (watchId !== null) {
+            if (helpTimer !== null) {
+                // A repeated tap during the error notice opens help, rather than restarting the timer.
+                openHelp();
+                return;
+            }
+            if (tracking) {
                 stopTracking();
                 return;
             }
-
             if (!navigator.geolocation) {
-                statusText.textContent = '이 브라우저에서는 현재 위치를 확인할 수 없습니다.';
+                fail('이 브라우저에서는 현재 위치를 확인할 수 없습니다.');
                 return;
             }
 
             const current = ++generation;
+            tracking = true;
             button.textContent = '위치 확인 중… · 취소';
             button.setAttribute('aria-pressed', 'true');
-            watchId = navigator.geolocation.watchPosition(({ coords }) => {
-                if (current !== generation) return;
-                const position = [coords.latitude, coords.longitude];
-                const firstPosition = !positionMarker;
-                if (firstPosition) {
-                    accuracyCircle = L.circle(position, {
-                        radius: coords.accuracy, color: '#2165b8',
-                        weight: 1, fillOpacity: 0.1, interactive: false
-                    }).addTo(map);
-                    positionMarker = L.circleMarker(position, {
-                        radius: 7, color: '#fff', weight: 2,
-                        fillColor: '#236bce', fillOpacity: 1, interactive: false
-                    }).addTo(map);
-                } else {
-                    accuracyCircle.setLatLng(position).setRadius(coords.accuracy);
-                    positionMarker.setLatLng(position);
+            setLocationStatus('GPS 현재 위치를 확인하는 중…');
+            // Some embedded browsers never call either GPS callback.
+            pendingTimer = window.setTimeout(() => {
+                if (current === generation && !positionMarker) {
+                    fail('현재 위치를 확인하지 못했습니다. 휴대폰 위치 설정을 확인해 주세요.');
                 }
+            }, 18000);
+            try {
+                const id = navigator.geolocation.watchPosition(({ coords }) => {
+                    if (current !== generation) return;
+                    clearPendingTimer();
+                    const position = [coords.latitude, coords.longitude];
+                    const firstPosition = !positionMarker;
+                    if (firstPosition) {
+                        accuracyCircle = L.circle(position, {
+                            radius: coords.accuracy, color: '#2165b8',
+                            weight: 1, fillOpacity: 0.1, interactive: false
+                        }).addTo(map);
+                        positionMarker = L.circleMarker(position, {
+                            radius: 7, color: '#fff', weight: 2,
+                            fillColor: '#236bce', fillOpacity: 1, interactive: false
+                        }).addTo(map);
+                    } else {
+                        accuracyCircle.setLatLng(position).setRadius(coords.accuracy);
+                        positionMarker.setLatLng(position);
+                    }
 
-                accuracyCircle.bringToFront();
-                positionMarker.bringToFront();
-                if (firstPosition) map.setView(position, Math.max(map.getZoom(), 16));
-                button.textContent = '위치 추적 끄기';
-            }, error => {
-                if (current !== generation) return;
-                if (error.code === 1) {
-                    stopTracking();
-                    statusText.textContent = '브라우저에서 위치 권한을 허용한 뒤 다시 눌러 주세요.';
-                    return;
-                }
-                button.textContent = '위치 신호 대기 중 · 취소';
-                statusText.textContent = '위치 신호를 기다리는 중입니다. 잠시 기다리거나 휴대폰 위치 설정을 확인해 주세요.';
-            }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+                    accuracyCircle.bringToFront();
+                    positionMarker.bringToFront();
+                    if (firstPosition) map.setView(position, Math.max(map.getZoom(), 16));
+                    button.textContent = '위치 추적 끄기';
+                    setLocationStatus('');
+                }, error => {
+                    if (current !== generation) return;
+                    if (error.code === 1) {
+                        fail('브라우저에서 위치 권한을 허용해 주세요.');
+                        return;
+                    }
+                    if (!positionMarker) {
+                        fail(error.code === 3
+                            ? '현재 위치 확인 시간이 초과되었습니다.'
+                            : 'GPS 위치를 확인하지 못했습니다.');
+                        return;
+                    }
+                    button.textContent = '위치 신호 대기 중 · 취소';
+                    setLocationStatus('위치 신호를 기다리는 중입니다. 잠시 기다리거나 휴대폰 위치 설정을 확인해 주세요.');
+                }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+                if (current === generation) watchId = id;
+                else navigator.geolocation.clearWatch(id);
+            } catch (e) {
+                if (current === generation) fail('이 브라우저에서 위치 기능을 실행하지 못했습니다.');
+            }
         });
         return container;
     };

@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="map.css?v=compact-hint-10">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="map.js?v=location-hint-9"></script>
+<script defer src="map.js?v=gps-help-11"></script>
 <!-- Initial guidance: adapted from Jongno course 08 -->
 <style>
 .intro-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.28);box-sizing:border-box}
@@ -44,6 +44,11 @@
 .intro-browser button svg{width:25px;height:25px;flex:none}
 .intro-browser #introChromeResult{margin:8px 0 0;color:#555;font-size:12px}
 .intro-overlay .intro-title{display:block}.intro-overlay .intro-card{overscroll-behavior:contain}.intro-overlay .intro-check input{width:auto}.intro-overlay .intro-close{padding:0 5px}.intro-overlay .intro-text{color:#222}.intro-layer-key{display:flex;justify-content:center;gap:8px;margin:12px 0}.intro-layer-key span{border:1px solid currentColor;border-radius:7px;padding:5px 10px;font-weight:700;font-size:14px}.intro-browser #introChromeResult[hidden]{display:none!important}
+.gps-help[hidden]{display:none!important}
+.gps-help{position:fixed;inset:0;z-index:10060;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:"Noto Sans KR","맑은 고딕",sans-serif}
+.gps-help-card{width:360px;max-width:100%;max-height:85vh;overflow:auto;box-sizing:border-box;background:#153451;border:3px solid #426786;border-radius:14px;padding:20px 16px;color:#fff;text-align:center;box-shadow:0 4px 18px #0004;word-break:keep-all}
+.gps-help-card h2{font-size:18px;color:#FFEB85;margin:0 0 12px}.gps-help-card p{font-size:14px;line-height:1.65;margin:10px 0}.gps-help-card strong{color:#FFEB85}.gps-help-card hr{border:0;border-top:1px solid #426786;margin:14px 0}.gps-help-card button{width:100%;min-height:42px;border-radius:8px;font:700 14px "Noto Sans KR","맑은 고딕",sans-serif;cursor:pointer;margin-top:8px}.gps-help-copy{background:#fff;color:#153451;border:0}.gps-help-close{background:transparent;color:#fff;border:1px solid #426786}.gps-help-card input{width:100%;box-sizing:border-box;padding:8px;font-size:12px;margin-top:8px}.gps-help-card #gpsCopyResult{font-size:12px;color:#FFEB85;min-height:16px;margin:5px 0}
+.gps-help-chrome{background:#fff;color:#153451;border:0;display:flex;align-items:center;justify-content:center;gap:9px}.gps-help-chrome svg{width:25px;height:25px;flex:none}.gps-help-card .gps-help-copy{background:transparent;color:#fff;border:1px solid #fff}
 </style>
 </head>
 <body>
@@ -86,6 +91,19 @@
                 </div>
             </div>
         </div>
+<div id="gpsHelp" class="gps-help" hidden role="dialog" aria-modal="true" aria-labelledby="gpsHelpTitle">
+ <div class="gps-help-card">
+  <h2 id="gpsHelpTitle">GPS 연결 안내</h2>
+  <p id="gpsHelpReason" role="status"></p>
+  <p>GPS가 연결되지 않을 경우<br>크롬에서 다시 접속해 주세요.</p><hr>
+  <button id="gpsHelpChrome" class="gps-help-chrome" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#DB4437"/><path d="M4 12 L17 34 L29 34 L16 46 A23 23 0 0 1 4 12" fill="#0F9D58"/><path d="M16 46 L30 22 L43 12 A23 23 0 0 1 16 46" fill="#F4B400"/><circle cx="24" cy="24" r="11" fill="#4285F4" stroke="#fff" stroke-width="2"/></svg>크롬에서 바로 열기</button>
+  <hr><p>바로 열기가 되지 않을 경우<br>웹지도 주소를 복사한 후<br>크롬 주소창에 붙여넣어 주세요.</p>
+  <button id="gpsHelpCopy" class="gps-help-copy" type="button">웹지도 주소 복사</button>
+  <input id="gpsHelpUrl" aria-label="웹지도 주소" readonly hidden>
+  <p id="gpsCopyResult" role="status" aria-live="polite"></p>
+  <button id="gpsHelpClose" class="gps-help-close" type="button">닫기</button>
+ </div>
+</div>
 <script>
 (function(){
     var overlay=document.getElementById('introOverlay');
@@ -129,6 +147,17 @@
             }
         }catch(e){result.textContent='웹지도 주소를 복사하여 크롬에서 열어 주세요.';}
     }
+    var helpUrl=document.getElementById('gpsHelpUrl');
+    var copyResult=document.getElementById('gpsCopyResult');
+    document.getElementById('gpsHelpChrome').addEventListener('click',function(){openChrome(copyResult,true);});
+    document.getElementById('gpsHelpCopy').addEventListener('click',async function(){
+var url=document.querySelector('meta[property="og:url"]').content;
+
+        try{await navigator.clipboard.writeText(url);copyResult.textContent='주소가 복사되었습니다.';return;}catch(e){}
+        helpUrl.value=url;helpUrl.hidden=false;helpUrl.focus();helpUrl.select();helpUrl.setSelectionRange(0,url.length);
+        try{if(document.execCommand('copy')){copyResult.textContent='주소가 복사되었습니다.';return;}}catch(e){}
+        copyResult.textContent='주소를 길게 눌러 직접 복사해 주세요.';
+    });
     var introBrowser=document.getElementById('introBrowser');
     var introChromeResult=document.getElementById('introChromeResult');
     // Only offer the shortcut in recognized in-app browsers on mobile.
