@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "완재의 서울걷기",
+  "short_name": "완재 서울걷기",
+  "lang": "ko",
+  "description": "천천히 걸으며, 서울을 이해하다. 서울 25개 자치구 · 150코스를 향한 여정",
+  "start_url": "./",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#214e3b",
+  "theme_color": "#214e3b",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

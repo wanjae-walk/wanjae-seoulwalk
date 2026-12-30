@@ -404,6 +404,19 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
 }
 
 </style>
+<!-- PWA V1.0: installation metadata; existing homepage design and search unchanged -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="완재 서울걷기">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+@media (display-mode:standalone) and (max-width:600px) {
+  body {padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  .shell {min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -668,5 +681,14 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
 })();
 </script>
 
+<!-- PWA: homepage-only service worker; ordinary navigation is not changed. -->
+<script>
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'})
+      .catch(function (error) { console.warn('PWA registration:', error); });
+  });
+}
+</script>
 </body>
 </html>
