@@ -53,6 +53,11 @@
 /* GPS status stays beside the location control, independent of the header. */
 .gps-location-feedback{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(260px,calc(100vw - 32px));box-sizing:border-box;padding:10px 14px;background:#153451;color:#fff;border:2px solid #426786;border-radius:10px;font:700 14px/1.5 "Noto Sans KR","맑은 고딕",sans-serif;text-align:center;word-break:keep-all;white-space:normal;box-shadow:0 2px 8px #0003;pointer-events:none}
 .gps-location-feedback[hidden]{display:none!important}
+
+/* 완재의 서울걷기 웹앱 V1.1 | 한 번에 홈으로 */
+.map-nav a.wanjae-app-home{gap:6px;background:#E1CA9F;color:#214E3B;min-height:40px;font-size:13px;font-weight:800}
+.map-nav a.wanjae-app-home:hover{background:#ebd8b5;color:#214E3B}
+.map-nav a.wanjae-app-home:focus-visible{outline:3px solid #214E3B;outline-offset:-4px}
 </style>
 </head>
 <body>
@@ -68,6 +73,7 @@
 <div class="map-frame">
   <main id="map" aria-label="서울 동네 경계 지도"></main>
   <nav class="map-nav" aria-label="완재의 서울걷기">
+    <a class="wanjae-app-home" href="https://wanjae-walk.github.io/wanjae-seoulwalk/home/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></svg><span>홈페이지</span></a>
     <a href="../../index.html">⌂ 서울 25개 자치구</a>
     <a href="https://blog.naver.com/kedistar" target="_blank" rel="noopener noreferrer">🚶 완재의 서울걷기 블로그</a>
   </nav>
