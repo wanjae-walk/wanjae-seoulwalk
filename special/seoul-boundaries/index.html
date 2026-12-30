@@ -58,6 +58,41 @@
 .map-nav a.wanjae-app-home{gap:6px;background:#E1CA9F;color:#214E3B;min-height:40px;font-size:13px;font-weight:800}
 .map-nav a.wanjae-app-home:hover{background:#ebd8b5;color:#214E3B}
 .map-nav a.wanjae-app-home:focus-visible{outline:3px solid #214E3B;outline-offset:-4px}
+
+/* V1.1 경계 지도: 기존 2행 메뉴 높이 제약을 해제하고 3행을 균등하게 표시 */
+.map-frame > nav.map-nav {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  bottom:auto!important;
+  gap:0!important;
+  padding:0!important;
+  box-sizing:border-box;
+}
+.map-frame > nav.map-nav > a {
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px;
+  width:100%;
+  height:40px!important;
+  min-height:40px!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:6px 4px!important;
+  box-sizing:border-box!important;
+  font-size:13px;
+  line-height:1.25;
+  white-space:nowrap;
+  border-bottom:1px solid rgba(23,74,126,.32)!important;
+}
+.map-frame > nav.map-nav > a:last-child {border-bottom:0!important;}
+.map-frame > nav.map-nav > a.wanjae-app-home svg {flex:none;}
 </style>
 </head>
 <body>
