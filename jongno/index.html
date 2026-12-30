@@ -195,6 +195,15 @@ footer{
   .intro{font-size:18px}
   .course-grid{grid-template-columns:1fr}
 }
+
+/* 완재의 서울걷기 웹앱 V1.1 | 한 번에 홈으로 */
+.wanjae-app-home{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;box-sizing:border-box;padding:8px 15px;background:#E1CA9F;color:#214E3B;border:1px solid #c5ad82;border-radius:9px;text-decoration:none;font-size:14px;font-weight:700;line-height:1.3;white-space:nowrap}
+.wanjae-app-home svg{flex:none}
+.wanjae-app-home:hover{background:#ebd8b5;color:#214E3B}
+.wanjae-app-home:focus-visible{outline:3px solid #214E3B;outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg);padding:6px 0;min-height:52px}
+.topbar .archive{margin-left:auto}
+@media(max-width:540px){.topbar{gap:8px;flex-wrap:wrap}.topbar .archive{order:3;flex-basis:100%;text-align:right}.topbar .home-link{font-size:13px}.topbar .wanjae-app-home{padding:8px 12px}}
 </style>
 <meta content="website" property="og:type"/><meta content="완재의 서울걷기 | 종로구 9개 코스" property="og:title"/><meta content="종로의 궁궐과 골목, 성곽과 산길을 따라 걷는 완재의 서울걷기 9개 코스" property="og:description"/><meta content="leaflet/jongno_course01_cover.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="900" property="og:image:height"/><meta content="완재의 서울걷기" property="og:site_name"/><meta content="ko_KR" property="og:locale"/><meta content="https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/" property="og:url"/><meta content="summary_large_image" name="twitter:card"/></head>
 <body>
@@ -202,6 +211,7 @@ footer{
 <header class="topbar">
 <a class="home-link" href="../index.html">← 서울 25개 자치구</a>
 <div class="archive">서울걷기 아카이브</div>
+<a class="wanjae-app-home" href="https://wanjae-walk.github.io/wanjae-seoulwalk/home/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></svg><span>홈페이지</span></a>
 </header>
 <section class="hero">
 <div class="eyebrow">완재의 서울걷기 · 첫 번째 자치구</div>
