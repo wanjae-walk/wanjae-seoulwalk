@@ -44,9 +44,18 @@ footer{border-top:1px solid #dce1e5;text-align:center;color:#8a8a8a;font-size:12
 .wanjae-app-home svg{flex:none}
 .wanjae-app-home:hover{background:#ebd8b5;color:#214E3B}
 .wanjae-app-home:focus-visible{outline:3px solid #214E3B;outline-offset:2px}
- .wanjae-homebar{position:sticky;top:0;z-index:50;display:flex;justify-content:flex-end;align-items:center;background:#f4f5f2;padding:6px 0;margin-bottom:12px}
+/* 종로구 목록과 동일한 상단 이동 메뉴 */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:38px;position:sticky;top:0;z-index:50;background:#f4f5f2;padding:6px 0;min-height:52px}
+.topbar .home-link{color:#1b4c7e;text-decoration:none;font-size:14px;font-weight:700}
+.topbar .home-link:hover{text-decoration:underline}
+.topbar .archive{font-size:13px;color:#78838d;letter-spacing:.06em;margin-left:auto}
+@media(max-width:540px){.topbar{gap:8px;flex-wrap:wrap}.topbar .archive{order:3;flex-basis:100%;text-align:right}.topbar .home-link{font-size:13px}.topbar .wanjae-app-home{padding:8px 12px}}
 </style></head><body><main class="wrap">
-<nav class="wanjae-homebar" aria-label="홈페이지 이동"><a class="wanjae-app-home" href="https://wanjae-walk.github.io/wanjae-seoulwalk/home/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></svg><span>홈페이지</span></a></nav>
+<header class="topbar">
+<a class="home-link" href="../index.html">← 서울 25개 자치구</a>
+<div class="archive">서울걷기 아카이브</div>
+<a class="wanjae-app-home" href="https://wanjae-walk.github.io/wanjae-seoulwalk/home/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></svg><span>홈페이지</span></a>
+</header>
 <header class="hero">
 <p class="brand">완재의 서울걷기 · 서울 25개 자치구</p>
 <h1>중구 서울걷기</h1>
