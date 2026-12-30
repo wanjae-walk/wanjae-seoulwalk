@@ -1,5 +1,164 @@
-// 완재의 서울걷기 검색 데이터 V3.7 - 종로구 제5~9코스, 중구 제1~5코스
+// 완재의 서울걷기 자료찾기 V3.8 — 종로구 4~9코스 및 중구 1~5코스
 window.WANJAE_SEARCH_DATA = [
+  {
+    "type": "탐방코스",
+    "area": "종로구 제4코스",
+    "title": "서울성곽과 낙산, 성곽 아래 삶을 걷다",
+    "description": "흥인지문과 낙산 성곽길, 이화동의 골목을 만나는 길",
+    "keywords": "한양도성 서울성곽 낙산공원 이화동 성곽 야경 혜화",
+    "links": [
+      [
+        "제4코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course04/"
+      ],
+      [
+        "제4코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224536302381"
+      ],
+      [
+        "제4코스 블로그",
+        "https://blog.naver.com/kedistar/224410056700"
+      ]
+    ],
+    "places": [
+      {
+        "name": "동대문역 6번 출구",
+        "label": "1. 동대문역 6번 출구",
+        "type": "주요 명소",
+        "category": "출발점",
+        "description": "종로구 제4코스의 출발점입니다. 동대문역 6번 출구로 나온 뒤 흥인지문 방향으로 이동합니다.",
+        "keywords": "동대문역·흥인지문 1. 동대문역 6번 출구",
+        "photoPath": "images/종로_C04_01_동대문역6번출구.jpg",
+        "latitude": 37.57122516150761,
+        "longitude": 127.01048669657692,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course04/?poi=%EB%8F%99%EB%8C%80%EB%AC%B8%EC%97%AD+6%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5712252/127.0104867"
+      },
+      {
+        "name": "흥인지문",
+        "label": "2. 흥인지문",
+        "type": "주요 명소",
+        "category": "역사·문화유산",
+        "description": "흥인지문은 한양도성의 동쪽 대문으로 흔히 동대문이라 불립니다. 조선 태조 때 처음 세워졌으며, 현재의 문은 고종 때 중건한 것입니다. 도성의 동쪽을 지키던 관문으로 보물로 지정되어 있습니다.",
+        "keywords": "한양도성·동대문·성문 2. 흥인지문",
+        "photoPath": "images/종로_C04_02_흥인지문.jpg",
+        "latitude": 37.571182245362714,
+        "longitude": 127.01007075460853,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course04/?poi=%ED%9D%A5%EC%9D%B8%EC%A7%80%EB%AC%B8&kind=poi&skipIntro=1#19/37.5711822/127.0100708"
+      },
+      {
+        "name": "한양도성박물관",
+        "label": "3. 한양도성박물관",
+        "type": "주요 명소",
+        "category": "역사·박물관",
+        "description": "서울 한양도성의 역사와 축성 과정, 보존과 복원 과정을 살펴볼 수 있는 박물관입니다. 흥인지문과 낙산 구간의 성곽을 걷기 전에 한양도성의 역사와 구조를 이해하기 좋은 곳입니다.",
+        "keywords": "한양도성, 성곽, 박물관 3. 한양도성박물관",
+        "photoPath": "images/종로_C04_03_한양도성박물관.jpg",
+        "latitude": 37.572868950565926,
+        "longitude": 127.00843154069359,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course04/?poi=%ED%95%9C%EC%96%91%EB%8F%84%EC%84%B1%EB%B0%95%EB%AC%BC%EA%B4%80&kind=poi&skipIntro=1#19/37.5728690/127.0084315"
+      },
+      {
+        "name": "낙산공원 제1전망광장",
+        "label": "4. 낙산공원 제1전망광장",
+        "type": "주요 명소",
+        "category": "공원·전망",
+        "description": "낙산공원 성곽길에 자리한 전망 공간으로, 서울 도심과 주변 풍경을 바라보며 잠시 쉬어가기 좋은 곳입니다. 한양도성을 따라 걷는 길의 분위기와 낙산 일대의 지형을 함께 느낄 수 있습니다.",
+        "keywords": "낙산공원, 한양도성, 전망광장 4. 낙산공원 제1전망광장",
+        "photoPath": "images/종로_C04_04_낙산공원제1전망광장.jpg",
+        "latitude": 37.581670605694775,
+        "longitude": 127.00752957068953,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course04/?poi=%EB%82%99%EC%82%B0%EA%B3%B5%EC%9B%90+%EC%A0%9C1%EC%A0%84%EB%A7%9D%EA%B4%91%EC%9E%A5&kind=poi&skipIntro=1#19/37.5816706/127.0075296"
+      },
+      {
+        "name": "이화동 벽화마을",
+        "label": "5. 이화동 벽화마을",
+        "type": "주요 명소",
+        "category": "마을·골목",
+        "description": "낙산 자락의 오래된 주거 골목에 벽화와 조형물, 작은 가게와 카페가 어우러진 마을입니다. 가파른 골목길을 천천히 걸으며 낙산 아래 이화동의 생활 풍경을 만날 수 있습니다.",
+        "keywords": "이화동, 벽화마을, 골목길 5. 이화동 벽화마을",
+        "photoPath": "images/종로_C04_05_이화동벽화마을.jpg",
+        "latitude": 37.5784532502908,
+        "longitude": 127.00788746088548,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course04/?poi=%EC%9D%B4%ED%99%94%EB%8F%99+%EB%B2%BD%ED%99%94%EB%A7%88%EC%9D%84&kind=poi&skipIntro=1#19/37.5784533/127.0078875"
+      },
+      {
+        "name": "혜화역 2번 출구",
+        "label": "6. 혜화역 2번 출구",
+        "type": "주요 명소",
+        "category": "지하철역",
+        "description": "종로구 제4코스의 도착 지점입니다. 이화동 골목길을 내려와 대학로에서 걷기를 마무리합니다.",
+        "keywords": "혜화역, 대학로, 4호선 6. 혜화역 2번 출구",
+        "photoPath": "images/종로_C04_06_혜화역2번출구.jpg",
+        "latitude": 37.5810848046112,
+        "longitude": 127.00223917387473,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course04/?poi=%ED%98%9C%ED%99%94%EC%97%AD+2%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5810848/127.0022392"
+      },
+      {
+        "name": "낙산 성곽길 야경",
+        "label": "완재's Pick | 낙산 성곽길 야경",
+        "type": "완재’s Pick",
+        "category": "완재's Pick",
+        "description": "해질녘 성벽 안쪽 길에 조명이 하나둘 들어오면 낙산 성곽길은 낮과는 또 다른 분위기를 보여줍니다. 은은한 불빛을 따라 이어지는 성곽과 서울의 저녁 풍경을 천천히 걸어보세요.",
+        "keywords": "한양도성, 낙산, 성곽길, 야경, 해질녘 완재's Pick | 낙산 성곽길 야경",
+        "photoPath": "images/종로구/제4코스/종로_C04_RECOMMEND_01_낙산성곽길야경.jpg",
+        "latitude": 37.58094251821342,
+        "longitude": 127.00851876320306,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course04/?poi=%EB%82%99%EC%82%B0+%EC%84%B1%EA%B3%BD%EA%B8%B8+%EC%95%BC%EA%B2%BD&kind=poi&skipIntro=1#19/37.5809425/127.0085188"
+      },
+      {
+        "name": "흥인지문 각자성석",
+        "label": "흥인지문 각자성석",
+        "type": "볼거리",
+        "category": "볼거리",
+        "description": "한양도성 성벽의 일부 성돌에는 축성에 참여한 지역이나 담당자의 이름 등을 새긴 각자성석이 남아 있습니다. 흥인지문 주변 성곽에서 옛 성돌에 새겨진 글자를 직접 찾아보는 것도 성곽길을 걷는 작은 재미입니다.",
+        "keywords": "흥인지문 각자성석",
+        "photoPath": "images/종로_C04_SPOT_01_흥인지문각자성석.jpg",
+        "latitude": 37.57159166395182,
+        "longitude": 127.00967670792704,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course04/?poi=%ED%9D%A5%EC%9D%B8%EC%A7%80%EB%AC%B8+%EA%B0%81%EC%9E%90%EC%84%B1%EC%84%9D&kind=spot&skipIntro=1#19/37.5715917/127.0096767"
+      },
+      {
+        "name": "가방 든 남자와 강아지",
+        "label": "가방 든 남자와 강아지",
+        "type": "볼거리",
+        "category": "볼거리",
+        "description": "낙산 공공미술 프로젝트로 설치된 백민준 작가의 조형물입니다. 가방을 든 남자와 강아지가 허공을 향해 걸어가는 듯한 모습으로, 이화동과 서울 도심을 배경으로 색다른 풍경을 만들어냅니다.",
+        "keywords": "가방 든 남자와 강아지",
+        "photoPath": "images/종로_C04_SPOT_02_가방든남자강아지.jpg",
+        "latitude": 37.578917588562476,
+        "longitude": 127.0069177486117,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course04/?poi=%EA%B0%80%EB%B0%A9+%EB%93%A0+%EB%82%A8%EC%9E%90%EC%99%80+%EA%B0%95%EC%95%84%EC%A7%80&kind=spot&skipIntro=1#19/37.5789176/127.0069177"
+      },
+      {
+        "name": "홍덕이밭",
+        "label": "홍덕이밭",
+        "type": "볼거리",
+        "category": "볼거리",
+        "description": "조선 효종이 청나라에 인질로 머물던 시절, 나인 홍덕이가 담근 김치를 즐겨 먹었다고 전해집니다. 왕위에 오른 뒤에도 그 맛을 잊지 못한 효종이 낙산 중턱에 채소밭을 마련해 홍덕이에게 김치를 담그게 했고, 이 사연에서 ‘홍덕이밭’이라는 이름이 유래했다고 합니다.",
+        "keywords": "홍덕이밭",
+        "photoPath": "images/종로_C04_SPOT_03_홍덕이밭.jpg",
+        "latitude": 37.58042433928825,
+        "longitude": 127.00789264099606,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course04/?poi=%ED%99%8D%EB%8D%95%EC%9D%B4%EB%B0%AD&kind=spot&skipIntro=1#19/37.5804243/127.0078926"
+      },
+      {
+        "name": "이화동 S자형 골목길",
+        "label": "이화동 S자형 골목길",
+        "type": "볼거리",
+        "category": "볼거리",
+        "description": "낙산 아래 가파른 경사지에 형성된 이화동의 독특한 골목 풍경을 만날 수 있는 곳입니다. 급경사를 따라 길이 크게 휘어지며 내려가는 모습에서 산동네의 지형과 오래된 주거지의 흔적을 엿볼 수 있습니다.",
+        "keywords": "이화동 S자형 골목길",
+        "photoPath": "images/종로구/제4코스/종로_C04_SPOT_04_이화동S자형골목길.jpg",
+        "latitude": 37.57686009724708,
+        "longitude": 127.00767288705175,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course04/?poi=%EC%9D%B4%ED%99%94%EB%8F%99+S%EC%9E%90%ED%98%95+%EA%B3%A8%EB%AA%A9%EA%B8%B8&kind=spot&skipIntro=1#19/37.5768601/127.0076729"
+      }
+    ],
+    "source": "사용자 제공 종로구 제1~4코스 QGIS 웹지도 데이터",
+    "distanceKm": 3.63,
+    "walkingMinutes": 55,
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/leaflet/jongno_course04_cover_0906.png"
+  },
   {
     "type": "탐방코스",
     "area": "종로구 제5코스",
