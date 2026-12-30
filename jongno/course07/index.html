@@ -189,15 +189,33 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 .intro-resources a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 5px;box-sizing:border-box;border:1px solid #174a7e;border-radius:8px;background:#f4f8fd;color:#174a7e;font-size:13px;font-weight:800;text-decoration:none}
 .intro-resources a:hover{background:#e3effb}
 
+
+/* 완재의 서울걷기 웹앱 V1.1 | 한 번에 홈으로 */
+.map-nav a.wanjae-app-home{gap:6px;background:#E1CA9F;color:#214E3B;min-height:40px;font-size:13px;font-weight:800}
+.map-nav a.wanjae-app-home:hover{background:#ebd8b5;color:#214E3B}
+.map-nav a.wanjae-app-home:focus-visible{outline:3px solid #214E3B;outline-offset:-4px}
+
+.auto-guide-btn{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:40px;padding:7px 10px;box-sizing:border-box;border:0;background:#f4f8f4;color:#226644;font:700 12px/1.25 "Noto Sans KR","맑은 고딕",sans-serif;cursor:pointer;text-align:left}
+.auto-guide-btn:focus-visible{outline:2px solid #226644;outline-offset:-3px}
+.auto-guide-btn[aria-pressed="true"]{background:#eaf4ec}
+.auto-guide-btn .auto-guide-state{border:1px solid #b0b9b4;border-radius:12px;min-width:34px;padding:3px 4px;text-align:center;background:#fff;color:#666;font-size:12px}
+.auto-guide-btn[aria-pressed="true"] .auto-guide-state{background:#226644;border-color:#226644;color:#fff}
+.auto-guide-status{background:#f4f8f4;color:#42624e;font:11px/1.4 "Noto Sans KR","맑은 고딕",sans-serif;text-align:center;padding:0 6px 7px;word-break:keep-all}
+.auto-guide-status[hidden]{display:none}
 </style>
         <title>완재의 서울걷기 | 종로구 제7코스</title>
     </head>
     <body>
 
         <div class="map-nav">
-            <a href="../index.html">← 종로구 7개 코스</a>
+            <a class="wanjae-app-home" href="https://wanjae-walk.github.io/wanjae-seoulwalk/home/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></svg><span>홈페이지</span></a>
+            <a href="../index.html">← 종로구 코스 목록</a>
             <a href="../../index.html">⌂ 서울 25개 자치구</a>
             <a href="https://blog.naver.com/kedistar" target="_blank" rel="noopener noreferrer">🚶 완재의 서울걷기 블로그</a>
+                    <button id="autoGuideBtn" class="auto-guide-btn" type="button" aria-pressed="false" aria-label="자동 명소 안내" aria-describedby="autoGuideStatus" title="자동 명소 안내">
+                <span>자동 명소 안내</span><span id="autoGuideState" class="auto-guide-state">OFF</span>
+            </button>
+            <div id="autoGuideStatus" class="auto-guide-status" role="status" aria-live="polite" hidden></div>
         </div>
 
         <div id="map">
@@ -1108,6 +1126,7 @@ var url=document.querySelector('meta[property="og:url"]').content;
             map.setView(lastPosition, Math.max(map.getZoom(), 18));
             showStatus('현재 위치 표시 시작');
         }
+        map.fire('wanjae:gpsfix',{position:pos});
     }
 
     function geoError(err){
@@ -1118,10 +1137,11 @@ var url=document.querySelector('meta[property="og:url"]').content;
         if(firstFix || (err && err.code===1)){
             stopFailedWatch();scheduleHelp(msg);
         }else{showStatus(msg,3200);}
+        map.fire('wanjae:gpsunavailable',{fatal:watchId===null});
     }
     async function startGps(){
         cancelHelpTimer();
-        if(!navigator.geolocation){scheduleHelp('이 브라우저는 위치 기능을 지원하지 않습니다.');return;}
+        if(!navigator.geolocation){scheduleHelp('이 브라우저는 위치 기능을 지원하지 않습니다.');map.fire('wanjae:gpsunavailable',{fatal:true});return;}
         if(watchId === null){
             firstFix = true;
             var token=++attempt;
@@ -1255,6 +1275,163 @@ function endPointer(e){if(points.delete(e.pointerId))rebase();}m.addEventListene
         map.invalidateSize({pan:false});
         map.setView(latlng,19,{animate:false});
         marker.openPopup();
+    });
+})();
+</script>
+<script>
+/* 완재의 서울걷기 V1.0: 위치 기반 자동 명소 안내 (종로구 제7코스) */
+(function(){
+    'use strict';
+
+    // 시험 기준: 필요 시 이 값만 조정합니다.
+    var RADIUS_M = 30;
+    var MAX_ACCURACY_M = 30;
+    var MIN_FIX_INTERVAL_MS = 700;
+    var MAX_FIX_GAP_MS = 20000;
+    var MAX_FIX_AGE_MS = 15000;
+    var NEAR_TIE_M = 5;
+
+    var btn = document.getElementById('autoGuideBtn');
+    var state = document.getElementById('autoGuideState');
+    var status = document.getElementById('autoGuideStatus');
+    var gpsBtn = document.getElementById('gpsTestBtn');
+    var intro = document.getElementById('introOverlay');
+    var help = document.getElementById('gpsHelp');
+    var photoModal = document.getElementById('wg-modal');
+    var enabled = false;
+    var pending = null;
+    var lastFixTimestamp = 0;
+    var announced = new Set(); // 현재 페이지에서 자동 표출한 명소만 기록 (서버 전송 없음).
+    var targets = [];
+
+    // 데이터에서 확인된 MAIN 명소 순서. 처음과 마지막 지점은 제외.
+    var expectedLabels = ["1.광화문역2번출구KT지사버스정류장", "2.창의문", "3.무계원", "4.석파정서울미술관", "5.환기미술관", "6.백석동천(백사실계곡)", "7.세검정", "8.홍지문및탕춘대성", "9.상명대입구·석파정버스정류장(광화문복귀)"];
+    function normalizeLabel(v){return String(v==null?'':v).normalize('NFKC').replace(/\s+/g,'');}
+    var seen = new Set(), validTargets = true;
+    layer__C07__6.eachLayer(function(layer){
+        var p = layer.feature && layer.feature.properties;
+        if(!p || String(p.POI_TYPE || '').trim().toUpperCase() !== 'MAIN') return;
+        var label = normalizeLabel(p.WEB_LABEL);
+        var order = expectedLabels.indexOf(label);
+        if(order < 0 || seen.has(label)){validTargets=false;return;}
+        seen.add(label);
+        if(order === 0 || order === expectedLabels.length-1) return;
+        if(typeof layer.getLatLng !== 'function' || typeof layer.openPopup !== 'function' ||
+           typeof layer.getPopup !== 'function' || !layer.getPopup()){validTargets=false;return;}
+        targets.push({layer:layer,order:order+1});
+    });
+    targets.sort(function(a,b){return a.order-b.order;});
+    var expectedCount = expectedLabels.length-2;
+    var exactTargets = validTargets && seen.size === expectedLabels.length && targets.length === expectedCount &&
+        targets.every(function(t,i){return t.order === i+2;});
+
+    function resetPending(){pending = null;}
+    function showStatus(message){
+        if(status.textContent !== message) status.textContent = message;
+        status.hidden = !message;
+    }
+    function render(message){
+        btn.setAttribute('aria-pressed', String(enabled));
+        state.textContent = enabled ? 'ON' : 'OFF';
+        showStatus(message || '');
+    }
+    function blocked(){
+        return document.hidden ||
+            (intro && !intro.classList.contains('is-hidden')) ||
+            (help && !help.hidden) ||
+            (photoModal && photoModal.style.display === 'flex') ||
+            !!document.querySelector('.leaflet-popup-pane .leaflet-popup');
+    }
+    function idleMessage(){
+        return announced.size === targets.length ? '모든 대상 명소 안내 완료' : '명소 접근 대기';
+    }
+    function setEnabled(on,message){
+        enabled = on;
+        resetPending();
+        render(message || (on ? 'GPS 위치 확인 중' : ''));
+    }
+
+    // 데이터 구조가 바뀌었을 때 잘못된 명소가 자동 표출되지 않도록 정지합니다.
+    if(!exactTargets){
+        btn.disabled = true;
+        showStatus('자동 안내 대상 확인 필요');
+        return;
+    }
+
+    btn.addEventListener('click',function(){
+        if(enabled){setEnabled(false);return;}
+        setEnabled(true, announced.size === targets.length ? idleMessage() : 'GPS 위치 확인 중');
+        // 이미 추적 중이면 그대로 사용. 시작되지 않았으면 기존 GPS 버튼을 한 번 호출.
+        if(!gpsBtn.classList.contains('is-active')) gpsBtn.click();
+    });
+
+    map.on('wanjae:gpsunavailable',function(e){
+        resetPending();
+        if(!enabled) return;
+        if(e.fatal) setEnabled(false,'GPS 연결 후 다시 켜세요');
+        else showStatus('GPS 위치 확인 중');
+    });
+
+    map.on('popupopen',function(){
+        resetPending();
+        if(enabled) showStatus('팝업 열람 중');
+    });
+    map.on('popupclose',function(){
+        resetPending();
+        if(enabled) showStatus(idleMessage());
+    });
+    document.addEventListener('visibilitychange',function(){
+        resetPending();
+        if(enabled && !document.hidden) showStatus('GPS 위치 확인 중');
+    });
+
+    // 기존 GPS watchPosition 콜백에서 발행하는 실측 위치만 사용합니다.
+    map.on('wanjae:gpsfix',function(e){
+        if(!enabled) return;
+        var pos = e.position, c = pos && pos.coords, ts = pos && pos.timestamp;
+        if(!c || !Number.isFinite(ts) || Date.now()-ts > MAX_FIX_AGE_MS || ts-Date.now() > 2000 ||
+           !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude) ||
+           Math.abs(c.latitude)>90 || Math.abs(c.longitude)>180 ||
+           !Number.isFinite(c.accuracy) || c.accuracy < 0 || c.accuracy > MAX_ACCURACY_M){
+            resetPending();
+            showStatus('GPS 정확도 개선 대기');
+            return;
+        }
+        if(ts <= lastFixTimestamp) return; // 같은 위치 측정의 재사용 금지.
+        lastFixTimestamp = ts;
+        if(announced.size === targets.length){resetPending();showStatus(idleMessage());return;}
+        if(blocked()){resetPending();showStatus('안내 일시 보류');return;}
+        if(!map.hasLayer(layer__C07__6)){resetPending();showStatus('명소 레이어 표시 대기');return;}
+
+        var here = L.latLng(c.latitude,c.longitude);
+        var nearby = targets.map(function(t){
+            return {target:t, distance:map.distance(here,t.layer.getLatLng())};
+        }).filter(function(x){return x.distance <= RADIUS_M;});
+        if(!nearby.length){resetPending();showStatus(idleMessage());return;}
+
+        // 가장 가까운 명소 우선, 5m 이내 차이면 번호가 앞선 명소 우선.
+        // 이미 안내한 명소가 가장 가까우면 주변 다른 명소를 섣불리 열지 않습니다.
+        var minDistance = Math.min.apply(null,nearby.map(function(x){return x.distance;}));
+        nearby = nearby.filter(function(x){return x.distance <= minDistance+NEAR_TIE_M;});
+        nearby.sort(function(a,b){return a.target.order-b.target.order || a.distance-b.distance;});
+        var chosen = nearby[0].target;
+        if(announced.has(chosen.layer)){resetPending();showStatus(idleMessage());return;}
+
+        // 동일 명소가 두 번 연속 감지되어야 합니다. 중간에 이탈·오차·팝업·백그라운드가 있으면 초기화.
+        if(!pending || pending.target !== chosen || ts-pending.firstTs > MAX_FIX_GAP_MS){
+            pending = {target:chosen,firstTs:ts};
+            showStatus('명소 접근 확인 중');
+            return;
+        }
+        if(ts-pending.firstTs < MIN_FIX_INTERVAL_MS) return;
+
+        resetPending();
+        // 신규 팝업을 생성하지 않고 현재 명소에 연결된 원래 팝업을 그대로 엽니다.
+        chosen.layer.openPopup();
+        if(chosen.layer.isPopupOpen()){
+            announced.add(chosen.layer);
+            showStatus('자동 명소 안내 중');
+        }
     });
 })();
 </script>
