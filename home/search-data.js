@@ -1,5 +1,152 @@
-// 완재의 서울걷기 자료찾기 V3.8 — 종로구 4~9코스 및 중구 1~5코스
+// 완재의 서울걷기 자료찾기 V3.9 — 종로구 3~9코스 및 중구 1~5코스
 window.WANJAE_SEARCH_DATA = [
+  {
+    "type": "탐방코스",
+    "area": "종로구 제3코스",
+    "title": "왕실의 제례와 근대 서울을 걷다",
+    "description": "종묘에서 익선동, 탑골공원, 인사동과 청계광장까지",
+    "keywords": "종묘 제례 서순라길 익선동 인사동 탑골공원 조계사 청계천",
+    "links": [
+      [
+        "제3코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course03/"
+      ],
+      [
+        "제3코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224538548862"
+      ],
+      [
+        "제3코스 블로그",
+        "https://blog.naver.com/kedistar/224409584566"
+      ]
+    ],
+    "places": [
+      {
+        "name": "종로3가역 11번 출구",
+        "label": "1. 종로3가역 11번 출구",
+        "type": "주요 명소",
+        "category": "출발점",
+        "description": "종로3가역 11번 출구에서 출발해 종묘 외대문으로 이동합니다.",
+        "keywords": "종로3가역, 지하철, 출발점 1. 종로3가역 11번 출구",
+        "photoPath": "images/종로_C03_01_종로3가역11번출구.jpg",
+        "latitude": 37.57064501025142,
+        "longitude": 126.99274375920399,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course03/?poi=%EC%A2%85%EB%A1%9C3%EA%B0%80%EC%97%AD+11%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5706450/126.9927438"
+      },
+      {
+        "name": "종묘 외대문",
+        "label": "2. 종묘 외대문",
+        "type": "주요 명소",
+        "category": "역사·문화",
+        "description": "종묘의 정문으로, 왕과 왕비의 신주를 모신 종묘로 들어서는 첫 관문입니다.",
+        "keywords": "종묘, 외대문, 왕실제례 2. 종묘 외대문",
+        "photoPath": "images/종로_C03_02_종묘외대문.jpg",
+        "latitude": 37.572034770568116,
+        "longitude": 126.99462900790195,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course03/?poi=%EC%A2%85%EB%AC%98+%EC%99%B8%EB%8C%80%EB%AC%B8&kind=poi&skipIntro=1#19/37.5720348/126.9946290"
+      },
+      {
+        "name": "익선동 한옥거리",
+        "label": "3. 익선동 한옥거리",
+        "type": "주요 명소",
+        "category": "골목·마을",
+        "description": "1920~30년대 조성된 도시형 한옥이 밀집한 골목입니다. 서민들의 주거공간이 오늘날 카페와 식당 등 상업공간으로 변화한 모습을 살펴볼 수 있습니다.",
+        "keywords": "익선동, 도시형 한옥, 근대주거, 골목 3. 익선동 한옥거리",
+        "photoPath": "images/종로_C03_03_익선동한옥거리.jpg",
+        "latitude": 37.57321940593858,
+        "longitude": 126.99059216825418,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course03/?poi=%EC%9D%B5%EC%84%A0%EB%8F%99+%ED%95%9C%EC%98%A5%EA%B1%B0%EB%A6%AC&kind=poi&skipIntro=1#19/37.5732194/126.9905922"
+      },
+      {
+        "name": "탑골공원",
+        "label": "4. 탑골공원",
+        "type": "주요 명소",
+        "category": "역사·문화",
+        "description": "조선시대 원각사가 있던 자리에 조성된 서울 최초의 근대식 공원입니다. 1919년 3·1운동 당시 독립선언서가 낭독된 역사적 장소이며, 공원 안에는 국보 원각사지 십층석탑이 남아 있습니다.",
+        "keywords": "3·1운동, 원각사, 원각사지 십층석탑 4. 탑골공원",
+        "photoPath": "images/종로_C03_04_탑골공원.jpg",
+        "latitude": 37.570445521966704,
+        "longitude": 126.98859520596031,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course03/?poi=%ED%83%91%EA%B3%A8%EA%B3%B5%EC%9B%90&kind=poi&skipIntro=1#19/37.5704455/126.9885952"
+      },
+      {
+        "name": "인사동 입구",
+        "label": "5. 인사동 입구",
+        "type": "주요 명소",
+        "category": "거리·골목",
+        "description": "탑골공원을 지나 남인사안내센터에서 시작되는 인사동의 남쪽 관문입니다. 전통문화와 근현대 서울의 흔적이 어우러진 인사동길을 따라 걷기 시작하는 지점입니다.",
+        "keywords": "인사동, 전통문화, 문화거리, 골목 5. 인사동 입구",
+        "photoPath": "images/종로_C03_05_인사동입구.jpg",
+        "latitude": 37.571496447223694,
+        "longitude": 126.98724883267371,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course03/?poi=%EC%9D%B8%EC%82%AC%EB%8F%99+%EC%9E%85%EA%B5%AC&kind=poi&skipIntro=1#19/37.5714964/126.9872488"
+      },
+      {
+        "name": "조계사",
+        "label": "6. 조계사",
+        "type": "주요 명소",
+        "category": "종교·사찰",
+        "description": "대한불교조계종의 총본산으로, 서울 도심 한가운데 자리한 대표적인 불교 사찰입니다. 대웅전과 백송 등 도심 속 사찰의 풍경을 둘러보며 한국 불교문화를 만날 수 있습니다.",
+        "keywords": "조계사, 불교, 조계종, 대웅전, 백송 6. 조계사",
+        "photoPath": "images/종로_C03_06_조계사.jpg",
+        "latitude": 37.57386324503148,
+        "longitude": 126.98268278305227,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course03/?poi=%EC%A1%B0%EA%B3%84%EC%82%AC&kind=poi&skipIntro=1#19/37.5738632/126.9826828"
+      },
+      {
+        "name": "청계광장",
+        "label": "7. 청계광장",
+        "type": "주요 명소",
+        "category": "역사·도시",
+        "description": "청계천 복원의 시작점으로, 역사도시 서울이 현대적인 도심 공간으로 변화해 온 모습을 살펴볼 수 있습니다. 종로구 제3코스가 마무리되는 지점입니다.",
+        "keywords": "청계광장, 청계천, 청계천 복원, 도심, 출발점 7. 청계광장",
+        "photoPath": "images/종로_C03_07_청계광장.jpg",
+        "latitude": 37.56925121170672,
+        "longitude": 126.97775634698681,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course03/?poi=%EC%B2%AD%EA%B3%84%EA%B4%91%EC%9E%A5&kind=poi&skipIntro=1#19/37.5692512/126.9777563"
+      },
+      {
+        "name": "천도교 중앙대교당",
+        "label": "천도교 중앙대교당",
+        "type": "완재’s Pick",
+        "category": "3",
+        "description": "1921년 완공된 천도교의 중앙교당입니다. 동학에서 이어진 천도교의 역사와 3·1운동의 흔적을 간직한 근대 건축물로, 붉은 벽돌 외관과 독특한 건축 양식이 인상적입니다.",
+        "keywords": "천도교, 중앙대교당, 동학, 3·1운동, 근대건축 천도교 중앙대교당",
+        "photoPath": "images/종로_C03_RECOMMEND_01_천도교중앙대교당.jpg",
+        "latitude": 37.57500780946453,
+        "longitude": 126.98584233261506,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course03/?poi=%EC%B2%9C%EB%8F%84%EA%B5%90+%EC%A4%91%EC%95%99%EB%8C%80%EA%B5%90%EB%8B%B9&kind=poi&skipIntro=1#19/37.5750078/126.9858423"
+      },
+      {
+        "name": "원각사지 십층석탑",
+        "label": "원각사지 십층석탑",
+        "type": "볼거리",
+        "category": "볼거리",
+        "description": "조선 세조 때인 1467년 원각사에 세운 석탑으로, 대리석으로 만들어진 조선 전기의 대표적인 석탑입니다. 현재 탑골공원 안에 있으며 국보로 지정되어 있습니다.",
+        "keywords": "원각사지 십층석탑",
+        "photoPath": "images/종로_C03_SPOT_01_원각사지십층석탑.jpg",
+        "latitude": 37.571537287050496,
+        "longitude": 126.98823348666049,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course03/?poi=%EC%9B%90%EA%B0%81%EC%82%AC%EC%A7%80+%EC%8B%AD%EC%B8%B5%EC%84%9D%ED%83%91&kind=spot&skipIntro=1#19/37.5715373/126.9882335"
+      },
+      {
+        "name": "쌈지길",
+        "label": "쌈지길",
+        "type": "볼거리",
+        "category": "볼거리",
+        "description": "인사동 중심에 자리한 복합문화공간으로, 건물 전체가 완만한 나선형 길로 이어지는 독특한 구조가 특징입니다. 공예품점과 디자인숍, 카페 등이 모여 있어 인사동의 현대적인 문화 풍경을 함께 만날 수 있습니다.",
+        "keywords": "쌈지길",
+        "photoPath": "images/종로_C03_SPOT_02_쌈지길.jpg",
+        "latitude": 37.57420998620408,
+        "longitude": 126.98466063344715,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course03/?poi=%EC%8C%88%EC%A7%80%EA%B8%B8&kind=spot&skipIntro=1#19/37.5742100/126.9846606"
+      }
+    ],
+    "source": "사용자 제공 종로구 제1~4코스 QGIS 웹지도 데이터",
+    "distanceKm": 3.56,
+    "walkingMinutes": 55,
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/leaflet/jongno_course03_cover_final.png"
+  },
   {
     "type": "탐방코스",
     "area": "종로구 제4코스",
