@@ -206,6 +206,20 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 .auto-guide-btn[aria-pressed="true"] .auto-guide-state{background:#226644;border-color:#226644;color:#fff}
 .auto-guide-status{background:#f4f8f4;color:#42624e;font:11px/1.4 "Noto Sans KR","맑은 고딕",sans-serif;text-align:center;padding:0 6px 7px;word-break:keep-all}
 .auto-guide-status[hidden]{display:none}
+
+/* 완재의 서울걷기 웹지도 V1.2 | 간결한 공통 메뉴 */
+.map-nav{width:145px;box-sizing:border-box}
+.map-nav>a,.map-nav>.auto-guide-btn{min-height:41px;height:41px;box-sizing:border-box;flex:0 0 auto;font-size:13px}
+.map-nav>a,.map-nav>a.wanjae-app-home{display:grid;grid-template-columns:17px 56px;column-gap:5px;justify-content:center;align-items:center;font-weight:700}
+.map-nav>a>svg{width:17px;height:17px;display:block}
+.map-nav>a>span{text-align:left;white-space:nowrap}
+.map-nav>a.wanjae-app-home{min-height:41px}
+.map-nav>a.wanjae-app-home>span{letter-spacing:.8px}
+.map-nav>.auto-guide-btn{padding:7px 10px;gap:3px;background:#eaf2ed}
+.map-nav>.auto-guide-btn[aria-pressed="true"]{background:#eaf4ec}
+.map-nav>.auto-guide-btn>span:first-child{white-space:nowrap}
+.map-nav>.auto-guide-btn .auto-guide-state{box-sizing:border-box;min-width:34px;flex:0 0 auto;padding:3px 4px;font-size:13px}
+
 </style>
         <title>완재의 서울걷기 | 종로구 제6코스</title>
     </head>
@@ -213,9 +227,7 @@ html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#
 
         <div class="map-nav">
             <a class="wanjae-app-home" href="https://wanjae-walk.github.io/wanjae-seoulwalk/home/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></svg><span>홈페이지</span></a>
-            <a href="../index.html">← 종로구 코스 목록</a>
-            <a href="../../index.html">⌂ 서울 25개 자치구</a>
-            <a href="https://blog.naver.com/kedistar" target="_blank" rel="noopener noreferrer">🚶 완재의 서울걷기 블로그</a>
+            <a href="../index.html" aria-label="종로구 코스 목록"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>코스 목록</span></a>
                     <button id="autoGuideBtn" class="auto-guide-btn" type="button" aria-pressed="false" aria-label="자동 명소 안내" aria-describedby="autoGuideStatus" title="자동 명소 안내">
                 <span>자동 명소 안내</span><span id="autoGuideState" class="auto-guide-state">OFF</span>
             </button>
