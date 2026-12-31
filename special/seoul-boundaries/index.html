@@ -93,6 +93,12 @@
 }
 .map-frame > nav.map-nav > a:last-child {border-bottom:0!important;}
 .map-frame > nav.map-nav > a.wanjae-app-home svg {flex:none;}
+
+/* 웹지도 V1.2 특별기획: 홈페이지 한 개만 표시 */
+.map-frame > nav.map-nav{width:110px!important;min-width:0!important;max-width:110px!important;height:auto!important;box-sizing:border-box!important;border:1px solid #174a7e;border-radius:9px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.20)}
+.map-frame > nav.map-nav > a.wanjae-app-home{display:grid!important;grid-template-columns:17px 56px;column-gap:5px;justify-content:center!important;align-items:center!important;height:44px!important;min-height:44px!important;padding:0!important;border-bottom:0!important;font:700 13px/1.25 "Noto Sans KR","맑은 고딕",sans-serif;text-decoration:none;background:#E1CA9F;color:#214E3B}
+.map-frame > nav.map-nav > a.wanjae-app-home:hover{background:#ebd8b5;color:#214E3B}
+.map-frame > nav.map-nav > a.wanjae-app-home>span{text-align:left;letter-spacing:.8px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -109,8 +115,6 @@
   <main id="map" aria-label="서울 동네 경계 지도"></main>
   <nav class="map-nav" aria-label="완재의 서울걷기">
     <a class="wanjae-app-home" href="https://wanjae-walk.github.io/wanjae-seoulwalk/home/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></svg><span>홈페이지</span></a>
-    <a href="../../index.html">⌂ 서울 25개 자치구</a>
-    <a href="https://blog.naver.com/kedistar" target="_blank" rel="noopener noreferrer">🚶 완재의 서울걷기 블로그</a>
   </nav>
 </div>
 <footer>경계 자료 · 완재의 서울걷기 QGIS 프로젝트 ‘서울시 기초공간정보’</footer>
