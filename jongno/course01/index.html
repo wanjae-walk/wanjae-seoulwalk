@@ -1203,5 +1203,46 @@ function endPointer(e){if(points.delete(e.pointerId))rebase();}m.addEventListene
     });
 })();
 </script>
+<script>
+/* 완재의 서울걷기 V2.1: 자료찾기에서 직접 명소/볼거리 열기 */
+(function(){
+    'use strict';
+    var params=new URLSearchParams(window.location.search);
+    var requested=params.get('poi');
+    if(!requested)return;
+    var kind=params.get('kind');
+    var groups=kind==='spot'?[layer__C01_Master_C01__3]:kind==='poi'?[layer__C01_Master_C01__2]:[layer__C01_Master_C01__2,layer__C01_Master_C01__3];
+    var requestedLabel=params.get('label');
+    var norm=function(v){return String(v==null?'':v).normalize('NFKC').trim();};
+    function status(msg){
+        var el=document.createElement('div');
+        el.setAttribute('role','status');
+        el.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:85vw;z-index:12000;background:#214e3b;color:white;border-radius:9px;padding:10px 14px;font:14px/1.5 sans-serif;text-align:center;box-shadow:0 2px 8px #0003;';
+        el.textContent=msg;document.body.appendChild(el);
+        setTimeout(function(){el.remove();},5500);
+    }
+    map.whenReady(function(){
+        var matches=[];
+        groups.forEach(function(group){
+            group.eachLayer(function(layer){
+                var props=layer.feature&&layer.feature.properties;
+                if(group===layer__C01_Master_C01__3 && (!props || norm(props.NAME)!=='세종대왕 나신 곳 안내'))return;
+                if(!props||typeof layer.getLatLng!=='function'||typeof layer.openPopup!=='function')return;
+                if(norm(props.NAME)===norm(requested)&&(!requestedLabel||norm(props.WEB_LABEL)===norm(requestedLabel)))matches.push({group:group,layer:layer});
+            });
+        });
+        if(matches.length!==1){status('검색 장소를 지도에서 정확히 찾지 못했습니다. 코스 지도를 확인해 주세요.');return;}
+        var target=matches[0],marker=target.layer;
+        // Normal entry retains its existing introduction. Search-linked entry reveals the map immediately.
+        var intro=document.getElementById('introOverlay');
+        if(intro)intro.classList.add('is-hidden');
+        if(!map.hasLayer(target.group))map.addLayer(target.group);
+        var latlng=marker.getLatLng();
+        map.invalidateSize({pan:false});
+        map.setView(latlng,19,{animate:false});
+        marker.openPopup();
+    });
+})();
+</script>
 </body>
 </html>

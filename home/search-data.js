@@ -1,5 +1,359 @@
-// 완재의 서울걷기 자료찾기 V3.9 — 종로구 3~9코스 및 중구 1~5코스
+// 완재의 서울걷기 자료찾기 V4.1 — 종로구 1~9코스 및 중구 1~5코스
 window.WANJAE_SEARCH_DATA = [
+  {
+    "type": "탐방코스",
+    "area": "종로구 제1코스",
+    "title": "궁궐과 서촌, 오래된 서울을 걷다",
+    "description": "경복궁과 서촌 골목의 역사, 문화와 예술을 따라 걷는 길",
+    "keywords": "경복궁 서촌 궁궐 광화문 흥례문 통인시장 문학 예술 역사 골목 세종대왕",
+    "links": [
+      [
+        "제1코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course01/"
+      ],
+      [
+        "제1코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224539202230"
+      ],
+      [
+        "제1코스 블로그",
+        "https://blog.naver.com/kedistar/224406038155"
+      ]
+    ],
+    "places": [
+      {
+        "name": "광화문역 9번 출구",
+        "label": "1. 광화문역 9번 출구",
+        "type": "주요 명소",
+        "category": "출발지",
+        "description": "종로구 제1코스 「궁궐과 서촌 골목 이야기」의 출발점입니다. 광화문역에서 출발해 광화문과 경복궁, 국립고궁박물관, 통인시장, 서촌의 문학·예술 공간을 차례로 만나는 코스입니다.",
+        "keywords": "출발지 1. 광화문역 9번 출구 광화문역 지하철 출발",
+        "photoPath": "images/종로_C01_01_광화문9번출구.jpg",
+        "latitude": 37.571947527199384,
+        "longitude": 126.97691631066867,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course01/?poi=%EA%B4%91%ED%99%94%EB%AC%B8%EC%97%AD+9%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5719475/126.9769163"
+      },
+      {
+        "name": "광화문",
+        "label": "2. 광화문",
+        "type": "주요 명소",
+        "category": "궁궐",
+        "description": "광화문은 경복궁의 정문이자 조선의 법궁을 상징하는 대표적인 궁궐 문입니다. 광화문광장과 세종대로의 중심축에 자리하며, 서울의 역사와 오늘날의 도시 풍경을 함께 보여줍니다.",
+        "keywords": "조선왕조 2. 광화문 경복궁 정문 광화문광장 월대 조선 왕궁",
+        "photoPath": "images/종로_C01_02_광화문.jpg",
+        "latitude": 37.575904427939136,
+        "longitude": 126.97684631201899,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course01/?poi=%EA%B4%91%ED%99%94%EB%AC%B8&kind=poi&skipIntro=1#19/37.5759044/126.9768463"
+      },
+      {
+        "name": "흥례문",
+        "label": "3. 흥례문",
+        "type": "주요 명소",
+        "category": "궁궐",
+        "description": "흥례문은 광화문을 지나 만나는 경복궁의 두 번째 문으로, 근정전으로 이어지는 중심 공간의 관문입니다. 궁궐의 중심축과 넓은 마당을 살펴보며 조선 왕궁의 공간 구성을 이해할 수 있습니다.",
+        "keywords": "경복궁 정문 3. 흥례문 경복궁 홍례문 궁궐",
+        "photoPath": "images/종로_C01_03_흥례문.jpg",
+        "latitude": 37.57684922346948,
+        "longitude": 126.97690770300265,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course01/?poi=%ED%9D%A5%EB%A1%80%EB%AC%B8&kind=poi&skipIntro=1#19/37.5768492/126.9769077"
+      },
+      {
+        "name": "국립고궁박물관",
+        "label": "4. 국립고궁박물관",
+        "type": "주요 명소",
+        "category": "박물관",
+        "description": "국립고궁박물관은 조선 왕실과 대한제국의 역사와 문화를 소개하는 왕실 전문 박물관입니다. 궁중 생활과 의례, 왕실 유물을 살펴보며 경복궁에서 만난 역사를 더욱 깊이 이해할 수 있습니다.",
+        "keywords": "왕실문화 4. 국립고궁박물관 고궁박물관 왕실 조선 대한제국",
+        "photoPath": "images/종로_C01_04_국립고궁박물관.jpg",
+        "latitude": 37.57660136380436,
+        "longitude": 126.97550797075031,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course01/?poi=%EA%B5%AD%EB%A6%BD%EA%B3%A0%EA%B6%81%EB%B0%95%EB%AC%BC%EA%B4%80&kind=poi&skipIntro=1#19/37.5766014/126.9755080"
+      },
+      {
+        "name": "통인시장",
+        "label": "5. 통인시장",
+        "type": "주요 명소",
+        "category": "시장",
+        "description": "통인시장은 서촌의 생활문화를 가까이에서 만날 수 있는 전통시장입니다. 다양한 먹거리와 골목 상점을 둘러보며 궁궐 주변에서 이어져 온 주민들의 일상과 시장의 활기를 느낄 수 있습니다.",
+        "keywords": "먹거리 5. 통인시장 서촌 전통시장 엽전도시락 기름떡볶이",
+        "photoPath": "images/종로_C01_05_통인시장.jpg",
+        "latitude": 37.58082722503384,
+        "longitude": 126.97096502450944,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course01/?poi=%ED%86%B5%EC%9D%B8%EC%8B%9C%EC%9E%A5&kind=poi&skipIntro=1#19/37.5808272/126.9709650"
+      },
+      {
+        "name": "박노수미술관",
+        "label": "6. 박노수미술관",
+        "type": "주요 명소",
+        "category": "미술관",
+        "description": "박노수미술관은 한국화가 박노수가 거주했던 가옥과 정원을 활용해 조성한 문화예술 공간입니다. 작품 전시와 함께 근현대 주택 건축의 특징과 정원의 분위기를 살펴볼 수 있습니다.",
+        "keywords": "한국화 6. 박노수미술관 박노수 미술관 옥인동 박노수 가옥 한국화",
+        "photoPath": "images/종로_C01_06_박노수미술관.jpg",
+        "latitude": 37.58119949319183,
+        "longitude": 126.96664345470009,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course01/?poi=%EB%B0%95%EB%85%B8%EC%88%98%EB%AF%B8%EC%88%A0%EA%B4%80&kind=poi&skipIntro=1#19/37.5811995/126.9666435"
+      },
+      {
+        "name": "대오서점",
+        "label": "7. 대오서점",
+        "type": "주요 명소",
+        "category": "서점",
+        "description": "대오서점은 오랜 세월 서촌의 골목을 지켜온 옛 서점 공간입니다. 오래된 서가와 건물의 분위기가 주변 골목과 어우러져 서촌의 지난 시간을 느낄 수 있습니다.",
+        "keywords": "헌책방 7. 대오서점 대오 서점 헌책방 서촌",
+        "photoPath": "images/종로_C01_07_대오서점.jpg",
+        "latitude": 37.579672770594414,
+        "longitude": 126.96934921660876,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course01/?poi=%EB%8C%80%EC%98%A4%EC%84%9C%EC%A0%90&kind=poi&skipIntro=1#19/37.5796728/126.9693492"
+      },
+      {
+        "name": "이상의 집",
+        "label": "8. 이상의 집",
+        "type": "주요 명소",
+        "category": "문학",
+        "description": "이상의 집은 한국 근대문학을 대표하는 작가 이상의 삶과 작품 세계를 소개하는 문학문화공간입니다. 전시와 자료를 통해 이상의 문학을 가까이에서 만나고, 서촌에 남아 있는 문학의 흔적을 느낄 수 있습니다.",
+        "keywords": "이상 8. 이상의 집 이상 옛집 이상집 근대문학 날개 오감도",
+        "photoPath": "images/종로_C01_08_이상의집.jpg",
+        "latitude": 37.578617864693385,
+        "longitude": 126.97076025551871,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course01/?poi=%EC%9D%B4%EC%83%81%EC%9D%98+%EC%A7%91&kind=poi&skipIntro=1#19/37.5786179/126.9707603"
+      },
+      {
+        "name": "경복궁역 2번 출구",
+        "label": "9. 경복궁역 2번 출구",
+        "type": "주요 명소",
+        "category": "복귀",
+        "description": "제1코스의 도착 지점입니다. 탐방을 마친 뒤 경복궁역 2번 출구를 이용해 지하철로 이동할 수 있습니다.",
+        "keywords": "종료지 9. 경복궁역 2번 출구 경복궁역 지하철 도착",
+        "photoPath": "images/종로_C01_09_경복궁역2번출구.jpg",
+        "latitude": 37.5763889969561,
+        "longitude": 126.9724150989861,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course01/?poi=%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%AD+2%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5763890/126.9724151"
+      },
+      {
+        "name": "보안책방",
+        "label": "보안책방",
+        "type": "완재’s Pick",
+        "category": "카페",
+        "description": "보안책방은 1930년대 보안여관의 역사와 분위기를 이어받은 복합문화공간에 자리하고 있습니다. 책과 전시, 다양한 문화 프로그램을 통해 서촌의 과거와 현재를 함께 만날 수 있습니다.",
+        "keywords": "보안책방 보안여관 보안1942 통의동 책방 서점 전시",
+        "photoPath": "images/종로_C01_PICK_보안책방.jpg",
+        "latitude": 37.5789797294502,
+        "longitude": 126.97365558517437,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course01/?poi=%EB%B3%B4%EC%95%88%EC%B1%85%EB%B0%A9&kind=poi&skipIntro=1#19/37.5789797/126.9736556"
+      },
+      {
+        "name": "세종대왕 나신 곳",
+        "label": "세종대왕 나신 곳",
+        "type": "볼거리",
+        "category": "역사·문화",
+        "description": "통인동 자하문로 일대에 있는 세종대왕 탄생 기념 표석입니다. 기록에는 한양 준수방 잠저에서 태어났다고 전하며, 정확한 옛 가옥의 위치와는 구분해 이해합니다.",
+        "keywords": "세종대왕 나신 곳 세종대왕 탄생지 탄생 기념 표석 준수방 통인동 생가 서촌",
+        "photoPath": "images/종로_C01_GUIDE_04_세종대왕 나신 곳.jpg",
+        "latitude": 37.57965332990528,
+        "longitude": 126.9712313310066,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course01/?poi=%EC%84%B8%EC%A2%85%EB%8C%80%EC%99%95+%EB%82%98%EC%8B%A0+%EA%B3%B3+%EC%95%88%EB%82%B4&kind=spot&skipIntro=1#19/37.5796533/126.9712313"
+      }
+    ],
+    "source": "사용자 제공 종로구 제1~4코스 QGIS 웹지도 데이터",
+    "distanceKm": 2.95,
+    "walkingMinutes": 46,
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/leaflet/jongno_course01_cover_v4.png"
+  },
+  {
+    "type": "탐방코스",
+    "area": "종로구 제2코스",
+    "title": "북촌, 시간을 걷다",
+    "description": "창덕궁과 북촌 한옥 골목, 북촌팔경을 만나는 길",
+    "keywords": "북촌 한옥 북촌팔경 창덕궁 가회동 원서동 정독도서관 감고당길 북촌8경 북촌한옥마을 북촌 한옥마을 창덕궁 금호문 원서동 빨래터 삼청동 돌계단",
+    "links": [
+      [
+        "제2코스 웹지도",
+        "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/"
+      ],
+      [
+        "제2코스 탐방자료집",
+        "https://blog.naver.com/kedistar/224538781410"
+      ],
+      [
+        "제2코스 블로그",
+        "https://blog.naver.com/kedistar/224408426453"
+      ]
+    ],
+    "places": [
+      {
+        "name": "안국역 3번 출구",
+        "label": "1. 안국역 3번출구",
+        "type": "주요 명소",
+        "category": "지하철",
+        "description": "안국역 3번 출구로 나와 창덕궁 방향으로 이동합니다.",
+        "keywords": "안국역, 출발 1. 안국역 3번출구 안국역 지하철 출발지",
+        "photoPath": "images/종로_C02_01_안국역3번출구.jpg",
+        "latitude": 37.57701477711008,
+        "longitude": 126.98638738355986,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EC%95%88%EA%B5%AD%EC%97%AD+3%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5770148/126.9863874"
+      },
+      {
+        "name": "창덕궁 금호문",
+        "label": "2. 창덕궁",
+        "type": "주요 명소",
+        "category": "궁궐",
+        "description": "유네스코 세계문화유산인 창덕궁의 금호문입니다. 자연 지형을 살린 조선의 궁궐과 궁궐 담장을 따라 이어지는 북촌의 풍경을 만날 수 있습니다.",
+        "keywords": "창덕궁, 유네스코, 궁궐 2. 창덕궁 창덕궁 금호문 돈화문 유네스코 궁궐",
+        "photoPath": "images/종로_C02_02_창덕궁금호문.jpg",
+        "latitude": 37.578329941999165,
+        "longitude": 126.98951352564367,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EC%B0%BD%EB%8D%95%EA%B6%81+%EA%B8%88%ED%98%B8%EB%AC%B8&kind=poi&skipIntro=1#19/37.5783299/126.9895135"
+      },
+      {
+        "name": "북촌문화센터",
+        "label": "3. 북촌문화센터",
+        "type": "주요 명소",
+        "category": "문화시설",
+        "description": "북촌 한옥마을의 역사와 문화를 소개하는 안내 공간입니다. 북촌 탐방 정보를 얻고 전시와 체험 프로그램을 이용할 수 있습니다.",
+        "keywords": "북촌, 한옥마을, 문화센터 3. 북촌문화센터 북촌 문화센터 한옥마을 한옥",
+        "photoPath": "images/종로_C02_03_북촌문화센터.jpg",
+        "latitude": 37.57900348040369,
+        "longitude": 126.98645807186456,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EB%B6%81%EC%B4%8C%EB%AC%B8%ED%99%94%EC%84%BC%ED%84%B0&kind=poi&skipIntro=1#19/37.5790035/126.9864581"
+      },
+      {
+        "name": "창덕궁 전경",
+        "label": "북촌1경",
+        "type": "주요 명소",
+        "category": "전망",
+        "description": "창덕궁 담장과 북촌 한옥이 어우러진 북촌8경의 대표 전망입니다.",
+        "keywords": "북촌8경,창덕궁 북촌1경 북촌1경 북촌 제1경 창덕궁 담장 전망",
+        "photoPath": "images/종로_C02_21_북촌1경.jpg",
+        "latitude": 37.579260045385894,
+        "longitude": 126.98842054744404,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EC%B0%BD%EB%8D%95%EA%B6%81+%EC%A0%84%EA%B2%BD&kind=poi&skipIntro=1#19/37.5792600/126.9884205"
+      },
+      {
+        "name": "원서동 공방길",
+        "label": "북촌2경",
+        "type": "주요 명소",
+        "category": "전망",
+        "description": "전통 공방과 한옥 골목이 어우러진 북촌8경의 대표 풍경입니다. 조용한 골목을 걸으며 북촌의 생활문화와 장인들의 작업 공간을 가까이에서 만날 수 있습니다.",
+        "keywords": "북촌8경, 원서동, 공방길, 한옥골목 북촌2경 북촌2경 북촌 제2경 원서동 공방 골목",
+        "photoPath": "images/종로_C02_22_북촌2경.jpg",
+        "latitude": 37.58332421250393,
+        "longitude": 126.98924696451849,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EC%9B%90%EC%84%9C%EB%8F%99+%EA%B3%B5%EB%B0%A9%EA%B8%B8&kind=poi&skipIntro=1#19/37.5833242/126.9892470"
+      },
+      {
+        "name": "가회동 11번지",
+        "label": "북촌3경",
+        "type": "주요 명소",
+        "category": "전망",
+        "description": "북촌 한옥과 골목 풍경이 조화를 이루는 북촌8경의 대표 장소입니다. 전통 한옥의 아름다움과 북촌 특유의 고즈넉한 분위기를 가까이에서 느낄 수 있습니다.",
+        "keywords": "북촌8경, 가회동11번지, 한옥, 골목 북촌3경 북촌3경 북촌 제3경 가회동 한옥",
+        "photoPath": "images/종로_C02_23_북촌3경.jpg",
+        "latitude": 37.58266930120568,
+        "longitude": 126.98573550856966,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EA%B0%80%ED%9A%8C%EB%8F%99+11%EB%B2%88%EC%A7%80&kind=poi&skipIntro=1#19/37.5826693/126.9857355"
+      },
+      {
+        "name": "가회동 31번지",
+        "label": "북촌4경",
+        "type": "주요 명소",
+        "category": "전망",
+        "description": "굽은 골목길과 전통 한옥이 아름답게 어우러진 북촌8경의 대표 풍경입니다. 북촌 특유의 고즈넉한 분위기를 느끼며 산책과 사진 촬영을 즐기기에 좋은 장소입니다.",
+        "keywords": "북촌8경, 가회동31번지, 한옥, 골목 북촌4경 북촌4경 북촌 제4경 가회동 언덕",
+        "photoPath": "images/종로_C02_24_북촌4경.jpg",
+        "latitude": 37.582573523181146,
+        "longitude": 126.98308966734314,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EA%B0%80%ED%9A%8C%EB%8F%99+31%EB%B2%88%EC%A7%80&kind=poi&skipIntro=1#19/37.5825735/126.9830897"
+      },
+      {
+        "name": "북촌5경 · 가회동 골목길",
+        "label": "북촌5경",
+        "type": "주요 명소",
+        "category": "전망",
+        "description": "북촌의 골목길과 전통 한옥이 자연스럽게 이어지는 북촌8경의 대표 풍경입니다. 주민들의 일상이 살아 있는 골목을 걸으며 북촌의 고즈넉한 매력을 느낄 수 있습니다.",
+        "keywords": "북촌8경, 가회동골목길, 한옥, 골목 북촌5경 북촌5경 북촌 제5경 가회동 골목길 오르막",
+        "photoPath": "images/종로_C02_25_북촌5경.jpg",
+        "latitude": 37.58250621963073,
+        "longitude": 126.98370376382535,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EA%B0%80%ED%9A%8C%EB%8F%99+%EA%B3%A8%EB%AA%A9%EA%B8%B8&kind=poi&skipIntro=1&label=%EB%B6%81%EC%B4%8C5%EA%B2%BD#19/37.5825062/126.9837038"
+      },
+      {
+        "name": "북촌6경 · 가회동 골목길",
+        "label": "북촌6경",
+        "type": "주요 명소",
+        "category": "전망",
+        "description": "북촌 한옥의 지붕선이 이어지는 골목 풍경을 감상할 수 있는 북촌8경의 대표 장소입니다. 전통 한옥과 골목길이 조화를 이루며 북촌 특유의 고즈넉한 분위기를 느낄 수 있습니다.",
+        "keywords": "북촌8경, 가회동골목길, 한옥, 지붕선 북촌6경 북촌6경 북촌 제6경 가회동 골목길 내리막",
+        "photoPath": "images/종로_C02_26_북촌6경.jpg",
+        "latitude": 37.58332162393305,
+        "longitude": 126.98338691617231,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EA%B0%80%ED%9A%8C%EB%8F%99+%EA%B3%A8%EB%AA%A9%EA%B8%B8&kind=poi&skipIntro=1&label=%EB%B6%81%EC%B4%8C6%EA%B2%BD#19/37.5833216/126.9833869"
+      },
+      {
+        "name": "가회동 골목 전망",
+        "label": "북촌7경",
+        "type": "주요 명소",
+        "category": "전망",
+        "description": "북촌 한옥과 서울 도심 풍경이 함께 어우러지는 북촌8경의 대표 전망입니다. 골목을 따라 걸으며 전통과 현대가 공존하는 북촌의 매력을 느낄 수 있습니다.",
+        "keywords": "북촌8경, 가회동, 전망, 한옥 북촌7경 북촌7경 북촌 제7경 가회동 골목 전망",
+        "photoPath": "images/종로_C02_27_북촌7경.jpg",
+        "latitude": 37.58331385821992,
+        "longitude": 126.98307660146057,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EA%B0%80%ED%9A%8C%EB%8F%99+%EA%B3%A8%EB%AA%A9+%EC%A0%84%EB%A7%9D&kind=poi&skipIntro=1#19/37.5833139/126.9830766"
+      },
+      {
+        "name": "삼청동으로 이어지는 골목",
+        "label": "북촌8경",
+        "type": "주요 명소",
+        "category": "전망",
+        "description": "돌계단을 따라 삼청동으로 이어지는 북촌8경의 마지막 풍경입니다. 골목을 내려가며 북촌에서 삼청동으로 이어지는 거리의 분위기를 느낄 수 있습니다.",
+        "keywords": "북촌8경, 삼청동, 돌계단, 골목 북촌8경 북촌8경 북촌 제8경 삼청동 돌계단길",
+        "photoPath": "images/종로_C02_28_북촌8경.jpg",
+        "latitude": 37.584313039990064,
+        "longitude": 126.98227631615129,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EC%82%BC%EC%B2%AD%EB%8F%99%EC%9C%BC%EB%A1%9C+%EC%9D%B4%EC%96%B4%EC%A7%80%EB%8A%94+%EA%B3%A8%EB%AA%A9&kind=poi&skipIntro=1#19/37.5843130/126.9822763"
+      },
+      {
+        "name": "정독도서관",
+        "label": "4. 정독도서관",
+        "type": "주요 명소",
+        "category": "문화시설",
+        "description": "북촌과 삼청동 사이에 위치한 서울의 대표 공공도서관입니다. 울창한 숲길과 벤치가 있어 북촌 탐방 중 잠시 쉬어가기 좋은 공간입니다.",
+        "keywords": "북촌,정독도서관,도서관,휴식,삼청동 4. 정독도서관 정독도서관 정독 도서관 경기고등학교",
+        "photoPath": "images/종로_C02_04_정독도서관.jpg",
+        "latitude": 37.579590604836326,
+        "longitude": 126.9822534868848,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EC%A0%95%EB%8F%85%EB%8F%84%EC%84%9C%EA%B4%80&kind=poi&skipIntro=1#19/37.5795906/126.9822535"
+      },
+      {
+        "name": "안국역 1번 출구",
+        "label": "5. 안국역 1번출구",
+        "type": "주요 명소",
+        "category": "지하철",
+        "description": "감고당길을 따라 안국역 1번 출구에 도착합니다. 종로구 제2코스가 마무리되는 지점입니다.",
+        "keywords": "안국역,종료,감고당길,지하철3호선 5. 안국역 1번출구 안국역 지하철 도착 감고당길",
+        "photoPath": "images/종로_C02_05_안국역1번출구.jpg",
+        "latitude": 37.57612652477697,
+        "longitude": 126.98437525583562,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EC%95%88%EA%B5%AD%EC%97%AD+1%EB%B2%88+%EC%B6%9C%EA%B5%AC&kind=poi&skipIntro=1#19/37.5761265/126.9843753"
+      },
+      {
+        "name": "원서동 빨래터",
+        "label": "원서동 빨래터",
+        "type": "완재’s Pick",
+        "category": "생활문화",
+        "description": "북촌 주민들이 공동으로 사용하던 전통 빨래터입니다. 북촌의 생활문화와 옛 골목의 정취를 느낄 수 있는 숨은 공간입니다.",
+        "keywords": "북촌, 빨래터, 생활문화, 골목 원서동 빨래터 원서동빨래터 궁궐 담장 공동 빨래터 생활유적",
+        "photoPath": "images/종로_C02_51_원서동빨래터.jpg",
+        "latitude": 37.58387082529467,
+        "longitude": 126.98899338043938,
+        "mapUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/course02/?poi=%EC%9B%90%EC%84%9C%EB%8F%99+%EB%B9%A8%EB%9E%98%ED%84%B0&kind=poi&skipIntro=1#19/37.5838708/126.9889934"
+      }
+    ],
+    "source": "사용자 제공 종로구 제1~4코스 QGIS 웹지도 데이터",
+    "distanceKm": 4.35,
+    "walkingMinutes": 65,
+    "imageUrl": "https://wanjae-walk.github.io/wanjae-seoulwalk/jongno/leaflet/jongno_course02_cover.png"
+  },
   {
     "type": "탐방코스",
     "area": "종로구 제3코스",
