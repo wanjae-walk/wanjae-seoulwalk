@@ -442,6 +442,38 @@ nav.primary{grid-template-columns:minmax(0,1fr)}
   body {padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
   .shell {min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 }
+
+/* Mobile compact homepage: preserve all labels, links, and 41px shortcuts.
+   Fit normal phone viewports; short or enlarged displays may scroll naturally. */
+@media (max-width:767px){
+  .hero{--archive-art-height:clamp(72px,11.7vh,103px);padding-bottom:10px}
+  .hero .hero-art{margin-bottom:5px}
+  .hero .archive-search-trigger{top:calc(var(--archive-art-height) * .4815 - 20px)}
+  .hero h1{line-height:1.2}
+  .slogan{margin:4px 0 3px;line-height:1.35}
+  .goal{line-height:1.35}
+  main{flex:1 0 auto;justify-content:space-evenly;padding:8px 12px 6px;gap:8px}
+  nav.primary{gap:7px}
+  .card{min-height:57px;padding:6px 10px;gap:10px}
+  .icon{width:38px;height:38px;flex-basis:38px}
+  .icon svg{width:23px;height:23px}
+  .label small{margin-top:3px}
+  .primary .list-shortcut{min-height:41px;margin:0 10px 6px;padding-block:5px}
+  .section-title{margin:0 0 5px;line-height:1.3}
+  .special{gap:8px}
+  .special a{min-height:57px;padding:5px 4px;gap:3px}
+  .special .symbol svg{width:21px;height:21px}
+  footer{margin-top:0;padding:2px 12px 8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .welcome{padding:6px 7px 7px}
+  footer .welcome-copy{margin:3px 0 5px}
+  footer .welcome-links a{min-height:41px;padding-block:4px}
+  footer .copyright{margin:5px 0 0;line-height:1.3}
+}
+@media (max-width:340px){
+  .card{gap:8px;padding-inline:9px}
+  .icon{width:36px;height:36px;flex-basis:36px}
+  .primary .list-shortcut{margin-inline:9px}
+}
 </style>
 </head>
 <body>
